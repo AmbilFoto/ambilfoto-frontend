@@ -57,7 +57,7 @@ export function GalleryFilters({
               variant="outline"
               disabled={isLoading}
               className={cn(
-                'group min-w-[200px] justify-between bg-background px-3 font-normal outline-offset-0 hover:bg-background',
+ 'group min-w-[200px] justify-between bg-background px-3 font-normal outline-offset-0 hover:bg-background',
                 !selectedDate && 'text-muted-foreground',
               )}
             >

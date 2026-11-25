@@ -5,9 +5,9 @@ import { Button } from '@/components/ui/button';
 import { AlertTriangle, Eye, EyeOff, Loader2 } from 'lucide-react';
 
 const BAYAN_OPEN_LOGO =
-  'https://res.cloudinary.com/viecqvpk/image/upload/q_auto/f_auto/v1787043179/LOGO_BO2026_WHITEALL_fjymjq.png';
+ 'https://res.cloudinary.com/viecqvpk/image/upload/q_auto/f_auto/v1787043179/LOGO_BO2026_WHITEALL_fjymjq.png';
 const AMBILFOTO_LOGO =
-  'https://res.cloudinary.com/dwyi4d3rq/image/upload/v1765171746/ambilfoto-logo_hvn8s2.png';
+ 'https://res.cloudinary.com/dwyi4d3rq/image/upload/v1765171746/ambilfoto-logo_hvn8s2.png';
 
 const BayanOpenLogin = () => {
   const navigate = useNavigate();
@@ -57,7 +57,7 @@ const BayanOpenLogin = () => {
           className="absolute inset-0 opacity-[0.07]"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
+ 'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
             backgroundSize: '48px 48px',
           }}
         />

@@ -34,8 +34,8 @@ const EditEvent = () => {
     access_code: "",
     watermark_enabled: true,
     price_per_photo: 0,
-    is_collaborative: false,                   // 🆕
-    max_collaborators: null as number | null,  // 🆕
+    is_collaborative: false, // 🆕
+    max_collaborators: null as number | null, // 🆕
     status: "active" as "active" | "completed" | "archived",
     event_latitude: null as number | null,
     event_longitude: null as number | null,
@@ -70,7 +70,7 @@ const EditEvent = () => {
           status: eventData.status,
           event_latitude: (eventData as any).event_latitude || null,
           event_longitude: (eventData as any).event_longitude || null,
-           is_collaborative: (eventData as any).is_collaborative || false,          // 🆕
+           is_collaborative: (eventData as any).is_collaborative || false, // 🆕
           max_collaborators: (eventData as any).max_collaborators || null,
         });
       }
@@ -169,8 +169,8 @@ const EditEvent = () => {
         status: formData.status,
         event_latitude: formData.event_latitude,
         event_longitude: formData.event_longitude,
-        is_collaborative: formData.is_collaborative,            // 🆕
-        max_collaborators: formData.max_collaborators || null,  // 🆕
+        is_collaborative: formData.is_collaborative, // 🆕
+        max_collaborators: formData.max_collaborators || null, // 🆕
       };
 
       const response = await photographerService.updateEvent(eventId!, updateData);
@@ -271,7 +271,7 @@ const EditEvent = () => {
                     required
                   />
                   <p className="text-xs text-muted-foreground">
-                    ⚠️ Mengubah nama akan mengubah URL publik event
+                    ⚠ Mengubah nama akan mengubah URL publik event
                   </p>
                 </div>
 
@@ -406,7 +406,7 @@ const EditEvent = () => {
                   </div>
 
                   {formData.event_latitude && formData.event_longitude ? (
-                    <div className="flex items-center gap-2 text-xs text-green-600">
+                    <div className="flex items-center gap-2 text-xs text-emerald-600">
                       <MapPin className="h-3 w-3" />
                       <span>
                         Event location will appear on FotoMap: {Number(formData.event_latitude).toFixed(6)}, {Number(formData.event_longitude).toFixed(6)}

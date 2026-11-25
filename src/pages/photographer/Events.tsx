@@ -141,7 +141,7 @@ const Events = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'active':
-        return 'bg-green-500/10 text-green-600 border-green-500/20';
+        return 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20';
       case 'completed':
         return 'bg-blue-500/10 text-blue-600 border-blue-500/20';
       case 'archived':
@@ -176,7 +176,7 @@ const Events = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
           <div>
-            <h1 className="text-3xl font-bold">Event Saya</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">Event Saya</h1>
             <p className="text-muted-foreground mt-1">
               Kelola event dan kolaborasi Anda
             </p>
@@ -287,7 +287,7 @@ const Events = () => {
               const isCollaborator = event.my_role === 'collaborator';
 
               return (
-                <Card key={event.id} className="group hover:shadow-lg transition-shadow">
+                <Card key={event.id} className="group hover:border-slate-300 transition-shadow">
                   <CardHeader className="pb-3">
                     <div className="flex items-start justify-between">
                       <div className="flex-1 min-w-0">
@@ -301,7 +301,7 @@ const Events = () => {
                           )}
                           {isOwner && event.is_collaborative && (
                             <span title="Event ini menerima kolaborator">
-                              <Crown className="h-3.5 w-3.5 text-yellow-500 flex-shrink-0" />
+                              <Crown className="h-3.5 w-3.5 text-amber-500 flex-shrink-0" />
                             </span>
                           )}
                         </div>
@@ -410,7 +410,7 @@ const Events = () => {
                         )}
                         {/* FIX: Tampilkan badge role untuk kolaborator */}
                         {isCollaborator && (
-                          <Badge className="bg-purple-500/10 text-purple-600 border-purple-500/20">
+                          <Badge className="bg-blue-500/10 text-blue-600 border-blue-500/20">
                             Bergabung
                           </Badge>
                         )}

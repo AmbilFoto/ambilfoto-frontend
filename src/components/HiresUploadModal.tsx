@@ -117,7 +117,7 @@ const HiResUploadModal = ({ open, onClose, order, onSuccess }: HiResUploadModalP
           <div
             onClick={() => fileInputRef.current?.click()}
             className={`
-              border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-colors
+              border border-dashed rounded-lg p-6 text-center cursor-pointer transition-colors
               ${file ? 'border-primary bg-primary/5' : 'border-muted-foreground/30 hover:border-primary'}
             `}
           >

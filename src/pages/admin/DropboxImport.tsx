@@ -269,7 +269,7 @@ const AdminDropboxImport = () => {
       <Header />
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold flex items-center gap-2">
+          <h1 className="text-2xl font-semibold tracking-tight flex items-center gap-2">
             <Cpu className="w-8 h-8" />
             AI Event Import
           </h1>
@@ -492,8 +492,8 @@ const AdminDropboxImport = () => {
                     <p className="text-2xl font-bold">{processingStatus.progress.processed}</p>
                     <p className="text-xs text-muted-foreground">Processed</p>
                   </div>
-                  <div className="p-3 bg-green-500/10 rounded-lg text-center">
-                    <p className="text-2xl font-bold text-green-600">{processingStatus.progress.successful}</p>
+                  <div className="p-3 bg-emerald-500/10 rounded-lg text-center">
+                    <p className="text-2xl font-bold text-emerald-600">{processingStatus.progress.successful}</p>
                     <p className="text-xs text-muted-foreground">Success</p>
                   </div>
                   <div className="p-3 bg-red-500/10 rounded-lg text-center">
@@ -554,7 +554,7 @@ const AdminDropboxImport = () => {
                           className="flex items-center gap-2 text-sm p-2 bg-muted/50 rounded"
                         >
                           {log.status === 'success' ? (
-                            <CheckCircle2 className="w-4 h-4 text-green-500" />
+                            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                           ) : (
                             <XCircle className="w-4 h-4 text-red-500" />
                           )}
@@ -686,7 +686,8 @@ const AdminDropboxImport = () => {
               </div>
 
               {eventForm.is_for_sale && (
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4">
+                  {/* HIDDEN: FotoPoin price field
                   <div>
                     <Label>Harga (Points)</Label>
                     <Input
@@ -696,6 +697,7 @@ const AdminDropboxImport = () => {
                       onChange={(e) => setEventForm(prev => ({ ...prev, default_price_points: parseInt(e.target.value) || 0 }))}
                     />
                   </div>
+                  */}
                   <div>
                     <Label>Harga (Cash IDR)</Label>
                     <Input
@@ -725,7 +727,7 @@ const AdminDropboxImport = () => {
               <div className="flex items-center justify-between p-4 border rounded-lg">
                 <div className="flex items-center gap-2">
                   {eventForm.is_public ? (
-                    <Globe className="w-5 h-5 text-green-500" />
+                    <Globe className="w-5 h-5 text-emerald-500" />
                   ) : (
                     <Lock className="w-5 h-5 text-amber-500" />
                   )}
@@ -838,7 +840,7 @@ const AdminDropboxImport = () => {
                   <TableRow key={i}>
                     <TableCell>
                       {log.status === 'success' ? (
-                        <Badge variant="default" className="bg-green-500">Success</Badge>
+                        <Badge variant="default" className="bg-emerald-500">Success</Badge>
                       ) : (
                         <Badge variant="destructive">Failed</Badge>
                       )}

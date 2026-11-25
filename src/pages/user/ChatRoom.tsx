@@ -187,7 +187,7 @@ const ChatRoom = () => {
             <div className="space-y-4">
               {Array.from({ length: 6 }).map((_, i) => (
                 <div key={i} className={cn("flex", i % 2 === 0 ? "justify-start" : "justify-end")}>
-                  <Skeleton className={cn("h-12 rounded-2xl", i % 2 === 0 ? "w-48" : "w-32")} />
+                  <Skeleton className={cn("h-12 rounded-xl", i % 2 === 0 ? "w-48" : "w-32")} />
                 </div>
               ))}
             </div>
@@ -234,7 +234,7 @@ const ChatRoom = () => {
                         <p className="text-[10px] text-destructive font-medium mb-0.5 ml-1">Admin</p>
                       )}
                       <div className={cn(
-                        "px-4 py-2 rounded-2xl",
+ "px-4 py-2 rounded-xl",
                         isOwn ? "bg-primary text-primary-foreground rounded-br-md"
                           : msg.sender_role === 'admin' ? "bg-destructive/10 border border-destructive/20 rounded-bl-md"
                           : "bg-muted rounded-bl-md"

@@ -73,18 +73,18 @@ export const PhotoListItem = ({
 
   const getMatchColor = (percentage: number) => {
     if (percentage >= 90)
-      return "bg-green-500/10 text-green-500 border-green-500/30";
+      return "bg-emerald-500/10 text-emerald-500 border-emerald-500/30";
     if (percentage >= 70)
-      return "bg-yellow-500/10 text-yellow-500 border-yellow-500/30";
+      return "bg-amber-500/10 text-amber-500 border-amber-500/30";
     return "bg-orange-500/10 text-orange-500 border-orange-500/30";
   };
 
   return (
-    <Card className="border-2 border-gray-200 shadow-md hover:shadow-xl transition-all duration-300 rounded-xl overflow-hidden bg-white">
+    <Card className="border border-slate-200 shadow-sm hover:shadow-sm transition-all duration-300 rounded-xl overflow-hidden bg-white">
       <div className="p-4 flex items-center gap-4">
         {/* Thumbnail */}
         <div
-          className="h-20 w-20 rounded-xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center shrink-0 relative overflow-hidden cursor-pointer group"
+          className="h-20 w-20 rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center shrink-0 relative overflow-hidden cursor-pointer group"
           onClick={onClick}
         >
           {!imageLoaded && !imageError && (
@@ -115,7 +115,7 @@ export const PhotoListItem = ({
         {/* Info */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5 mb-1">
-            <h3 className="font-semibold truncate text-base text-gray-800">
+            <h3 className="font-semibold truncate text-base text-slate-800">
               {primaryLabel}
             </h3>
             {/* ✅ NEW: standalone badge */}
@@ -127,7 +127,7 @@ export const PhotoListItem = ({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600">
             {secondaryDate && (
               <div className="flex items-center gap-1.5">
                 <Calendar className="h-3.5 w-3.5" />
@@ -157,19 +157,21 @@ export const PhotoListItem = ({
 
         {/* Actions */}
         <div className="flex gap-2 shrink-0 items-center">
-          {cta === "BUY" && (
+          {cta === "BUY" && priceDisplay && (
             <Badge
               variant="secondary"
-              className="gap-1 hidden sm:flex bg-yellow-100 text-yellow-700"
+              className="gap-1 hidden sm:flex bg-amber-100 text-amber-700"
             >
               <Coins className="h-3 w-3" />
-              {priceDisplay || `${photo.price_points || 5} FOTOPOIN`}
+              {/* HIDDEN: FotoPoin price label */}
+              {/* {priceDisplay || `${photo.price_points || 5} FOTOPOIN`} */}
+              {priceDisplay}
             </Badge>
           )}
           {cta === "FREE_DOWNLOAD" && (
             <Badge
               variant="outline"
-              className="gap-1 hidden sm:flex text-green-600 border-green-500/30 bg-green-50"
+              className="gap-1 hidden sm:flex text-emerald-600 border-emerald-500/30 bg-emerald-50"
             >
               GRATIS
             </Badge>
@@ -190,15 +192,15 @@ export const PhotoListItem = ({
                 onToggleFavorite();
               }}
               className={cn(
-                "h-9 w-9 p-0 rounded-lg transition-all",
+ "h-9 w-9 p-0 rounded-lg transition-all",
                 photo.is_favorited
                   ? "text-red-500 hover:text-red-600 hover:bg-red-50"
-                  : "text-gray-400 hover:text-red-500 hover:bg-red-50"
+                  : "text-slate-400 hover:text-red-500 hover:bg-red-50"
               )}
             >
               <Heart
                 className={cn(
-                  "h-4 w-4 transition-all",
+ "h-4 w-4 transition-all",
                   photo.is_favorited && "fill-current"
                 )}
               />
@@ -208,7 +210,7 @@ export const PhotoListItem = ({
           <Button
             size="sm"
             variant="outline"
-            className="rounded-lg border-2 hover:border-blue-400 hover:bg-blue-50"
+            className="rounded-lg border hover:bg-slate-50"
             onClick={onClick}
           >
             <Eye className="mr-1.5 h-4 w-4" />
@@ -218,7 +220,7 @@ export const PhotoListItem = ({
           {cta === "BUY" ? (
             <Button
               size="sm"
-              className="rounded-lg bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 shadow-md"
+              className="rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 shadow-sm"
               onClick={(e) => {
                 e.stopPropagation();
                 onBuy?.();
@@ -240,7 +242,7 @@ export const PhotoListItem = ({
           ) : cta === "FREE_DOWNLOAD" ? (
             <Button
               size="sm"
-              className="rounded-lg bg-green-600 hover:bg-green-500 shadow-md"
+              className="rounded-lg bg-emerald-600 hover:bg-emerald-500 shadow-sm"
               onClick={(e) => {
                 e.stopPropagation();
                 onDownload(downloadId);
@@ -262,7 +264,7 @@ export const PhotoListItem = ({
           ) : (
             <Button
               size="sm"
-              className="rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-md"
+              className="rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-sm"
               onClick={(e) => {
                 e.stopPropagation();
                 onDownload(downloadId);

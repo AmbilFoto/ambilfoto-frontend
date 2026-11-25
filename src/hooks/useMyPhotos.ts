@@ -32,8 +32,6 @@ export function useMyPhotos(autoRefresh = false): UseMyPhotosReturn {
   const prevCountRef = useRef(0);
   const pollingRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const isMountedRef = useRef(true);
-  const pollCountRef = useRef(0);
-  const MAX_POLLS = 12; // 12 × 5s = 60 detik
 
   // ── Matches from biometric enrollment ─────────────────────────
   const fetchAllPhotos = useCallback(async (): Promise<UserPhoto[]> => {
@@ -89,14 +87,6 @@ export function useMyPhotos(autoRefresh = false): UseMyPhotosReturn {
         return;
       }
 
-      pollCountRef.current += 1;
-      if (pollCountRef.current >= MAX_POLLS) {
-        if (pollingRef.current) clearInterval(pollingRef.current);
-        // Setelah 60 detik tidak ada match baru → set final state
-        if (isMountedRef.current) {
-          setMatchState((prev) => prev === "searching" ? "empty" : prev);
-        }
-      }
     } catch {
       // Abaikan error polling
     }
@@ -129,28 +119,39 @@ export function useMyPhotos(autoRefresh = false): UseMyPhotosReturn {
   // ── Mount ─────────────────────────────────────────────────────
   useEffect(() => {
     isMountedRef.current = true;
-    pollCountRef.current = 0;
 
     // Step 1: Langsung tampilkan cache dari DB
     loadCached();
 
-    if (autoRefresh) {
-      // Liveness enrollment already triggers matching; only poll for its result.
-      const startPollingAfter = setTimeout(() => {
-        if (!isMountedRef.current) return;
-        pollingRef.current = setInterval(checkForNewPhotos, 5000);
-      }, 5000);
-
-      return () => {
-        isMountedRef.current = false;
-        clearTimeout(startPollingAfter);
-        if (pollingRef.current) clearInterval(pollingRef.current);
-      };
+    // Step 2: Once per session, ask AI Service to reconcile uploads whose
+    // event was missed. A user who enrolled once never needs to scan again.
+    const lastRefresh = Number(sessionStorage.getItem("ai_match_refresh_at") || 0);
+    if (Date.now() - lastRefresh > 5 * 60 * 1000) {
+      sessionStorage.setItem("ai_match_refresh_at", String(Date.now()));
+      userService.refreshAiMatches().catch(() => {});
     }
+
+    // Step 3: Keep the gallery in sync while it is open. New matches appear
+    // without a reload or a new face scan; polling pauses when the tab is hidden.
+    const startPollingAfter = setTimeout(() => {
+      if (!isMountedRef.current) return;
+      pollingRef.current = setInterval(() => {
+        if (!document.hidden) checkForNewPhotos();
+      }, 15000);
+    }, autoRefresh ? 5000 : 15000);
+
+    const refreshWhenVisible = () => {
+      if (!document.hidden && isMountedRef.current) checkForNewPhotos();
+    };
+    window.addEventListener("focus", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
 
     return () => {
       isMountedRef.current = false;
+      clearTimeout(startPollingAfter);
       if (pollingRef.current) clearInterval(pollingRef.current);
+      window.removeEventListener("focus", refreshWhenVisible);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
     };
   }, [autoRefresh, checkForNewPhotos, loadCached]);
 

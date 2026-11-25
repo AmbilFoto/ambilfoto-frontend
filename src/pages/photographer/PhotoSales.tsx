@@ -93,9 +93,9 @@ const PhotoSales = () => {
     }) || [];
 
   const getRankBadge = (index: number) => {
-    if (index === 0) return <Badge className="bg-gradient-to-r from-yellow-500 to-amber-500 gap-1"><Crown className="h-3 w-3" /> #1 Best Seller</Badge>;
-    if (index === 1) return <Badge className="bg-gradient-to-r from-gray-400 to-gray-500 gap-1"><Sparkles className="h-3 w-3" /> #2</Badge>;
-    if (index === 2) return <Badge className="bg-gradient-to-r from-orange-600 to-orange-700 gap-1"><Flame className="h-3 w-3" /> #3</Badge>;
+    if (index === 0) return <Badge variant="warning" className="gap-1"><Crown className="h-3 w-3" /> #1 Best Seller</Badge>;
+    if (index === 1) return <Badge variant="secondary" className="gap-1"><Sparkles className="h-3 w-3" /> #2</Badge>;
+    if (index === 2) return <Badge variant="outline" className="gap-1"><Flame className="h-3 w-3" /> #3</Badge>;
     return null;
   };
 
@@ -112,7 +112,7 @@ const PhotoSales = () => {
             </Button>
           </Link>
           <div>
-            <h1 className="text-3xl font-bold flex items-center gap-2">
+            <h1 className="text-2xl font-semibold tracking-tight flex items-center gap-2">
               <BarChart3 className="h-8 w-8" />
               Statistik Penjualan Foto
             </h1>
@@ -137,7 +137,7 @@ const PhotoSales = () => {
             </>
           ) : (
             <>
-              <Card className="bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
+              <Card className="bg-white border-slate-200">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-3">
                     <div className="p-2 rounded-lg bg-primary/20">
@@ -154,8 +154,8 @@ const PhotoSales = () => {
               <Card>
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-green-500/20">
-                      <ShoppingCart className="h-5 w-5 text-green-600" />
+                    <div className="p-2 rounded-lg bg-emerald-500/20">
+                      <ShoppingCart className="h-5 w-5 text-emerald-600" />
                     </div>
                     <div>
                       <p className="text-2xl font-bold">{salesData?.summary.total_sales || 0}</p>
@@ -182,8 +182,8 @@ const PhotoSales = () => {
               <Card>
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-purple-500/20">
-                      <TrendingUp className="h-5 w-5 text-purple-600" />
+                    <div className="p-2 rounded-lg bg-blue-500/20">
+                      <TrendingUp className="h-5 w-5 text-blue-600" />
                     </div>
                     <div>
                       <p className="text-2xl font-bold">{formatCurrency(salesData?.summary.avg_revenue_per_photo || 0)}</p>
@@ -198,10 +198,10 @@ const PhotoSales = () => {
 
         {/* Top Performers */}
         {!isLoading && salesData && salesData.top_performers.length > 0 && (
-          <Card className="mb-8 bg-gradient-to-r from-yellow-500/5 via-amber-500/5 to-orange-500/5 border-yellow-500/20">
+          <Card className="mb-6 border-amber-200 bg-amber-50/50">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Crown className="h-5 w-5 text-yellow-500" />
+                <Crown className="h-5 w-5 text-amber-500" />
                 Top Performers
               </CardTitle>
               <CardDescription>Foto dengan penjualan terbaik</CardDescription>
@@ -211,9 +211,9 @@ const PhotoSales = () => {
                 {salesData.top_performers.slice(0, 3).map((photo, index) => (
                   <div 
                     key={photo.photo_id} 
-                    className={`relative rounded-xl overflow-hidden border-2 ${
-                      index === 0 ? 'border-yellow-500/50' : 
-                      index === 1 ? 'border-gray-400/50' : 'border-orange-600/50'
+                    className={`relative rounded-xl overflow-hidden border ${
+                      index === 0 ? 'border-amber-500/50' : 
+                      index === 1 ? 'border-slate-400/50' : 'border-orange-600/50'
                     } animate-fade-in`}
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
@@ -318,9 +318,9 @@ const PhotoSales = () => {
                       />
                       {index < 3 && sortBy === "sales" && (
                         <div className="absolute top-1 left-1">
-                          {index === 0 && <Crown className="h-4 w-4 text-yellow-500 drop-shadow-lg" />}
-                          {index === 1 && <Sparkles className="h-4 w-4 text-gray-400 drop-shadow-lg" />}
-                          {index === 2 && <Flame className="h-4 w-4 text-orange-600 drop-shadow-lg" />}
+                          {index === 0 && <Crown className="h-4 w-4 text-amber-500 drop-shadow-sm" />}
+                          {index === 1 && <Sparkles className="h-4 w-4 text-slate-400 drop-shadow-sm" />}
+                          {index === 2 && <Flame className="h-4 w-4 text-orange-600 drop-shadow-sm" />}
                         </div>
                       )}
                     </div>

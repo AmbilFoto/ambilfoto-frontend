@@ -29,13 +29,13 @@ const TYPE_LABELS: Record<string, string> = {
   graduation: "Wisuda", concert: "Konser", sports: "Olahraga", other: "Lainnya",
 };
 const TYPE_COLORS: Record<string, string> = {
-  wedding:    "bg-pink-100 text-pink-700 border-pink-200",
-  birthday:   "bg-yellow-100 text-yellow-700 border-yellow-200",
-  corporate:  "bg-slate-100 text-slate-700 border-slate-200",
+  wedding: "bg-pink-100 text-pink-700 border-pink-200",
+  birthday: "bg-amber-100 text-amber-700 border-amber-200",
+  corporate: "bg-slate-100 text-slate-700 border-slate-200",
   graduation: "bg-emerald-100 text-emerald-700 border-emerald-200",
-  concert:    "bg-violet-100 text-violet-700 border-violet-200",
-  sports:     "bg-orange-100 text-orange-700 border-orange-200",
-  other:      "bg-gray-100 text-gray-600 border-gray-200",
+  concert: "bg-blue-100 text-blue-700 border-blue-200",
+  sports: "bg-orange-100 text-orange-700 border-orange-200",
+  other: "bg-slate-100 text-slate-600 border-slate-200",
 };
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -57,7 +57,7 @@ type PhotoWithPrice = PublicEventPhoto & {
 const StatCard = ({ icon: Icon, label, value, sub }: {
   icon: React.ElementType; label: string; value: string | number; sub?: string;
 }) => (
-  <div className="flex items-center gap-3 p-4 rounded-2xl bg-muted/50 border border-border">
+  <div className="flex items-center gap-3 p-4 rounded-xl bg-muted/50 border border-border">
     <div className="p-2 rounded-xl bg-background border border-border">
       <Icon className="h-4 w-4 text-muted-foreground" />
     </div>
@@ -105,16 +105,16 @@ function CTAButton({ event, isOwner, isCollaborator, isFull, isJoining, onJoin, 
 
 export default function PublicEventDetailPage() {
   const { eventId } = useParams<{ eventId: string }>();
-  const navigate    = useNavigate();
-  const { toast }   = useToast();
+  const navigate = useNavigate();
+  const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [event, setEvent]                     = useState<PublicEventDetail | null>(null);
-  const [photos, setPhotos]                   = useState<PhotoWithPrice[]>([]);
-  const [isLoading, setIsLoading]             = useState(true);
+  const [event, setEvent] = useState<PublicEventDetail | null>(null);
+  const [photos, setPhotos] = useState<PhotoWithPrice[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [isPhotosLoading, setIsPhotosLoading] = useState(true);
-  const [isJoining, setIsJoining]             = useState(false);
-  const [showUpload, setShowUpload]           = useState(false);
+  const [isJoining, setIsJoining] = useState(false);
+  const [showUpload, setShowUpload] = useState(false);
 
   // ID photographer yang sedang login — diambil dari localStorage
   const [myPhotographerId, setMyPhotographerId] = useState<string | null>(null);
@@ -125,8 +125,8 @@ export default function PublicEventDetailPage() {
 
   // Price edit state
   const [editingPhotoId, setEditingPhotoId] = useState<string | null>(null);
-  const [editingCash, setEditingCash]       = useState<string>("");
-  const [isSavingPrice, setIsSavingPrice]   = useState(false);
+  const [editingCash, setEditingCash] = useState<string>("");
+  const [isSavingPrice, setIsSavingPrice] = useState(false);
 
   // Ambil photographer ID dari localStorage saat mount
   useEffect(() => {
@@ -184,7 +184,7 @@ export default function PublicEventDetailPage() {
     try {
       const res = await photographerService.joinEvent(event.id);
       if (res.success) {
-        toast({ title: "Berhasil bergabung! 🎉", description: "Anda sekarang bisa upload foto ke event ini." });
+        toast({ title: "Berhasil bergabung! ", description: "Anda sekarang bisa upload foto ke event ini." });
         setEvent(prev => prev
           ? { ...prev, my_role: "collaborator", my_status: "approved", can_join: false, can_upload: true }
           : prev);
@@ -247,7 +247,7 @@ export default function PublicEventDetailPage() {
     }
     setIsUploading(false);
     fetchPhotos();
-    const ok  = uploadQueue.filter(p => p.status === "success").length;
+    const ok = uploadQueue.filter(p => p.status === "success").length;
     const bad = uploadQueue.filter(p => p.status === "error").length;
     if (ok > 0) toast({ title: "Upload selesai", description: `${ok} foto berhasil${bad > 0 ? `, ${bad} gagal` : ""}` });
   };
@@ -288,9 +288,9 @@ export default function PublicEventDetailPage() {
     setIsSavingPrice(true);
     try {
       const res = await photographerService.updatePhotoPricing(eventId, photo.id, {
-        price_cash:   rawNum,
+        price_cash: rawNum,
         price_points: 0,
-        is_for_sale:  rawNum > 0,
+        is_for_sale: rawNum > 0,
       });
 
       if (res.success) {
@@ -319,33 +319,33 @@ export default function PublicEventDetailPage() {
   if (isLoading) return (
     <div className="min-h-screen bg-background">
       <PhotographerHeader />
-      <div className="h-56 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-900 animate-pulse" />
+      <div className="h-56 bg-gradient-to-br from-slate-900 via-blue-950 to-blue-900 animate-pulse" />
       <main className="container mx-auto px-4 py-8 space-y-4">
         <Skeleton className="h-8 w-64" />
-        <div className="grid md:grid-cols-3 gap-4">{[1,2,3].map(i => <Skeleton key={i} className="h-20 rounded-2xl" />)}</div>
-        <Skeleton className="h-64 rounded-2xl" />
+        <div className="grid md:grid-cols-3 gap-4">{[1,2,3].map(i => <Skeleton key={i} className="h-20 rounded-xl" />)}</div>
+        <Skeleton className="h-64 rounded-xl" />
       </main>
     </div>
   );
 
   if (!event) return null;
 
-  const tColor         = TYPE_COLORS[event.event_type?.toLowerCase() ?? "other"] ?? TYPE_COLORS.other;
-  const tLabel         = TYPE_LABELS[event.event_type?.toLowerCase() ?? "other"] ?? event.event_type ?? "Lainnya";
-  const isFull         = event.slots_remaining !== null && event.slots_remaining <= 0;
-  const isOwner        = event.my_role === "owner";
+  const tColor = TYPE_COLORS[event.event_type?.toLowerCase() ?? "other"] ?? TYPE_COLORS.other;
+  const tLabel = TYPE_LABELS[event.event_type?.toLowerCase() ?? "other"] ?? event.event_type ?? "Lainnya";
+  const isFull = event.slots_remaining !== null && event.slots_remaining <= 0;
+  const isOwner = event.my_role === "owner";
   const isCollaborator = event.my_role === "collaborator" && event.my_status === "approved";
-  const canUpload      = isOwner || isCollaborator;
+  const canUpload = isOwner || isCollaborator;
 
   return (
     <div className="min-h-screen bg-background">
       <PhotographerHeader />
 
       {/* ── Hero ── */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-900">
+      <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-blue-900">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -top-32 -right-32 w-[28rem] h-[28rem] rounded-full bg-blue-500/10 blur-3xl" />
-          <div className="absolute bottom-0 left-1/3 w-56 h-56 rounded-full bg-indigo-500/10 blur-2xl" />
+          <div className="absolute bottom-0 left-1/3 w-56 h-56 rounded-full bg-blue-500/10 blur-2xl" />
           <div className="absolute inset-0 opacity-[0.025]"
             style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "28px 28px" }} />
         </div>
@@ -367,7 +367,7 @@ export default function PublicEventDetailPage() {
                 {isOwner && <span className="text-xs px-2.5 py-1 rounded-full font-medium bg-amber-400/20 text-amber-300 border border-amber-400/30">Event Anda</span>}
                 {isCollaborator && <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-400/30"><ShieldCheck className="h-3 w-3" /> Kolaborator</span>}
               </div>
-              <h1 className="text-2xl md:text-4xl font-bold text-white leading-tight mb-3 break-words">{event.event_name}</h1>
+              <h1 className="text-2xl md:text-2xl font-semibold tracking-tight text-white leading-tight mb-3 break-words">{event.event_name}</h1>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-white/55 text-sm">
                 <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" />{format(new Date(event.event_date), "d MMMM yyyy", { locale: localeId })}</span>
                 {event.location && <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4" />{event.location}</span>}
@@ -400,7 +400,7 @@ export default function PublicEventDetailPage() {
 
         {/* ── Upload Panel ── */}
         {canUpload && showUpload && (
-          <div className="rounded-2xl border border-blue-200 bg-blue-50/50 p-5 space-y-4">
+          <div className="rounded-xl border border-blue-200 bg-white p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-semibold flex items-center gap-2 text-blue-900">
                 <Upload className="h-4 w-4 text-blue-600" /> Upload Foto ke Event
@@ -413,7 +413,7 @@ export default function PublicEventDetailPage() {
             </div>
             <input ref={fileInputRef} type="file" accept="image/*" multiple onChange={handleFileSelect} className="hidden" />
             <div onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-blue-300 rounded-xl p-8 text-center cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition-colors">
+              className="border border-dashed border-blue-300 rounded-xl p-8 text-center cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition-colors">
               <Upload className="h-8 w-8 mx-auto text-blue-400 mb-2" />
               <p className="font-medium text-blue-700 text-sm">Klik untuk pilih foto</p>
               <p className="text-xs text-blue-500 mt-1">JPG, PNG, WEBP</p>
@@ -440,10 +440,10 @@ export default function PublicEventDetailPage() {
                       <div className="aspect-square rounded-lg overflow-hidden bg-muted border relative">
                         <img src={item.preview} alt={item.file.name} className="w-full h-full object-cover" />
                         <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center">
-                          {item.status === "pending"   && <span className="text-white text-xs">Menunggu</span>}
+                          {item.status === "pending" && <span className="text-white text-xs">Menunggu</span>}
                           {item.status === "uploading" && <><Loader2 className="h-5 w-5 text-white animate-spin mb-1" /><span className="text-white text-xs">{item.progress}%</span></>}
-                          {item.status === "success"   && <><CheckCircle className="h-5 w-5 text-emerald-400 mb-1" /><span className="text-white text-xs">{item.facesDetected} wajah</span></>}
-                          {item.status === "error"     && <><AlertCircle className="h-5 w-5 text-red-400 mb-1" /><span className="text-white text-xs">Gagal</span></>}
+                          {item.status === "success" && <><CheckCircle className="h-5 w-5 text-emerald-400 mb-1" /><span className="text-white text-xs">{item.facesDetected} wajah</span></>}
+                          {item.status === "error" && <><AlertCircle className="h-5 w-5 text-red-400 mb-1" /><span className="text-white text-xs">Gagal</span></>}
                         </div>
                         {item.status === "pending" && (
                           <button onClick={() => removeFromQueue(item.id)}
@@ -467,7 +467,7 @@ export default function PublicEventDetailPage() {
           <div className="md:col-span-2 space-y-5">
 
             {event.description && (
-              <div className="rounded-2xl border border-border bg-card p-5">
+              <div className="rounded-xl border border-border bg-card p-5">
                 <h2 className="font-semibold text-base mb-2">Tentang Event</h2>
                 <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">{event.description}</p>
               </div>
@@ -475,7 +475,7 @@ export default function PublicEventDetailPage() {
 
             {/* Status notices */}
             {isCollaborator && !isOwner && (
-              <div className="flex items-start gap-3 rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+              <div className="flex items-start gap-3 rounded-xl bg-emerald-50 border border-emerald-200 p-4">
                 <CheckCircle className="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="font-semibold text-emerald-800 text-sm">Anda adalah Kolaborator</p>
@@ -484,7 +484,7 @@ export default function PublicEventDetailPage() {
               </div>
             )}
             {isOwner && (
-              <div className="flex items-start gap-3 rounded-2xl bg-blue-50 border border-blue-200 p-4">
+              <div className="flex items-start gap-3 rounded-xl bg-blue-50 border border-blue-200 p-4">
                 <ShieldCheck className="h-5 w-5 text-blue-500 mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="font-semibold text-blue-800 text-sm">Ini Event Anda</p>
@@ -493,7 +493,7 @@ export default function PublicEventDetailPage() {
               </div>
             )}
             {!event.is_collaborative && !isOwner && !isCollaborator && (
-              <div className="flex items-start gap-3 rounded-2xl bg-slate-50 border border-slate-200 p-4">
+              <div className="flex items-start gap-3 rounded-xl bg-slate-50 border border-slate-200 p-4">
                 <Lock className="h-5 w-5 text-slate-400 mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="font-semibold text-slate-700 text-sm">Event Hanya Baca</p>
@@ -502,7 +502,7 @@ export default function PublicEventDetailPage() {
               </div>
             )}
             {event.is_collaborative && isFull && !isOwner && !isCollaborator && (
-              <div className="flex items-start gap-3 rounded-2xl bg-red-50 border border-red-200 p-4">
+              <div className="flex items-start gap-3 rounded-xl bg-red-50 border border-red-200 p-4">
                 <Lock className="h-5 w-5 text-red-400 mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="font-semibold text-red-700 text-sm">Slot Penuh</p>
@@ -512,7 +512,7 @@ export default function PublicEventDetailPage() {
             )}
 
             {/* ── Photo Gallery ── */}
-            <div className="rounded-2xl border border-border bg-card p-5">
+            <div className="rounded-xl border border-border bg-card p-5">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="font-semibold flex items-center gap-2">
                   <ImageIcon className="h-4 w-4 text-muted-foreground" />
@@ -561,7 +561,7 @@ export default function PublicEventDetailPage() {
                     const uploaderDisplay =
                       photo.uploader_business_name ||
                       photo.uploader_name ||
-                      'Fotografer';
+ 'Fotografer';
 
                     return (
                       <div key={photo.id} className="group rounded-xl overflow-hidden border border-border bg-card">
@@ -588,7 +588,7 @@ export default function PublicEventDetailPage() {
                             <Camera className="h-3 w-3 flex-shrink-0" />
                             <span className="truncate flex-1">{uploaderDisplay}</span>
                             {isMyPhoto && (
-                              <span className="flex-shrink-0 text-[10px] px-1.5 py-0.5 rounded-full bg-primary/10 text-primary font-medium border border-primary/20">
+                              <span className="flex-shrink-0 text-[10px] px-1.5 py-0.5 rounded-full bg-primary/10 text-primary font-medium border border-slate-200">
                                 Anda
                               </span>
                             )}
@@ -627,7 +627,7 @@ export default function PublicEventDetailPage() {
                                     <X className="h-3 w-3" />
                                   </Button>
                                 </div>
-                                <p className={`text-xs font-medium ${editingCash && parseInt(editingCash) > 0 ? "text-primary" : "text-green-600"}`}>
+                                <p className={`text-xs font-medium ${editingCash && parseInt(editingCash) > 0 ? "text-primary" : "text-emerald-600"}`}>
                                   {editingCash && parseInt(editingCash) > 0
                                     ? `= ${formatRupiah(parseInt(editingCash))}`
                                     : "= Gratis"}
@@ -637,7 +637,7 @@ export default function PublicEventDetailPage() {
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-1">
                                   <DollarSign className="h-3.5 w-3.5 text-emerald-500" />
-                                  <span className={`text-xs font-semibold ${isForSale ? "text-foreground" : "text-green-600"}`}>
+                                  <span className={`text-xs font-semibold ${isForSale ? "text-foreground" : "text-emerald-600"}`}>
                                     {formatRupiah(priceCash)}
                                   </span>
                                 </div>
@@ -670,7 +670,7 @@ export default function PublicEventDetailPage() {
 
           {/* Right sidebar */}
           <div className="space-y-4">
-            <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
+            <div className="rounded-xl border border-border bg-card p-5 space-y-4">
               <h2 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">Info Event</h2>
               <dl className="space-y-3 text-sm">
                 <div className="flex items-start gap-2">
@@ -738,7 +738,7 @@ export default function PublicEventDetailPage() {
 
             {/* Tips harga — hanya tampil jika ada foto milik sendiri */}
             {canUpload && photos.length > 0 && (
-              <div className="rounded-2xl border border-border bg-card p-4 space-y-2">
+              <div className="rounded-xl border border-border bg-card p-4 space-y-2">
                 <p className="text-xs font-semibold flex items-center gap-1.5">
                   <DollarSign className="h-3.5 w-3.5 text-emerald-500" /> Tips Harga
                 </p>
@@ -748,7 +748,7 @@ export default function PublicEventDetailPage() {
                   Hanya foto yang Anda upload yang dapat diubah harganya.
                 </p>
                 <div className="flex flex-wrap gap-1.5 pt-0.5">
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-medium">Rp 0 = Gratis</span>
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-medium">Rp 0 = Gratis</span>
                   <span className="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-medium">Kelipatan Rp 1.000</span>
                 </div>
               </div>

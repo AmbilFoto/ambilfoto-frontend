@@ -1,12 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Loader2, ArrowLeft } from "lucide-react";
 import { FaceCamera } from "@/components/camera/FaceCamera";
 import { useAuth } from "@/contexts/AuthContext";
@@ -52,7 +45,7 @@ const FaceLogin = () => {
     const script = document.createElement("script");
     script.id = "cf-turnstile-script";
     script.src =
-      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+ "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
     script.async = true;
     script.defer = true;
     script.onload = () => setTurnstileReady(true);
@@ -79,10 +72,10 @@ const FaceLogin = () => {
       callback: (token: string) => {
         setTurnstileToken(token);
       },
-      "expired-callback": () => {
+ "expired-callback": () => {
         setTurnstileToken(null);
       },
-      "error-callback": () => {
+ "error-callback": () => {
         setTurnstileToken(null);
       },
     });
@@ -130,52 +123,44 @@ const FaceLogin = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-secondary/5 to-background p-4">
-      <div className="w-full max-w-lg">
+    <div className="relative min-h-[100svh] bg-slate-950">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 p-4">
         <Link
           to="/login"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6 transition-smooth"
+          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-2 text-[13px] font-medium text-white backdrop-blur transition-colors hover:bg-black/60"
         >
           <ArrowLeft className="h-4 w-4" />
-          Kembali ke Login
+          Kembali
         </Link>
-
-        <Card className="shadow-strong border-border/50">
-          <CardHeader className="space-y-1">
-            <CardTitle className="text-2xl">
-              Masuk dengan Pengenalan Wajah
-            </CardTitle>
-            <CardDescription>
-              Posisikan wajah Anda dalam bingkai — galeri foto Anda langsung tampil setelah login
-            </CardDescription>
-          </CardHeader>
-
-          <CardContent className="space-y-6">
-            {/* ✅ Turnstile */}
-            <div className="flex justify-center">
-              <div ref={turnstileRef} />
-              {!turnstileReady && (
-                <div className="flex items-center gap-2 text-sm text-muted-foreground py-3">
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Memuat verifikasi keamanan...
-                </div>
-              )}
-            </div>
-
-            {/* Face Camera */}
-            <FaceCamera
-              onCapture={handleCapture}
-              mode="scan"
-              isProcessing={isProcessing || !turnstileToken}
-            />
-
-            <p className="text-xs text-center text-muted-foreground">
-              Data wajah Anda dienkripsi dan tidak akan pernah dibagikan.
-              Kami menggunakannya hanya untuk memverifikasi identitas Anda.
-            </p>
-          </CardContent>
-        </Card>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-2 text-[13px] font-medium text-white backdrop-blur">
+          Masuk dengan wajah
+        </span>
       </div>
+
+      <FaceCamera
+        immersive
+        mode="scan"
+        onCapture={handleCapture}
+        isProcessing={isProcessing}
+        disabled={!turnstileToken}
+      >
+        <div className="space-y-1.5">
+          <div className="flex min-h-[76px] items-center justify-center rounded-xl bg-white px-2 py-1.5">
+            <div ref={turnstileRef} />
+            {!turnstileReady && (
+              <span className="flex items-center gap-2 px-3 text-xs text-slate-500">
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Memuat verifikasi keamanan...
+              </span>
+            )}
+          </div>
+          <p className="text-[11px] text-white/60">
+            {turnstileToken
+              ? "Verifikasi keamanan selesai. Ambil foto untuk masuk."
+              : "Selesaikan verifikasi keamanan di atas untuk melanjutkan."}
+          </p>
+        </div>
+      </FaceCamera>
     </div>
   );
 };

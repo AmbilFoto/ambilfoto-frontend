@@ -147,8 +147,8 @@ const AdminUsers = () => {
       <div className="container mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold">User Management</h1>
-            <p className="text-muted-foreground">Kelola semua pengguna sistem</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Pengguna</h1>
+            <p className="mt-1 text-sm text-slate-500">Kelola akun, peran, dan status verifikasi.</p>
           </div>
           <Button onClick={() => setShowCreateAdmin(true)}>
             <UserPlus className="w-4 h-4 mr-2" />
@@ -157,9 +157,8 @@ const AdminUsers = () => {
         </div>
 
         {/* Filters */}
-        <Card className="mb-6">
-          <CardContent className="pt-6">
-            <div className="flex flex-col md:flex-row gap-4">
+        <Card className="mb-4 p-4">
+          <div className="flex flex-col gap-3 md:flex-row">
               <div className="flex-1 flex gap-2">
                 <Input
                   placeholder="Cari nama, email, atau telepon..."
@@ -192,12 +191,11 @@ const AdminUsers = () => {
                   <SelectItem value="false">Belum Verifikasi</SelectItem>
                 </SelectContent>
               </Select>
-            </div>
-          </CardContent>
+          </div>
         </Card>
 
         {/* Users Table */}
-        <Card>
+        <Card className="overflow-hidden">
           <CardContent className="p-0">
             <Table>
               <TableHeader>

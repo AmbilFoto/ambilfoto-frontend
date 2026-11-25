@@ -92,8 +92,8 @@ interface CoverageData {
 
 // Palet warna untuk grafik (ganti purple dengan biru dan kuning)
 const GRADIENT_COLORS = [
-  '#6366f1', '#3b82f6', '#0ea5e9', '#f59e0b', '#10b981',
-  '#06b6d4', '#84cc16', '#eab308', '#ef4444', '#f97316'
+ '#6366f1', '#3b82f6', '#0ea5e9', '#f59e0b', '#10b981',
+ '#06b6d4', '#84cc16', '#eab308', '#ef4444', '#f97316'
 ];
 
 const CHART_COLORS = {
@@ -115,7 +115,7 @@ const safePercentage = (value: number | string | undefined | null): number => {
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-background/95 backdrop-blur-sm border border-border rounded-lg p-3 shadow-xl">
+      <div className="bg-background/95 backdrop-blur-sm border border-border rounded-lg p-3 shadow-sm">
         <p className="font-semibold text-foreground">{label}</p>
         <p className="text-sm text-primary font-bold">
           {payload[0].value} fotografer
@@ -240,14 +240,14 @@ const AdminPhotographerStatistics = () => {
   ] : [];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
+    <div className="min-h-screen bg-white">
       <Header />
       
       <main className="container mx-auto px-4 py-8">
         {/* Bagian Header */}
         <div className="flex items-center justify-between mb-8">
           <div className="space-y-2">
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-primary via-blue-500 to-yellow-500 bg-clip-text text-transparent">
+            <h1 className="text-2xl font-semibold tracking-tight ">
               Analitik Fotografer
             </h1>
             <p className="text-muted-foreground flex items-center gap-2">
@@ -260,7 +260,7 @@ const AdminPhotographerStatistics = () => {
               variant="outline" 
               size="sm" 
               onClick={loadData}
-              className="hover:bg-blue-500 transition-all"
+              className="transition-colors hover:bg-slate-50"
             >
               <RefreshCw className="h-4 w-4 mr-2" />
               Refresh
@@ -281,7 +281,7 @@ const AdminPhotographerStatistics = () => {
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             {[1, 2, 3, 4].map((i) => (
-              <Card key={i} className="border-primary/20">
+              <Card key={i} className="border-slate-200">
                 <CardContent className="pt-6">
                   <Skeleton className="h-24 w-full" />
                 </CardContent>
@@ -290,15 +290,14 @@ const AdminPhotographerStatistics = () => {
           </div>
         ) : summary && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <Card className="relative overflow-hidden border-primary/20 hover:border-primary/40 transition-all group">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent" />
+            <Card className="relative overflow-hidden border-slate-200 hover:border-primary/40 transition-all group">
               <CardContent className="pt-6 relative">
                 <div className="text-center space-y-2">
                   <div className="relative inline-block">
                     <div className="absolute inset-0 bg-primary/20 blur-xl rounded-full group-hover:bg-primary/30 transition-all" />
                     <Users className="h-10 w-10 mx-auto text-primary relative" />
                   </div>
-                  <p className="text-4xl font-bold bg-gradient-to-br from-primary to-blue-600 bg-clip-text text-transparent">
+                  <p className="text-2xl font-semibold tracking-tight ">
                     {summary.total_photographers}
                   </p>
                   <p className="text-sm font-medium text-muted-foreground">Total Fotografer</p>
@@ -306,19 +305,18 @@ const AdminPhotographerStatistics = () => {
               </CardContent>
             </Card>
 
-            <Card className="relative overflow-hidden border-green-500/20 hover:border-green-500/40 transition-all group">
-              <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 via-green-500/5 to-transparent" />
+            <Card className="relative overflow-hidden border-emerald-500/20 hover:border-emerald-500/40 transition-all group">
               <CardContent className="pt-6 relative">
                 <div className="text-center space-y-2">
                   <div className="relative inline-block">
-                    <div className="absolute inset-0 bg-green-500/20 blur-xl rounded-full group-hover:bg-green-500/30 transition-all" />
-                    <MapPin className="h-10 w-10 mx-auto text-green-600 relative" />
+                    <div className="absolute inset-0 bg-emerald-500/20 blur-xl rounded-full group-hover:bg-emerald-500/30 transition-all" />
+                    <MapPin className="h-10 w-10 mx-auto text-emerald-600 relative" />
                   </div>
-                  <p className="text-4xl font-bold text-green-600">
+                  <p className="text-2xl font-semibold tracking-tight text-emerald-600">
                     {summary.photographers_with_location}
                   </p>
                   <p className="text-sm font-medium text-muted-foreground">Dengan Lokasi</p>
-                  <Badge variant="secondary" className="bg-green-500/10 text-green-600 border-green-500/20">
+                  <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20">
                     {safePercentage(summary.location_completion_rate).toFixed(1)}%
                   </Badge>
                 </div>
@@ -326,7 +324,6 @@ const AdminPhotographerStatistics = () => {
             </Card>
 
             <Card className="relative overflow-hidden border-blue-500/20 hover:border-blue-500/40 transition-all group">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-blue-500/5 to-transparent" />
               <CardContent className="pt-6 relative">
                 <div className="text-center space-y-2">
                   <div className="relative inline-block">
@@ -344,15 +341,14 @@ const AdminPhotographerStatistics = () => {
               </CardContent>
             </Card>
 
-            <Card className="relative overflow-hidden border-yellow-500/20 hover:border-yellow-500/40 transition-all group">
-              <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/10 via-yellow-500/5 to-transparent" />
+            <Card className="relative overflow-hidden border-amber-500/20 hover:border-amber-500/40 transition-all group">
               <CardContent className="pt-6 relative">
                 <div className="text-center space-y-2">
                   <div className="relative inline-block">
-                    <div className="absolute inset-0 bg-yellow-500/20 blur-xl rounded-full group-hover:bg-yellow-500/30 transition-all" />
-                    <BarChart3 className="h-10 w-10 mx-auto text-yellow-600 relative" />
+                    <div className="absolute inset-0 bg-amber-500/20 blur-xl rounded-full group-hover:bg-amber-500/30 transition-all" />
+                    <BarChart3 className="h-10 w-10 mx-auto text-amber-600 relative" />
                   </div>
-                  <p className="text-xl font-bold text-yellow-600 truncate px-2">
+                  <p className="text-xl font-bold text-amber-600 truncate px-2">
                     {summary.top_city || 'T/A'}
                   </p>
                   <p className="text-sm font-medium text-muted-foreground">Kota Teratas</p>
@@ -369,8 +365,7 @@ const AdminPhotographerStatistics = () => {
         {!loading && coverage && summary && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
             {/* Statistik Cakupan */}
-            <Card className="lg:col-span-1 border-primary/20 relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent" />
+            <Card className="lg:col-span-1 border-slate-200 relative overflow-hidden">
               <CardHeader className="relative">
                 <CardTitle className="flex items-center gap-2">
                   <Globe className="h-5 w-5 text-primary" />
@@ -381,15 +376,15 @@ const AdminPhotographerStatistics = () => {
               <CardContent className="relative">
                 <div className="space-y-6">
                   <div className="text-center p-4 rounded-lg bg-primary/5 border border-primary/10">
-                    <p className="text-5xl font-bold bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
+                    <p className="text-5xl font-bold ">
                       {coverage.total_provinces}
                     </p>
                     <p className="text-sm font-medium text-muted-foreground mt-2">Provinsi Tercakup</p>
                     <p className="text-xs text-muted-foreground">dari 34 provinsi</p>
                   </div>
                   
-                  <div className="text-center p-4 rounded-lg bg-green-500/5 border border-green-500/10">
-                    <p className="text-5xl font-bold text-green-600">{coverage.total_cities}</p>
+                  <div className="text-center p-4 rounded-lg bg-emerald-500/5 border border-emerald-500/10">
+                    <p className="text-5xl font-bold text-emerald-600">{coverage.total_cities}</p>
                     <p className="text-sm font-medium text-muted-foreground mt-2">Kota Terjangkau</p>
                     <p className="text-xs text-muted-foreground">di seluruh Indonesia</p>
                   </div>
@@ -418,7 +413,7 @@ const AdminPhotographerStatistics = () => {
                           y="50%"
                           textAnchor="middle"
                           dominantBaseline="middle"
-                          className="text-3xl font-bold fill-primary"
+                          className="text-2xl font-semibold tracking-tight fill-primary"
                         >
                           {coverageRadialData[0]?.value.toFixed(1)}%
                         </text>
@@ -439,11 +434,10 @@ const AdminPhotographerStatistics = () => {
             </Card>
 
             {/* Grafik Pie Kelengkapan Lokasi - DIPERBESAR */}
-            <Card className="lg:col-span-2 border-primary/20 relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent" />
+            <Card className="lg:col-span-2 border-slate-200 relative overflow-hidden">
               <CardHeader className="relative">
                 <CardTitle className="flex items-center gap-2">
-                  <Target className="h-5 w-5 text-green-600" />
+                  <Target className="h-5 w-5 text-emerald-600" />
                   Ikhtisar Kelengkapan Lokasi
                 </CardTitle>
                 <CardDescription>Distribusi fotografer dengan data lokasi</CardDescription>
@@ -492,8 +486,7 @@ const AdminPhotographerStatistics = () => {
           {/* Tab Provinsi */}
           <TabsContent value="provinces" className="space-y-6">
             {/* Grafik Bar */}
-            <Card className="border-primary/20 relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent" />
+            <Card className="border-slate-200 relative overflow-hidden">
               <CardHeader className="relative">
                 <CardTitle>Distribusi 10 Provinsi Teratas</CardTitle>
                 <CardDescription>Representasi visual kepadatan fotografer berdasarkan provinsi</CardDescription>
@@ -534,7 +527,7 @@ const AdminPhotographerStatistics = () => {
             </Card>
 
             {/* Tampilan Daftar */}
-            <Card className="border-primary/20">
+            <Card className="border-slate-200">
               <CardHeader>
                 <CardTitle>Peringkat Provinsi Terperinci</CardTitle>
                 <CardDescription>Rincian lengkap fotografer per provinsi</CardDescription>
@@ -556,15 +549,14 @@ const AdminPhotographerStatistics = () => {
                         className="group relative overflow-hidden flex items-center justify-between p-5 rounded-xl border border-primary/10 hover:border-primary/30 bg-gradient-to-r from-background via-background to-primary/5 hover:to-primary/10 transition-all cursor-pointer"
                         onClick={() => setSelectedProvince(prov.province_id)}
                       >
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                         <div className="flex items-center gap-4 relative">
                           <Badge 
                             variant="outline" 
                             className={`text-lg font-bold w-12 h-12 flex items-center justify-center ${
-                              idx === 0 ? 'bg-yellow-500/10 text-yellow-600 border-yellow-500/30' :
-                              idx === 1 ? 'bg-gray-400/10 text-gray-600 border-gray-400/30' :
+                              idx === 0 ? 'bg-amber-500/10 text-amber-600 border-amber-500/30' :
+                              idx === 1 ? 'bg-slate-400/10 text-slate-600 border-slate-400/30' :
                               idx === 2 ? 'bg-orange-500/10 text-orange-600 border-orange-500/30' :
-                              'bg-primary/10 text-primary border-primary/30'
+ 'bg-primary/10 text-primary border-primary/30'
                             }`}
                           >
                             {idx + 1}
@@ -585,7 +577,7 @@ const AdminPhotographerStatistics = () => {
                           </div>
                         </div>
                         <div className="text-right relative">
-                          <p className="text-3xl font-bold bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
+                          <p className="text-2xl font-semibold tracking-tight ">
                             {prov.total}
                           </p>
                           <p className="text-xs text-muted-foreground font-medium">fotografer</p>
@@ -601,8 +593,7 @@ const AdminPhotographerStatistics = () => {
           {/* Tab Kota - DIGANTI JADI DONUT CHART */}
           <TabsContent value="cities" className="space-y-6">
             {/* Grafik Donut Chart */}
-            <Card className="border-primary/20 relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent" />
+            <Card className="border-slate-200 relative overflow-hidden">
               <CardHeader className="relative">
                 <div className="flex items-center justify-between">
                   <div>
@@ -653,7 +644,7 @@ const AdminPhotographerStatistics = () => {
             </Card>
 
             {/* Tampilan Daftar */}
-            <Card className="border-primary/20">
+            <Card className="border-slate-200">
               <CardHeader>
                 <CardTitle>Peringkat Kota Terperinci</CardTitle>
                 <CardDescription>
@@ -679,7 +670,6 @@ const AdminPhotographerStatistics = () => {
                         key={city.city_id}
                         className="group relative overflow-hidden flex items-center justify-between p-5 rounded-xl border border-blue-500/10 hover:border-blue-500/30 bg-gradient-to-r from-background via-background to-blue-500/5 hover:to-blue-500/10 transition-all"
                       >
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                         <div className="flex items-center gap-4 relative">
                           <Badge 
                             variant="outline" 
@@ -696,7 +686,7 @@ const AdminPhotographerStatistics = () => {
                           </div>
                         </div>
                         <div className="text-right relative">
-                          <p className="text-3xl font-bold text-blue-600">{city.total}</p>
+                          <p className="text-2xl font-semibold tracking-tight text-blue-600">{city.total}</p>
                           <p className="text-xs text-muted-foreground font-medium">fotografer</p>
                         </div>
                       </div>

@@ -156,7 +156,7 @@ export const EarningDetailModal = ({ earning, open, onClose }: EarningDetailModa
 
   return (
     <Dialog open={open} onOpenChange={(o) => { if (!o) onClose(); }}>
-      <DialogContent className="max-w-sm w-full p-0 overflow-hidden rounded-2xl border-0 shadow-2xl gap-0">
+      <DialogContent className="max-w-sm w-full p-0 overflow-hidden rounded-xl border-0 shadow-sm gap-0">
 
         {/* ── Header: Status strip ── */}
         <div className="bg-emerald-500 px-6 pt-6 pb-5 relative">

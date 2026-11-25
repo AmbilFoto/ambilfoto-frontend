@@ -24,46 +24,46 @@ declare global {
 type Step = 1 | 2 | 3;
 
 const STEPS = [
-  { num: 1 as Step, label: "Info Dasar",   icon: Calendar },
+  { num: 1 as Step, label: "Info Dasar", icon: Calendar },
   { num: 2 as Step, label: "Lokasi & Peta", icon: MapPin },
-  { num: 3 as Step, label: "Pengaturan",   icon: Users },
+  { num: 3 as Step, label: "Pengaturan", icon: Users },
 ];
 
 const EVENT_TYPES = [
-  { value: "wedding",    label: "💍 Wedding" },
-  { value: "birthday",   label: "🎂 Ulang Tahun" },
-  { value: "corporate",  label: "🏢 Korporat" },
+  { value: "wedding", label: "💍 Wedding" },
+  { value: "birthday", label: "🎂 Ulang Tahun" },
+  { value: "corporate", label: "🏢 Korporat" },
   { value: "graduation", label: "🎓 Wisuda" },
-  { value: "concert",    label: "🎵 Konser" },
-  { value: "sports",     label: "⚽ Olahraga" },
-  { value: "other",      label: "✨ Lainnya" },
+  { value: "concert", label: "🎵 Konser" },
+  { value: "sports", label: "⚽ Olahraga" },
+  { value: "other", label: " Lainnya" },
 ];
 
 const CreateEvent = () => {
-  const navigate  = useNavigate();
+  const navigate = useNavigate();
   const { toast } = useToast();
-  const mapRef    = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
   const leafletMap = useRef<any>(null);
-  const markerRef  = useRef<any>(null);
+  const markerRef = useRef<any>(null);
 
-  const [step,       setStep]       = useState<Step>(1);
-  const [isLoading,  setIsLoading]  = useState(false);
+  const [step, setStep] = useState<Step>(1);
+  const [isLoading, setIsLoading] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
-  const [mapReady,   setMapReady]   = useState(false);
+  const [mapReady, setMapReady] = useState(false);
 
   const [form, setForm] = useState({
-    event_name:        "",
-    event_type:        "",
-    event_date:        "",
-    location:          "",
-    description:       "",
-    is_public:         true,
-    access_code:       "",
+    event_name: "",
+    event_type: "",
+    event_date: "",
+    location: "",
+    description: "",
+    is_public: true,
+    access_code: "",
     watermark_enabled: true,
-    is_collaborative:  true,         // default ON — platform kolaboratif
+    is_collaborative: true, // default ON — platform kolaboratif
     max_collaborators: null as number | null,
-    event_latitude:    null as number | null,
-    event_longitude:   null as number | null,
+    event_latitude: null as number | null,
+    event_longitude: null as number | null,
   });
 
   const set = (field: string, value: any) =>
@@ -75,14 +75,14 @@ const CreateEvent = () => {
     if (document.getElementById("leaflet-css")) return;
 
     const css = document.createElement("link");
-    css.id    = "leaflet-css";
-    css.rel   = "stylesheet";
-    css.href  = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
+    css.id = "leaflet-css";
+    css.rel = "stylesheet";
+    css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
     document.head.appendChild(css);
 
-    const script    = document.createElement("script");
-    script.src      = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
-    script.onload   = () => setMapReady(true);
+    const script = document.createElement("script");
+    script.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+    script.onload = () => setMapReady(true);
     document.head.appendChild(script);
   }, []);
 
@@ -90,8 +90,8 @@ const CreateEvent = () => {
   useEffect(() => {
     if (step !== 2 || !mapReady || !mapRef.current || leafletMap.current) return;
 
-    const L   = window.L;
-    const lat = form.event_latitude  ?? -2.5489;
+    const L = window.L;
+    const lat = form.event_latitude ?? -2.5489;
     const lng = form.event_longitude ?? 118.0149;
     const zoom = form.event_latitude ? 14 : 5;
 
@@ -108,7 +108,7 @@ const CreateEvent = () => {
         border-radius:50% 50% 50% 0;transform:rotate(-45deg);
         border:3px solid white;box-shadow:0 4px 15px rgba(59,130,246,0.5);
         display:flex;align-items:center;justify-content:center;">
-        <span style="transform:rotate(45deg);font-size:14px;">📸</span>
+        <span style="transform:rotate(45deg);font-size:14px;"></span>
       </div>`,
       className: "", iconSize: [36, 36], iconAnchor: [18, 36],
     });
@@ -119,7 +119,7 @@ const CreateEvent = () => {
         markerRef.current = L.marker([lt, ln], { icon: makeIcon(), draggable: true }).addTo(map);
         markerRef.current.on("dragend", (e: any) => {
           const p = e.target.getLatLng();
-          set("event_latitude",  parseFloat(p.lat.toFixed(6)));
+          set("event_latitude", parseFloat(p.lat.toFixed(6)));
           set("event_longitude", parseFloat(p.lng.toFixed(6)));
         });
       }
@@ -130,7 +130,7 @@ const CreateEvent = () => {
 
     map.on("click", (e: any) => {
       const { lat: lt, lng: ln } = e.latlng;
-      set("event_latitude",  parseFloat(lt.toFixed(6)));
+      set("event_latitude", parseFloat(lt.toFixed(6)));
       set("event_longitude", parseFloat(ln.toFixed(6)));
       addMarker(lt, ln);
     });
@@ -165,14 +165,14 @@ const CreateEvent = () => {
             const L = window.L;
             markerRef.current = L.marker([lt, ln], {
               icon: L.divIcon({
-                html: `<div style="width:36px;height:36px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid white;box-shadow:0 4px 15px rgba(59,130,246,.5);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);font-size:14px;">📸</span></div>`,
+                html: `<div style="width:36px;height:36px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid white;box-shadow:0 4px 15px rgba(59,130,246,.5);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);font-size:14px;"></span></div>`,
                 className: "", iconSize: [36, 36], iconAnchor: [18, 36],
               }),
               draggable: true,
             }).addTo(leafletMap.current);
             markerRef.current.on("dragend", (e: any) => {
               const p = e.target.getLatLng();
-              set("event_latitude",  parseFloat(p.lat.toFixed(6)));
+              set("event_latitude", parseFloat(p.lat.toFixed(6)));
               set("event_longitude", parseFloat(p.lng.toFixed(6)));
             });
           }
@@ -208,24 +208,24 @@ const CreateEvent = () => {
     setIsLoading(true);
     try {
       const res = await photographerService.createEvent({
-        event_name:        form.event_name,
-        event_type:        form.event_type || undefined,
-        event_date:        form.event_date,
-        location:          form.location   || undefined,
-        description:       form.description || undefined,
-        is_public:         form.is_public,
-        access_code:       form.access_code || undefined,
+        event_name: form.event_name,
+        event_type: form.event_type || undefined,
+        event_date: form.event_date,
+        location: form.location || undefined,
+        description: form.description || undefined,
+        is_public: form.is_public,
+        access_code: form.access_code || undefined,
         watermark_enabled: form.watermark_enabled,
-        price_per_photo:   0,
-        is_collaborative:  form.is_collaborative,
+        price_per_photo: 0,
+        is_collaborative: form.is_collaborative,
         max_collaborators: form.max_collaborators || null,
-        event_latitude:    form.event_latitude,
-        event_longitude:   form.event_longitude,
+        event_latitude: form.event_latitude,
+        event_longitude: form.event_longitude,
       });
 
       if (res.success && res.data) {
         toast({
-          title: "🎉 Event Berhasil Dibuat!",
+          title: " Event Berhasil Dibuat!",
           description: form.is_collaborative
             ? "Event kolaboratif siap — fotografer lain bisa langsung bergabung."
             : "Event berhasil dibuat.",
@@ -269,8 +269,8 @@ const CreateEvent = () => {
         {/* ── Step Indicator ──────────────────────────────────────────────── */}
         <div className="flex items-center gap-0 mb-8">
           {STEPS.map((s, i) => {
-            const Icon     = s.icon;
-            const isDone   = step > s.num;
+            const Icon = s.icon;
+            const isDone = step > s.num;
             const isCurrent = step === s.num;
             return (
               <div key={s.num} className="flex items-center flex-1">
@@ -278,8 +278,8 @@ const CreateEvent = () => {
                   onClick={() => isDone && setStep(s.num)}
                   className={`flex items-center gap-2 px-3 py-2 rounded-xl transition-all text-sm font-medium flex-shrink-0 ${
                     isCurrent ? "bg-primary text-primary-foreground shadow-sm"
-                    : isDone  ? "bg-primary/10 text-primary cursor-pointer hover:bg-primary/20"
-                    :            "bg-muted text-muted-foreground cursor-default"
+                    : isDone ? "bg-primary/10 text-primary cursor-pointer hover:bg-primary/20"
+                    : "bg-muted text-muted-foreground cursor-default"
                   }`}
                 >
                   {isDone ? <CheckCircle className="h-4 w-4" /> : <Icon className="h-4 w-4" />}
@@ -386,7 +386,7 @@ const CreateEvent = () => {
             </div>
 
             {/* Map Container */}
-            <div className="rounded-2xl overflow-hidden border shadow-sm relative bg-muted">
+            <div className="rounded-xl overflow-hidden border shadow-sm relative bg-muted">
               {!mapReady && (
                 <div className="absolute inset-0 flex items-center justify-center z-10 bg-muted">
                   <div className="text-center space-y-2">
@@ -428,7 +428,7 @@ const CreateEvent = () => {
 
             {/* Status */}
             {form.event_latitude && form.event_longitude ? (
-              <div className="flex items-center gap-2 text-xs text-green-700 bg-green-50 border border-green-200 px-3 py-2 rounded-lg">
+              <div className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg">
                 <CheckCircle className="h-3.5 w-3.5 flex-shrink-0" />
                 <span>
                   Lokasi tersimpan — {form.event_latitude.toFixed(5)}, {form.event_longitude.toFixed(5)}
@@ -493,7 +493,7 @@ const CreateEvent = () => {
                 <div className="flex items-center gap-2">
                   {form.is_public
                     ? <Globe className="h-4 w-4 text-blue-500" />
-                    : <Lock  className="h-4 w-4 text-amber-500" />}
+                    : <Lock className="h-4 w-4 text-amber-500" />}
                   <div>
                     <p className="text-sm font-medium">{form.is_public ? "Event Publik" : "Event Privat"}</p>
                     <p className="text-xs text-muted-foreground">
@@ -529,13 +529,13 @@ const CreateEvent = () => {
             <div className="p-4 rounded-xl border bg-card space-y-2.5">
               <p className="text-sm font-semibold mb-3">Ringkasan Event</p>
               {[
-                { label: "Nama",       value: form.event_name },
-                { label: "Tanggal",    value: form.event_date || "-" },
-                { label: "Venue",      value: form.location || "Tidak diisi" },
-                { label: "GPS",        value: form.event_latitude && form.event_longitude
+                { label: "Nama", value: form.event_name },
+                { label: "Tanggal", value: form.event_date || "-" },
+                { label: "Venue", value: form.location || "Tidak diisi" },
+                { label: "GPS", value: form.event_latitude && form.event_longitude
                     ? `${form.event_latitude.toFixed(4)}, ${form.event_longitude.toFixed(4)}`
                     : "Tidak ada" },
-                { label: "Mode",       value: form.is_collaborative ? "Kolaboratif" : "Solo" },
+                { label: "Mode", value: form.is_collaborative ? "Kolaboratif" : "Solo" },
                 { label: "Visibilitas", value: form.is_public ? "Publik" : "Privat" },
               ].map(item => (
                 <div key={item.label} className="flex items-center justify-between text-sm">

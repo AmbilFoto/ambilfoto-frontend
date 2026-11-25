@@ -112,10 +112,10 @@ const AdminRevenue = () => {
   const revenueSourcesData = [
     // HIDDEN: FotoPoin top-up revenue source
     // {
-    //   name: 'Top-Up FotoPoin',
-    //   value: parseNumber(revenueSources.point_topup?.amount),
-    //   percentage: parseFloat(revenueSources.point_topup?.percentage || 0),
-    //   color: COLORS[0]
+    // name: 'Top-Up FotoPoin',
+    // value: parseNumber(revenueSources.point_topup?.amount),
+    // percentage: parseFloat(revenueSources.point_topup?.percentage || 0),
+    // color: COLORS[0]
     // },
     {
       name: 'Fee Penjualan Foto',
@@ -149,18 +149,18 @@ const AdminRevenue = () => {
   const getTransactionTypeLabel = (type: string) => {
     const labels: Record<string, string> = {
       // 'point_topup': 'Top-Up FotoPoin', // HIDDEN
-      'photo_purchase': 'Pembelian Foto',
-      'api_token_purchase': 'Pembelian Token API'
+ 'photo_purchase': 'Pembelian Foto',
+ 'api_token_purchase': 'Pembelian Token API'
     };
     return labels[type] || type;
   };
 
   const getPaymentMethodLabel = (method: string) => {
     const labels: Record<string, string> = {
-      'cash': 'Tunai',
+ 'cash': 'Tunai',
       // 'points': 'FotoPoin', // HIDDEN
-      'bank_transfer': 'Transfer Bank',
-      'Transfer': 'Transfer Bank'
+ 'bank_transfer': 'Transfer Bank',
+ 'Transfer': 'Transfer Bank'
     };
     return labels[method] || method;
   };
@@ -176,7 +176,7 @@ const AdminRevenue = () => {
       <div className="container mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold">Analitik Pendapatan</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">Analitik Pendapatan</h1>
             <p className="text-muted-foreground">
               Analisis pendapatan platform - Periode: {period === '7d' ? '7 Hari' : period === '30d' ? '30 Hari' : period === '90d' ? '90 Hari' : '1 Tahun'}
             </p>
@@ -243,10 +243,10 @@ const AdminRevenue = () => {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium">Top-Up FotoPoin</CardTitle>
-              <Coins className="h-4 w-4 text-green-500" />
+              <Coins className="h-4 w-4 text-emerald-500" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-green-600">{formatCurrency(summary.point_topup_revenue)}</div>
+              <div className="text-2xl font-bold text-emerald-600">{formatCurrency(summary.point_topup_revenue)}</div>
               <p className="text-xs text-muted-foreground">
                 {revenueSources.point_topup?.percentage}% dari total
               </p>
@@ -268,10 +268,10 @@ const AdminRevenue = () => {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium">Pendapatan Token API</CardTitle>
-              <CreditCard className="h-4 w-4 text-purple-500" />
+              <CreditCard className="h-4 w-4 text-blue-500" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-purple-600">{formatCurrency(summary.api_token_revenue)}</div>
+              <div className="text-2xl font-bold text-blue-600">{formatCurrency(summary.api_token_revenue)}</div>
               <p className="text-xs text-muted-foreground">
                 {revenueSources.api_token?.percentage}% dari total
               </p>
@@ -409,7 +409,7 @@ const AdminRevenue = () => {
                         <div className="p-2 rounded-full bg-primary/10">
                           {/* HIDDEN: FotoPoin icon condition */}
                           {/* {item.transaction_type === 'point_topup' ? (
-                            <Coins className="h-5 w-5 text-green-600" />
+                            <Coins className="h-5 w-5 text-emerald-600" />
                           ) : */}
                           {item.transaction_type === 'photo_purchase' ? (
                             <Image className="h-5 w-5 text-blue-600" />

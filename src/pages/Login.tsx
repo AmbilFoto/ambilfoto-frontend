@@ -73,10 +73,10 @@ const Login = () => {
       callback: (token: string) => {
         setTurnstileToken(token);
       },
-      "expired-callback": () => {
+ "expired-callback": () => {
         setTurnstileToken(null);
       },
-      "error-callback": () => {
+ "error-callback": () => {
         setTurnstileToken(null);
       },
     });
@@ -152,7 +152,7 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-secondary/5 to-background p-4">
+    <div className="min-h-screen flex items-center justify-center bg-white p-4">
       <div className="w-full max-w-md">
         <Link
           to="/"
@@ -294,7 +294,7 @@ const Login = () => {
                     Masuk...
                   </>
                 ) : (
-                  "Masuk"
+ "Masuk"
                 )}
               </Button>
             </form>

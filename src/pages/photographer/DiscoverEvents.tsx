@@ -42,20 +42,20 @@ const TYPE_LABELS: Record<string, string> = {
 };
 
 const TYPE_COLORS: Record<string, string> = {
-  wedding:    "bg-pink-100 text-pink-700",
-  birthday:   "bg-yellow-100 text-yellow-700",
-  corporate:  "bg-slate-100 text-slate-700",
+  wedding: "bg-pink-100 text-pink-700",
+  birthday: "bg-amber-100 text-amber-700",
+  corporate: "bg-slate-100 text-slate-700",
   graduation: "bg-emerald-100 text-emerald-700",
-  concert:    "bg-violet-100 text-violet-700",
-  sports:     "bg-orange-100 text-orange-700",
-  other:      "bg-gray-100 text-gray-600",
+  concert: "bg-blue-100 text-blue-700",
+  sports: "bg-orange-100 text-orange-700",
+  other: "bg-slate-100 text-slate-600",
 };
 
 type FilterType = "all" | "collaborative" | "public";
 
 const SkeletonCard = () => (
-  <div className="rounded-2xl border border-border bg-card overflow-hidden">
-    <div className="h-1.5 bg-gradient-to-r from-slate-200 to-slate-100 animate-pulse" />
+  <div className="rounded-xl border border-border bg-card overflow-hidden">
+    <div className="h-1.5 bg-slate-100 animate-pulse" />
     <div className="p-5 space-y-3 animate-pulse">
       <div className="flex gap-3">
         <div className="flex-1 space-y-2">
@@ -88,8 +88,8 @@ const EmptyState = ({ search, filter }: { search: string; filter: FilterType }) 
           : <Globe className="h-10 w-10 text-blue-200" />
         }
       </div>
-      <div className="absolute -top-1 -right-1 w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center">
-        <Sparkles className="h-4 w-4 text-indigo-400" />
+      <div className="absolute -top-1 -right-1 w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+        <Sparkles className="h-4 w-4 text-blue-400" />
       </div>
     </div>
     <h3 className="text-lg font-semibold mb-2">
@@ -110,16 +110,16 @@ export default function DiscoverEvents() {
   const { toast } = useToast();
   const searchRef = useRef<HTMLInputElement>(null);
 
-  const [events, setEvents]             = useState<PublicEventBrowse[]>([]);
-  const [isLoading, setIsLoading]       = useState(true);
+  const [events, setEvents] = useState<PublicEventBrowse[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const [search, setSearch]             = useState("");
-  const [debSearch, setDebSearch]       = useState("");
-  const [filter, setFilter]             = useState<FilterType>("all");
-  const [joiningId, setJoiningId]       = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+  const [debSearch, setDebSearch] = useState("");
+  const [filter, setFilter] = useState<FilterType>("all");
+  const [joiningId, setJoiningId] = useState<string | null>(null);
   // Map eventId → 'joined' (approved, can upload now)
-  const [joinedMap, setJoinedMap]       = useState<Map<string, boolean>>(new Map());
-  const [pagination, setPagination]     = useState({
+  const [joinedMap, setJoinedMap] = useState<Map<string, boolean>>(new Map());
+  const [pagination, setPagination] = useState({
     total: 0, page: 1, limit: 18, total_pages: 1,
   });
 
@@ -133,9 +133,9 @@ export default function DiscoverEvents() {
     try {
       const res = await photographerService.browsePublicEvents({
         search: debSearch || undefined,
-        type:   filter,
+        type: filter,
         page,
-        limit:  18,
+        limit: 18,
       });
       if (res.success && res.data) {
         setEvents(prev => replace ? res.data! : [...prev, ...res.data!]);
@@ -159,7 +159,7 @@ export default function DiscoverEvents() {
         // Langsung approved — update map dan refresh list
         setJoinedMap(prev => new Map(prev).set(event.id, true));
         toast({
-          title: "Berhasil bergabung! 🎉",
+          title: "Berhasil bergabung! ",
           description: `Anda sekarang bisa upload foto ke "${event.event_name}".`,
         });
         // Refresh list supaya event hilang dari discover (sudah joined)
@@ -179,10 +179,10 @@ export default function DiscoverEvents() {
       <PhotographerHeader />
 
       {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-900">
+      <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-blue-900">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -top-32 -right-32 w-[32rem] h-[32rem] rounded-full bg-blue-500/10 blur-3xl" />
-          <div className="absolute -bottom-16 left-1/4 w-64 h-64 rounded-full bg-indigo-500/15 blur-2xl" />
+          <div className="absolute -bottom-16 left-1/4 w-64 h-64 rounded-full bg-blue-500/15 blur-2xl" />
           <div
             className="absolute inset-0 opacity-[0.025]"
             style={{
@@ -213,7 +213,7 @@ export default function DiscoverEvents() {
               </span>
             </div>
 
-            <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-3">
+            <h1 className="text-3xl md:text-2xl font-semibold tracking-tight text-white leading-tight mb-3">
               Temukan Event &{" "}
               <span className="text-blue-300">Berkolaborasi</span>
             </h1>
@@ -231,7 +231,7 @@ export default function DiscoverEvents() {
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 placeholder="Cari nama event atau lokasi..."
-                className="w-full pl-11 pr-11 py-3.5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm text-white placeholder:text-white/35 focus:outline-none focus:ring-2 focus:ring-blue-400/40 focus:border-blue-400/40 focus:bg-white/15 transition-all text-sm md:text-base"
+                className="w-full pl-11 pr-11 py-3.5 rounded-xl bg-white/10 border border-white/20 backdrop-blur-sm text-white placeholder:text-white/35 focus:outline-none focus:ring-2 focus:ring-blue-400/40 focus:border-blue-400/40 focus:bg-white/15 transition-all text-sm md:text-base"
               />
               {search && (
                 <button
@@ -294,22 +294,22 @@ export default function DiscoverEvents() {
             <EmptyState search={debSearch} filter={filter} />
           ) : (
             events.map((event) => {
-              const joined  = joinedMap.get(event.id) ?? false;
-              const isFull  = event.slots_remaining !== null && event.slots_remaining <= 0;
+              const joined = joinedMap.get(event.id) ?? false;
+              const isFull = event.slots_remaining !== null && event.slots_remaining <= 0;
               const joining = joiningId === event.id;
-              const tColor  = TYPE_COLORS[event.event_type ?? "other"] ?? TYPE_COLORS.other;
-              const tLabel  = TYPE_LABELS[event.event_type ?? "other"] ?? "Lainnya";
+              const tColor = TYPE_COLORS[event.event_type ?? "other"] ?? TYPE_COLORS.other;
+              const tLabel = TYPE_LABELS[event.event_type ?? "other"] ?? "Lainnya";
 
               return (
                 <article
                   key={event.id}
-                  className="group rounded-2xl border border-border bg-card overflow-hidden hover:shadow-md hover:border-blue-200 transition-all duration-200"
+                  className="group rounded-xl border border-border bg-card overflow-hidden hover:border-slate-300 hover:border-blue-200 transition-all duration-200"
                 >
                   {/* accent stripe */}
                   <div className={`h-1.5 ${
                     event.is_collaborative
-                      ? "bg-gradient-to-r from-blue-500 to-indigo-500"
-                      : "bg-gradient-to-r from-slate-300 to-slate-200"
+                      ? "bg-blue-500"
+                      : "bg-slate-200"
                   }`} />
 
                   <div className="p-5">

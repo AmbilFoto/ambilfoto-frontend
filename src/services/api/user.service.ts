@@ -257,6 +257,15 @@ export const userService = {
     return response.data;
   },
 
+  // ── AI match refresh ────────────────────────────────────────────────────
+  // Asks AI Service to reconcile photos whose upload event was missed (for
+  // example while the AI Server was down). Coalesced server-side; safe to
+  // call on login or when the dashboard becomes visible.
+  async refreshAiMatches(): Promise<{ success: boolean; data?: { queued: boolean } }> {
+    const response = await userApi.post('/ai/refresh');
+    return response.data;
+  },
+
   // ── My Standalone Photos ──────────────────────────────────────────────────────
   async getMyStandalonePhotos(params?: {
     page?: number;

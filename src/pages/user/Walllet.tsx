@@ -85,7 +85,7 @@ const UserWalletPage = () => {
     switch (type) {
       case 'point_topup':
       case 'topup':
-        return <ArrowUpRight className="h-4 w-4 text-green-500" />;
+        return <ArrowUpRight className="h-4 w-4 text-emerald-500" />;
       case 'photo_purchase':
       case 'purchase':
         return <ArrowDownRight className="h-4 w-4 text-red-500" />;
@@ -99,7 +99,7 @@ const UserWalletPage = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'paid':
-        return <Badge variant="default" className="bg-green-500">Dibayar</Badge>;
+        return <Badge variant="default" className="bg-emerald-500">Dibayar</Badge>;
       case 'pending':
         return <Badge variant="secondary">Menunggu</Badge>;
       case 'expired':
@@ -117,7 +117,7 @@ const UserWalletPage = () => {
         {/* Page Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-bold flex items-center gap-2">
+            <h1 className="text-2xl font-semibold tracking-tight flex items-center gap-2">
               <Wallet className="h-8 w-8" />
               FOTOPOIN Saya
             </h1>
@@ -125,12 +125,14 @@ const UserWalletPage = () => {
               Kelola FOTOPOIN Anda dan lihat riwayat transaksi
             </p>
           </div>
+          {/* HIDDEN: FotoPoin top-up
           <Link to="/user/topup">
             <Button className="gap-2">
               <Plus className="h-4 w-4" />
               Isi FOTOPOIN
             </Button>
           </Link>
+          */}
         </div>
 
         {/* Balance Cards */}
@@ -148,10 +150,10 @@ const UserWalletPage = () => {
             </>
           ) : (
             <>
-              <Card className="bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
+              <Card className="bg-white border-slate-200">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-primary/20">
+                    <div className="p-2 rounded-lg bg-blue-50">
                       <Star className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -167,8 +169,8 @@ const UserWalletPage = () => {
               <Card>
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-green-500/20">
-                      <TrendingUp className="h-5 w-5 text-green-600" />
+                    <div className="p-2 rounded-lg bg-blue-50">
+                      <TrendingUp className="h-5 w-5 text-blue-600" />
                     </div>
                     <div>
                       <p className="text-2xl font-bold">
@@ -183,7 +185,7 @@ const UserWalletPage = () => {
               <Card>
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-orange-500/20">
+                    <div className="p-2 rounded-lg bg-amber-50">
                       <ArrowDownRight className="h-5 w-5 text-orange-600" />
                     </div>
                     <div>
@@ -199,7 +201,7 @@ const UserWalletPage = () => {
               <Card>
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-blue-500/20">
+                    <div className="p-2 rounded-lg bg-blue-50">
                       <Image className="h-5 w-5 text-blue-600" />
                     </div>
                     <div>
@@ -339,7 +341,7 @@ const UserWalletPage = () => {
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className={`font-medium ${item.transaction_type === 'topup' ? 'text-green-600' : 'text-red-600'}`}>
+                          <p className={`font-medium ${item.transaction_type === 'topup' ? 'text-emerald-600' : 'text-red-600'}`}>
                             {item.transaction_type === 'topup' ? '+' : '-'}{toNumber(item.amount).toFixed(2)} FOTOPOIN
                           </p>
                           <p className="text-sm text-muted-foreground">

@@ -10,18 +10,18 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-slate-50">
       {/* Main Content */}
       <div className="container mx-auto px-6 py-20">
         <div className="flex flex-col items-center justify-between gap-12 lg:flex-row">
           {/* Left Content */}
           <div className="flex-1">
             <div className="mb-4 text-5xl font-bold text-blue-600">404 ERROR</div>
-            <h1 className="mb-6 text-5xl font-bold uppercase leading-tight text-gray-900 lg:text-5xl">
+            <h1 className="mb-6 text-5xl font-bold uppercase leading-tight text-slate-900 lg:text-5xl">
              HAYOO MAU KEMANA??<br />
               Yang Kamu cari ga ada nih...
             </h1>
-            <p className="mb-8 text-lg font-semibold text-gray-600">
+            <p className="mb-8 text-lg font-semibold text-slate-600">
               Jangan khawatir, klik tombol di bawah untuk kembali ke website ambilfoto.id!
             </p>
             <a 

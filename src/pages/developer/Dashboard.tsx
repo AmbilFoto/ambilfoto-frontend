@@ -41,14 +41,14 @@ const fNum = (v: number) => new Intl.NumberFormat("id-ID").format(v);
 /** Map semua variant support_channel → label yang mudah dibaca */
 const SUPPORT_LABEL: Record<string, string> = {
   // New keys
-  email:           "Email Support",
-  email_wa:        "Email & WhatsApp",
-  whatsapp_email:  "Email & WhatsApp",
-  call_center:     "Call Center 24/7",
-  "24_7_call":     "Call Center 24/7",
+  email: "Email Support",
+  email_wa: "Email & WhatsApp",
+  whatsapp_email: "Email & WhatsApp",
+  call_center: "Call Center 24/7",
+ "24_7_call": "Call Center 24/7",
   // Legacy
-  priority:        "Priority Support",
-  enterprise:      "Enterprise Support",
+  priority: "Priority Support",
+  enterprise: "Enterprise Support",
 };
 
 const getSupportLabel = (channel: string | undefined): string => {
@@ -58,7 +58,7 @@ const getSupportLabel = (channel: string | undefined): string => {
 
 const CYCLE_LABEL: Record<string, string> = {
   monthly: "Bulanan",
-  yearly:  "Tahunan",
+  yearly: "Tahunan",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -205,16 +205,16 @@ interface ApiKeysPaginatedProps {
 const KEYS_PER_PAGE = 5;
 
 const statusDot: Record<string, string> = {
-  active:   "bg-emerald-500",
-  expired:  "bg-amber-400",
-  revoked:  "bg-slate-400",
+  active: "bg-emerald-500",
+  expired: "bg-amber-400",
+  revoked: "bg-slate-400",
   inactive: "bg-slate-400",
 };
 
 const statusBadge: Record<string, string> = {
-  active:   "text-emerald-700 bg-emerald-50 border-emerald-200",
-  expired:  "text-amber-700 bg-amber-50 border-amber-200",
-  revoked:  "text-slate-500 bg-slate-50 border-slate-200",
+  active: "text-emerald-700 bg-emerald-50 border-emerald-200",
+  expired: "text-amber-700 bg-amber-50 border-amber-200",
+  revoked: "text-slate-500 bg-slate-50 border-slate-200",
   inactive: "text-slate-500 bg-slate-50 border-slate-200",
 };
 
@@ -535,8 +535,8 @@ const DeveloperDashboard = () => {
             <Card className="shadow-soft">
               <CardContent className="pt-5">
                 <div className="flex items-center gap-3">
-                  <div className="h-9 w-9 rounded-lg bg-violet-50 flex items-center justify-center">
-                    <Headphones className="h-4 w-4 text-violet-600" />
+                  <div className="h-9 w-9 rounded-lg bg-blue-50 flex items-center justify-center">
+                    <Headphones className="h-4 w-4 text-blue-600" />
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Saluran Support</p>

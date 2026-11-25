@@ -77,7 +77,7 @@ export const DeveloperLayout = ({ children, developerId }: DeveloperLayoutProps)
             to={item.href}
             onClick={onNav}
             className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-smooth",
+ "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-smooth",
               isActive(item.href)
                 ? "bg-primary text-primary-foreground shadow-soft"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -132,7 +132,7 @@ export const DeveloperLayout = ({ children, developerId }: DeveloperLayoutProps)
       {/* ── Mobile Drawer ── */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 w-72 bg-card border-r border-border flex flex-col transition-transform duration-300 ease-in-out lg:hidden",
+ "fixed inset-y-0 left-0 z-50 w-72 bg-card border-r border-border flex flex-col transition-transform duration-300 ease-in-out lg:hidden",
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >

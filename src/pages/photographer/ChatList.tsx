@@ -61,7 +61,7 @@ const PhotographerChatList = () => {
   const totalUnread = chats.reduce((sum, c) => sum + c.unread_count, 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-background to-muted/20">
+    <div className="min-h-screen flex flex-col bg-white">
       <Header />
       <main className="flex-1 container max-w-2xl mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-6">
@@ -101,7 +101,7 @@ const PhotographerChatList = () => {
             filteredChats.map((chat) => {
               const other = getOtherParticipant(chat);
               return (
-                <Card key={chat.id} className="border-border/50 hover:border-primary/30 cursor-pointer transition-all hover:shadow-md" onClick={() => navigate(`/photographer/chat/${chat.id}`)}>
+                <Card key={chat.id} className="border-border/50 hover:border-primary/30 cursor-pointer transition-all hover:border-slate-300" onClick={() => navigate(`/photographer/chat/${chat.id}`)}>
                   <CardContent className="p-4">
                     <div className="flex items-center gap-4">
                       <div className="relative">

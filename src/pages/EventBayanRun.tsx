@@ -523,7 +523,7 @@ async function decryptPreviewCiphertext(
     wrappedDek
   );
   const aesKey = await crypto.subtle.importKey(
-    "raw",
+ "raw",
     dek,
     { name: "AES-GCM" },
     false,
@@ -976,7 +976,7 @@ function PhotoThumb({
 /* ────────────────────────── TOAST ─────────────────────────── */
 function Toast({ message }: { message: string }) {
   return (
-    <div className="fixed top-5 right-5 z-[10002] max-w-sm bg-slate-900 border border-white/10 rounded-2xl px-4 py-3.5 shadow-2xl flex items-center gap-3 animate-in slide-in-from-right">
+    <div className="fixed top-5 right-5 z-[10002] max-w-sm bg-slate-900 border border-white/10 rounded-xl px-4 py-3.5 shadow-sm flex items-center gap-3 animate-in slide-in-from-right">
       <div className="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0">
         <Check className="w-3.5 h-3.5 text-emerald-400" />
       </div>
@@ -1340,7 +1340,7 @@ const EventPublicBayanRun2026 = () => {
       {!gallerySearched && (
         <section className="py-6 bg-white">
           <div className="container max-w-2xl mx-auto px-6">
-            <div className="rounded-3xl border border-slate-100 bg-slate-50/60 p-8 md:p-10 text-center">
+            <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-8 md:p-10 text-center">
               <h2 className="playfair text-2xl md:text-3xl font-black text-slate-900 mb-2">
                 Cari Fotomu dengan Wajah
               </h2>
@@ -1466,7 +1466,7 @@ const EventPublicBayanRun2026 = () => {
                 {visiblePhotos.map((photo, i) => (
                   <div
                     key={photo.filename + i}
-                    className="fg-card-in group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-shadow duration-300 cursor-pointer border border-slate-100"
+                    className="fg-card-in group relative rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-sm transition-shadow duration-300 cursor-pointer border border-slate-100"
                     style={{ animationDelay: `${Math.min(i * 0.05, 0.6)}s`, opacity: 0 }}
                     onClick={() => setModalIndex(i)}
                   >

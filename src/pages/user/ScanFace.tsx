@@ -1,10 +1,6 @@
-import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowLeft, ScanFace as ScanFaceIcon } from "lucide-react";
 import { BiometricLivenessScan } from "@/components/camera/BiometricLivenessScan";
-import HeaderDash from "@/components/layout/HeaderDash";
-import { Footer } from "@/components/layout/Footer";
-import { ArrowLeft } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { BiometricCompleteResponse } from "@/services/api/ai.service";
 
@@ -15,10 +11,11 @@ const ScanFace = () => {
   const handleComplete = (result: BiometricCompleteResponse) => {
     const photoCount = result.matched_photos;
     toast({
-      title: photoCount > 0 ? "Foto ditemukan! 🎉" : "Wajah terverifikasi",
-      description: photoCount > 0
-        ? `Kami menemukan ${photoCount} foto Anda`
-        : "Belum ada foto yang cocok. Foto baru akan dicocokkan otomatis.",
+      title: photoCount > 0 ? "Foto ditemukan!" : "Wajah terverifikasi",
+      description:
+        photoCount > 0
+          ? `Kami menemukan ${photoCount} foto Anda`
+          : "Belum ada foto yang cocok. Foto baru akan dicocokkan otomatis.",
     });
     sessionStorage.setItem("auto_match_photos", "true");
     sessionStorage.setItem("auto_match_source", "biometric_liveness");
@@ -26,44 +23,23 @@ const ScanFace = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <HeaderDash />
-      
-      <main className="flex-1 py-8">
-        <div className="container max-w-2xl">
-          <Link 
-            to="/user/dashboard" 
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6 transition-smooth"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Kembali ke Dashboard
-          </Link>
-          
-          <Card className="shadow-strong border-border/50">
-            <CardHeader>
-              <CardTitle className="text-2xl">Pindai Wajah Anda</CardTitle>
-              <CardDescription>
-                Posisikan wajah Anda dengan jelas di kamera untuk menemukan semua foto Anda secara otomatis
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <BiometricLivenessScan onComplete={handleComplete} />
-              
-              <div className="mt-6 p-4 rounded-lg bg-muted/50 space-y-2">
-                <h3 className="font-medium text-sm">Tips untuk hasil terbaik:</h3>
-                <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
-                  <li>Pastikan pencahayaan yang baik pada wajah Anda</li>
-                  <li>Lihat langsung ke kamera</li>
-                  <li>Lepaskan kacamata hitam atau penutup wajah</li>
-                  <li>Pastikan wajah Anda berada di tengah lingkaran</li>
-                </ul>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </main>
-      
-      <Footer />
+    <div className="relative min-h-[100svh] bg-slate-950">
+      {/* Floating controls on top of the full-screen camera */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 p-4">
+        <Link
+          to="/user/dashboard"
+          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-2 text-[13px] font-medium text-white backdrop-blur transition-colors hover:bg-black/60"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Kembali
+        </Link>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-2 text-[13px] font-medium text-white backdrop-blur">
+          <ScanFaceIcon className="h-4 w-4" />
+          Pindai wajah
+        </span>
+      </div>
+
+      <BiometricLivenessScan onComplete={handleComplete} immersive />
     </div>
   );
 };

@@ -16,10 +16,10 @@ import { useToast } from "@/hooks/use-toast";
 import { formatDistanceToNow } from "date-fns";
 
 const statusConfig: Record<string, { icon: React.ReactNode; variant: "default" | "secondary" | "destructive" | "outline" }> = {
-  Open:      { icon: <Clock className="h-3 w-3" />,        variant: "default" },
+  Open: { icon: <Clock className="h-3 w-3" />, variant: "default" },
   Reviewing: { icon: <AlertTriangle className="h-3 w-3" />, variant: "secondary" },
-  Resolved:  { icon: <CheckCircle2 className="h-3 w-3" />, variant: "outline" },
-  Rejected:  { icon: <XCircle className="h-3 w-3" />,      variant: "destructive" },
+  Resolved: { icon: <CheckCircle2 className="h-3 w-3" />, variant: "outline" },
+  Rejected: { icon: <XCircle className="h-3 w-3" />, variant: "destructive" },
 };
 
 const UserComplaints = () => {
@@ -99,7 +99,7 @@ const UserComplaints = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-background to-muted/20">
+    <div className="min-h-screen flex flex-col bg-white">
       <Header />
       <main className="flex-1 container max-w-2xl mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-6">

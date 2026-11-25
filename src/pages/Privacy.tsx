@@ -100,7 +100,7 @@ const PrivacyPolicy = () => {
     {/* Hero Section */}
     <section className="relative overflow-hidden py-20 md:py-28">
         <div 
-          className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-primary/10"
+          className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-blue-500/10 to-primary/10"
           style={{ transform: `translateY(${scrollY * 0.5}px)` }}
         />
         <div className="container relative">
@@ -110,7 +110,7 @@ const PrivacyPolicy = () => {
               isVisible['animate-hero'] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-sm font-medium text-primary">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-primary/5 px-4 py-2 text-sm font-medium text-primary">
               <Shield className="h-4 w-4" />
               <span>Privasi & Keamanan</span>
             </div>
@@ -259,9 +259,9 @@ const PrivacyPolicy = () => {
                     </p>
                     <ul className="space-y-2 ml-6">
                       {[
-                        "Foto wajah yang Anda upload",
-                        "Data fitur wajah (face embeddings) yang diekstrak oleh AI",
-                        "Metadata foto (ukuran, format, tanggal upload)"
+ "Foto wajah yang Anda upload",
+ "Data fitur wajah (face embeddings) yang diekstrak oleh AI",
+ "Metadata foto (ukuran, format, tanggal upload)"
                       ].map((item, i) => (
                         <li key={i} className="flex items-start gap-2 text-muted-foreground">
                           <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
@@ -290,10 +290,10 @@ const PrivacyPolicy = () => {
                     </h3>
                     <ul className="space-y-2 ml-6">
                       {[
-                        "Riwayat pencarian foto",
-                        "Event yang Anda ikuti",
-                        "Aktivitas download foto",
-                        "Preferensi dan pengaturan akun"
+ "Riwayat pencarian foto",
+ "Event yang Anda ikuti",
+ "Aktivitas download foto",
+ "Preferensi dan pengaturan akun"
                       ].map((item, i) => (
                         <li key={i} className="flex items-start gap-2 text-muted-foreground">
                           <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
@@ -310,10 +310,10 @@ const PrivacyPolicy = () => {
                     </h3>
                     <ul className="space-y-2 ml-6">
                       {[
-                        "Alamat IP",
-                        "Jenis browser dan perangkat",
-                        "Sistem operasi",
-                        "Log aktivitas dan error logs"
+ "Alamat IP",
+ "Jenis browser dan perangkat",
+ "Sistem operasi",
+ "Log aktivitas dan error logs"
                       ].map((item, i) => (
                         <li key={i} className="flex items-start gap-2 text-muted-foreground">
                           <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
@@ -335,7 +335,7 @@ const PrivacyPolicy = () => {
                 }`}
               >
                 <div className="mb-6 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-500/10 text-purple-500">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-500">
                     <Eye className="h-5 w-5" />
                   </div>
                   <h2 className="text-2xl font-bold">2. Bagaimana Kami Menggunakan Informasi Anda</h2>
@@ -368,7 +368,7 @@ const PrivacyPolicy = () => {
                       desc: "Menganalisis penggunaan platform untuk meningkatkan user experience dan mengembangkan fitur baru."
                     }
                   ].map((item, i) => (
-                    <Card key={i} className="hover:shadow-md transition-shadow">
+                    <Card key={i} className="hover:border-slate-300 transition-shadow">
                       <CardContent className="pt-5">
                         <h3 className="mb-2 font-semibold flex items-center gap-2">
                           <div className="h-6 w-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">
@@ -395,13 +395,13 @@ const PrivacyPolicy = () => {
                 }`}
               >
                 <div className="mb-6 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-500/10 text-green-500">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-500">
                     <Lock className="h-5 w-5" />
                   </div>
                   <h2 className="text-2xl font-bold">3. Keamanan & Perlindungan Data</h2>
                 </div>
 
-                <Card className="border-green-500/20 bg-green-500/5 mb-6">
+                <Card className="border-emerald-500/20 bg-emerald-500/5 mb-6">
                   <CardContent className="pt-6">
                     <p className="text-muted-foreground leading-relaxed">
                       Kami sangat serius dalam melindungi data Anda, terutama data biometrik (wajah). 
@@ -423,8 +423,8 @@ const PrivacyPolicy = () => {
                       icon: Lock,
                       title: "Secure Storage",
                       desc: "Data disimpan di server cloud dengan sertifikasi keamanan internasional (ISO 27001).",
-                      color: "text-purple-500",
-                      bg: "bg-purple-500/10"
+                      color: "text-blue-500",
+                      bg: "bg-blue-500/10"
                     },
                     {
                       icon: Eye,
@@ -443,7 +443,7 @@ const PrivacyPolicy = () => {
                   ].map((item, i) => {
                     const Icon = item.icon;
                     return (
-                      <Card key={i} className="hover:shadow-lg transition-all hover:-translate-y-1">
+                      <Card key={i} className="hover:border-slate-300 transition-all hover:border-slate-300">
                         <CardContent className="pt-6">
                           <div className={`mb-4 flex h-12 w-12 items-center justify-center rounded-lg ${item.bg}`}>
                             <Icon className={`h-6 w-6 ${item.color}`} />
@@ -508,7 +508,7 @@ const PrivacyPolicy = () => {
                   ].map((item, i) => {
                     const Icon = item.icon;
                     return (
-                      <Card key={i} className="hover:shadow-md transition-shadow">
+                      <Card key={i} className="hover:border-slate-300 transition-shadow">
                         <CardContent className="pt-5">
                           <div className="flex items-start gap-4">
                             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -530,7 +530,7 @@ const PrivacyPolicy = () => {
                   })}
                 </div>
 
-                <Card className="mt-6 border-primary/20 bg-primary/5">
+                <Card className="mt-6 border-slate-200 bg-primary/5">
                   <CardContent className="pt-5">
                     <div className="flex gap-3">
                       <Info className="h-5 w-5 text-primary shrink-0 mt-0.5" />
@@ -675,7 +675,7 @@ const PrivacyPolicy = () => {
                       when: "Dengan pemberitahuan sebelumnya kepada Anda"
                     }
                   ].map((item, i) => (
-                    <Card key={i} className="hover:shadow-md transition-shadow">
+                    <Card key={i} className="hover:border-slate-300 transition-shadow">
                       <CardContent className="pt-5">
                         <div className="flex items-start gap-3">
                           <div className="h-6 w-6 rounded-full bg-red-500/10 text-red-500 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
@@ -783,7 +783,7 @@ const PrivacyPolicy = () => {
                 }`}
               >
                 <div className="mb-6 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-500">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-500">
                     <FileText className="h-5 w-5" />
                   </div>
                   <h2 className="text-2xl font-bold">8. Perubahan Kebijakan Privasi</h2>
@@ -842,7 +842,7 @@ const PrivacyPolicy = () => {
                 </p>
 
                 <div className="grid gap-6 md:grid-cols-2">
-                  <Card className="hover:shadow-lg transition-shadow">
+                  <Card className="hover:border-slate-300 transition-shadow">
                     <CardContent className="pt-6">
                       <div className="flex items-start gap-4">
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -861,7 +861,7 @@ const PrivacyPolicy = () => {
                     </CardContent>
                   </Card>
 
-                  <Card className="hover:shadow-lg transition-shadow">
+                  <Card className="hover:border-slate-300 transition-shadow">
                     <CardContent className="pt-6">
                       <div className="flex items-start gap-4">
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -881,7 +881,7 @@ const PrivacyPolicy = () => {
                   </Card>
                 </div>
 
-                <Card className="mt-6 border-primary/20 bg-primary/5">
+                <Card className="mt-6 border-slate-200 bg-primary/5">
                   <CardContent className="pt-6">
                     <div className="flex gap-3">
                       <Clock className="h-5 w-5 text-primary shrink-0 mt-0.5" />

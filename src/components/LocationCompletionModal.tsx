@@ -176,7 +176,7 @@ const LocationCompletionModal: React.FC<LocationCompletionModalProps> = ({
 
   const handleSkip = (): void => {
     const confirmed = window.confirm(
-      'Anda dapat melengkapi data lokasi nanti di halaman profil. Lanjutkan?'
+ 'Anda dapat melengkapi data lokasi nanti di halaman profil. Lanjutkan?'
     );
 
     if (confirmed && onClose) {

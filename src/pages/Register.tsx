@@ -78,8 +78,8 @@ const Register = () => {
       theme: "light",
       language: "id",
       callback: (token: string) => setTurnstileToken(token),
-      "expired-callback": () => setTurnstileToken(null),
-      "error-callback": () => setTurnstileToken(null),
+ "expired-callback": () => setTurnstileToken(null),
+ "error-callback": () => setTurnstileToken(null),
     });
 
     turnstileWidgetIdRef.current = widgetId;
@@ -161,7 +161,7 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-secondary/5 to-background p-4">
+    <div className="min-h-screen flex items-center justify-center bg-white p-4">
       <div className="w-full max-w-md">
         <Link to="/" className="flex items-center justify-center gap-2 mb-8">
           <img
@@ -302,7 +302,7 @@ const Register = () => {
                     Mendaftarkan Akun...
                   </>
                 ) : (
-                  "Daftar Akun"
+ "Daftar Akun"
                 )}
               </Button>
             </form>

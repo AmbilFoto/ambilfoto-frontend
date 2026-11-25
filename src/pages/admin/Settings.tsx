@@ -102,7 +102,7 @@ const AdminSettings = () => {
       <Header />
       <main className="container py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold flex items-center gap-3">
+          <h1 className="text-2xl font-semibold tracking-tight flex items-center gap-3">
             <Settings className="h-8 w-8 text-primary" />
             Pengaturan Platform
           </h1>
@@ -154,11 +154,12 @@ const AdminSettings = () => {
             </CardContent>
           </Card>
 
-          {/* Point to IDR Rate */}
+          {/* HIDDEN: FotoPoin to IDR rate */}
+          {/*
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Coins className="h-5 w-5 text-yellow-500" />
+                <Coins className="h-5 w-5 text-amber-500" />
                 Nilai Poin
               </CardTitle>
               <CardDescription>
@@ -194,12 +195,13 @@ const AdminSettings = () => {
               </p>
             </CardContent>
           </Card>
+          */}
 
           {/* Minimum Withdrawal */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Banknote className="h-5 w-5 text-green-500" />
+                <Banknote className="h-5 w-5 text-emerald-500" />
                 Penarikan Minimum
               </CardTitle>
               <CardDescription>

@@ -34,9 +34,9 @@ const EditPricingModal = ({
   onClose: () => void;
   onSave: (photoId: string, data: any) => Promise<void>;
 }) => {
-  const [priceCash, setPriceCash]   = useState(photo.price_cash);
+  const [priceCash, setPriceCash] = useState(photo.price_cash);
   const [visibility, setVisibility] = useState(photo.visibility);
-  const [saving, setSaving]         = useState(false);
+  const [saving, setSaving] = useState(false);
 
   const handleSave = async () => {
     setSaving(true);
@@ -58,8 +58,8 @@ const EditPricingModal = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" onClick={onClose}>
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden" onClick={e => e.stopPropagation()}>
-        <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-6 text-white">
+      <div className="bg-white rounded-xl shadow-sm w-full max-w-md overflow-hidden" onClick={e => e.stopPropagation()}>
+        <div className="bg-blue-600 p-6 text-white">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold">Edit Harga & Visibilitas</h2>
@@ -83,8 +83,8 @@ const EditPricingModal = ({
             <Label className="text-sm font-medium">Visibilitas</Label>
             <div className="grid grid-cols-2 gap-2">
               {[
-                { value: "PUBLIC",  icon: Globe, label: "Publik",  desc: "Semua orang bisa lihat" },
-                { value: "PRIVATE", icon: Lock,  label: "Privat",  desc: "Hanya Anda" },
+                { value: "PUBLIC", icon: Globe, label: "Publik", desc: "Semua orang bisa lihat" },
+                { value: "PRIVATE", icon: Lock, label: "Privat", desc: "Hanya Anda" },
               ].map(opt => {
                 const Icon = opt.icon;
                 const active = visibility === opt.value;
@@ -92,23 +92,23 @@ const EditPricingModal = ({
                   <button
                     key={opt.value}
                     onClick={() => setVisibility(opt.value as any)}
-                    className={`p-3 rounded-xl border-2 text-left transition-all ${
-                      active ? "border-blue-500 bg-blue-50" : "border-gray-200 hover:border-gray-300"
+                    className={`p-3 rounded-xl border text-left transition-all ${
+                      active ? "border-blue-500 bg-blue-50" : "border-slate-200 hover:border-slate-300"
                     }`}
                   >
-                    <Icon className={`h-4 w-4 mb-1 ${active ? "text-blue-600" : "text-gray-500"}`} />
-                    <p className={`text-xs font-bold ${active ? "text-blue-700" : "text-gray-700"}`}>{opt.label}</p>
-                    <p className="text-[10px] text-gray-500">{opt.desc}</p>
+                    <Icon className={`h-4 w-4 mb-1 ${active ? "text-blue-600" : "text-slate-500"}`} />
+                    <p className={`text-xs font-bold ${active ? "text-blue-700" : "text-slate-700"}`}>{opt.label}</p>
+                    <p className="text-[10px] text-slate-500">{opt.desc}</p>
                   </button>
                 );
               })}
             </div>
           </div>
-          <div className="bg-gray-50 rounded-xl p-3 border">
-            <p className="text-xs text-gray-500 mb-1">Preview harga akhir:</p>
+          <div className="bg-slate-50 rounded-xl p-3 border">
+            <p className="text-xs text-slate-500 mb-1">Preview harga akhir:</p>
             {priceCash === 0
               ? <p className="text-emerald-600 font-bold text-sm">GRATIS — siapapun bisa download</p>
-              : <p className="text-gray-800 font-bold text-sm">{formatRupiah(priceCash)}</p>
+              : <p className="text-slate-800 font-bold text-sm">{formatRupiah(priceCash)}</p>
             }
           </div>
         </div>
@@ -137,17 +137,17 @@ const DeleteConfirm = ({
   const [deleting, setDeleting] = useState(false);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" onClick={onClose}>
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6" onClick={e => e.stopPropagation()}>
+      <div className="bg-white rounded-xl shadow-sm w-full max-w-sm p-6" onClick={e => e.stopPropagation()}>
         <div className="flex items-center gap-3 mb-4">
           <div className="h-12 w-12 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
             <AlertTriangle className="h-6 w-6 text-red-600" />
           </div>
           <div>
-            <h3 className="font-bold text-gray-900">Hapus Foto?</h3>
-            <p className="text-sm text-gray-500 truncate max-w-[200px]">{photo.filename}</p>
+            <h3 className="font-bold text-slate-900">Hapus Foto?</h3>
+            <p className="text-sm text-slate-500 truncate max-w-[200px]">{photo.filename}</p>
           </div>
         </div>
-        <p className="text-sm text-gray-600 mb-6">
+        <p className="text-sm text-slate-600 mb-6">
           Foto ini akan dihapus permanen dan tidak bisa dikembalikan.
         </p>
         <div className="flex gap-3">
@@ -178,7 +178,7 @@ const SourceBadge = ({ photo }: { photo: StandalonePhoto }) => {
   return (
     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
       photo.event_role === "owner"
-        ? "bg-purple-100 text-purple-700"
+        ? "bg-blue-100 text-blue-700"
         : "bg-orange-100 text-orange-700"
     }`}>
       {photo.event_role === "owner" ? "Event (Owner)" : "Event (Collab)"}
@@ -255,8 +255,8 @@ const PhotoGridCard = ({
   const isStandalone = photo.source === "standalone";
 
   return (
-    <Card className="group overflow-hidden border-2 border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all duration-300 rounded-2xl bg-white">
-      <div className="relative aspect-square bg-gray-100 overflow-hidden">
+    <Card className="group overflow-hidden border border-slate-100 hover:border-blue-200 hover:border-slate-300 transition-all duration-300 rounded-xl bg-white">
+      <div className="relative aspect-square bg-slate-100 overflow-hidden">
         <AuthenticatedImage
           src={photo.preview_url}
           alt={photo.filename}
@@ -280,7 +280,7 @@ const PhotoGridCard = ({
           <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-3">
             <button
               onClick={() => onEdit(photo)}
-              className="bg-white text-gray-900 p-2.5 rounded-xl hover:bg-blue-50 transition-colors"
+              className="bg-white text-slate-900 p-2.5 rounded-xl hover:bg-blue-50 transition-colors"
               title="Edit harga"
             >
               <Pencil className="h-4 w-4" />
@@ -298,22 +298,22 @@ const PhotoGridCard = ({
 
       <CardContent className="p-3">
         {/* Filename selalu ada */}
-        <p className="text-xs font-semibold text-gray-800 truncate">{photo.filename}</p>
+        <p className="text-xs font-semibold text-slate-800 truncate">{photo.filename}</p>
 
         {/* Standalone: tampilkan harga & lokasi */}
         {isStandalone && (
           <>
             {photo.place_name && (
-              <p className="text-[11px] text-gray-500 flex items-center gap-1 mt-1 truncate">
+              <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-1 truncate">
                 <MapPin className="h-3 w-3 text-blue-400 flex-shrink-0" />
                 {photo.place_name}
               </p>
             )}
             <div className="flex items-center justify-between mt-2">
-              <span className={`text-xs font-bold ${photo.price_cash === 0 ? "text-emerald-600" : "text-gray-800"}`}>
+              <span className={`text-xs font-bold ${photo.price_cash === 0 ? "text-emerald-600" : "text-slate-800"}`}>
                 {photo.price_cash === 0 ? "Gratis" : formatRupiah(photo.price_cash)}
               </span>
-              <span className="flex items-center gap-0.5 text-gray-400 text-[11px]">
+              <span className="flex items-center gap-0.5 text-slate-400 text-[11px]">
                 <TrendingUp className="h-3 w-3" />
                 {photo.total_purchases || 0}
               </span>
@@ -323,8 +323,8 @@ const PhotoGridCard = ({
 
         {/* Event photo: tampilkan nama event saja */}
         {!isStandalone && photo.event_name && (
-          <p className="text-[11px] text-gray-500 flex items-center gap-1 mt-1 truncate">
-            <Calendar className="h-3 w-3 text-purple-400 flex-shrink-0" />
+          <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-1 truncate">
+            <Calendar className="h-3 w-3 text-blue-400 flex-shrink-0" />
             {photo.event_name}
           </p>
         )}
@@ -347,16 +347,16 @@ const PhotoListRow = ({
   const isStandalone = photo.source === "standalone";
 
   return (
-    <Card className="border border-gray-200 hover:border-blue-300 hover:shadow-sm transition-all rounded-xl">
+    <Card className="border border-slate-200 hover:border-blue-300 hover:shadow-sm transition-all rounded-xl">
       <CardContent className="p-4">
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0">
+          <div className="w-14 h-14 rounded-xl overflow-hidden bg-slate-100 flex-shrink-0">
             <AuthenticatedImage src={photo.preview_url} alt={photo.filename} className="w-full h-full object-cover" />
           </div>
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-0.5 flex-wrap">
-              <p className="font-semibold text-sm text-gray-800 truncate">{photo.filename}</p>
+              <p className="font-semibold text-sm text-slate-800 truncate">{photo.filename}</p>
               <SourceBadge photo={photo} />
             </div>
 
@@ -364,12 +364,12 @@ const PhotoListRow = ({
             {isStandalone && (
               <div className="flex items-center gap-3 flex-wrap mt-0.5">
                 {photo.place_name && (
-                  <span className="text-xs text-gray-500 flex items-center gap-1">
+                  <span className="text-xs text-slate-500 flex items-center gap-1">
                     <MapPin className="h-3 w-3 text-blue-400" />{photo.place_name}
                   </span>
                 )}
                 <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
-                  photo.visibility === "PUBLIC" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-600"
+                  photo.visibility === "PUBLIC" ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"
                 }`}>
                   {photo.visibility === "PUBLIC" ? "Publik" : "Privat"}
                 </span>
@@ -378,8 +378,8 @@ const PhotoListRow = ({
 
             {/* Event photo: nama event */}
             {!isStandalone && photo.event_name && (
-              <p className="text-xs text-gray-500 flex items-center gap-1 mt-0.5">
-                <Calendar className="h-3 w-3 text-purple-400" />{photo.event_name}
+              <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
+                <Calendar className="h-3 w-3 text-blue-400" />{photo.event_name}
               </p>
             )}
           </div>
@@ -387,20 +387,20 @@ const PhotoListRow = ({
           {/* Harga — hanya standalone */}
           {isStandalone && (
             <div className="text-right flex-shrink-0 hidden sm:block">
-              <p className={`font-bold text-sm ${photo.price_cash === 0 ? "text-emerald-600" : "text-gray-800"}`}>
+              <p className={`font-bold text-sm ${photo.price_cash === 0 ? "text-emerald-600" : "text-slate-800"}`}>
                 {photo.price_cash === 0 ? "GRATIS" : formatRupiah(photo.price_cash)}
               </p>
-              <p className="text-xs text-gray-400 mt-0.5">{photo.total_purchases || 0} terjual</p>
+              <p className="text-xs text-slate-400 mt-0.5">{photo.total_purchases || 0} terjual</p>
             </div>
           )}
 
           {/* Actions — hanya standalone */}
           {isStandalone && (
             <div className="flex items-center gap-2 flex-shrink-0">
-              <button onClick={() => onEdit(photo)} className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+              <button onClick={() => onEdit(photo)} className="p-2 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
                 <Pencil className="h-4 w-4" />
               </button>
-              <button onClick={() => onDelete(photo)} className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+              <button onClick={() => onDelete(photo)} className="p-2 text-slate-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
                 <Trash2 className="h-4 w-4" />
               </button>
             </div>
@@ -422,23 +422,23 @@ const StatsBar = ({ photos }: { photos: StandalonePhoto[] }) => {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
       {[
-        { label: "Total Foto",      value: photos.length,     icon: ImageIcon,  color: "text-blue-600",   bg: "bg-blue-50"   },
-        { label: "Standalone",      value: standalone.length, icon: Upload,     color: "text-green-600",  bg: "bg-green-50"  },
-        { label: "Via Event",       value: eventPhotos.length,icon: Calendar,   color: "text-purple-600", bg: "bg-purple-50" },
-        { label: "Pendapatan",      value: totalRevenue > 0 ? formatRupiah(totalRevenue) : "Rp 0",
-                                                              icon: DollarSign, color: "text-yellow-700", bg: "bg-yellow-50" },
+        { label: "Total Foto", value: photos.length, icon: ImageIcon, color: "text-blue-600", bg: "bg-blue-50" },
+        { label: "Standalone", value: standalone.length, icon: Upload, color: "text-emerald-600", bg: "bg-emerald-50" },
+        { label: "Via Event", value: eventPhotos.length,icon: Calendar, color: "text-blue-600", bg: "bg-blue-50" },
+        { label: "Pendapatan", value: totalRevenue > 0 ? formatRupiah(totalRevenue) : "Rp 0",
+                                                              icon: DollarSign, color: "text-amber-700", bg: "bg-amber-50" },
       ].map((stat, i) => {
         const Icon = stat.icon;
         return (
-          <Card key={i} className="border-2 border-gray-100 rounded-2xl">
+          <Card key={i} className="border border-slate-100 rounded-xl">
             <CardContent className="pt-4 pb-4">
               <div className="flex items-center gap-3">
                 <div className={`p-2 rounded-xl ${stat.bg}`}>
                   <Icon className={`h-5 w-5 ${stat.color}`} />
                 </div>
                 <div>
-                  <p className="text-xl font-black text-gray-800">{stat.value}</p>
-                  <p className="text-xs text-gray-500">{stat.label}</p>
+                  <p className="text-xl font-semibold text-slate-800">{stat.value}</p>
+                  <p className="text-xs text-slate-500">{stat.label}</p>
                 </div>
               </div>
             </CardContent>
@@ -473,21 +473,21 @@ const extractPhotos = (raw: any): StandalonePhoto[] => {
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 type FilterSource = "all" | "standalone" | "event";
-type FilterRole   = "all" | "owner" | "collaborator";
+type FilterRole = "all" | "owner" | "collaborator";
 
 export default function PhotographerMyPhotos() {
   const navigate = useNavigate();
 
-  const [photos, setPhotos]         = useState<StandalonePhoto[]>([]);
-  const [loading, setLoading]       = useState(true);
-  const [viewMode, setViewMode]     = useState<"grid" | "list">("grid");
-  const [search, setSearch]         = useState("");
+  const [photos, setPhotos] = useState<StandalonePhoto[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [search, setSearch] = useState("");
   const [filterSource, setFilterSource] = useState<FilterSource>("all");
-  const [filterRole, setFilterRole]     = useState<FilterRole>("all");
-  const [filterVis, setFilterVis]       = useState<"all" | "PUBLIC" | "PRIVATE">("all");
-  const [sortBy, setSortBy]         = useState<"newest" | "oldest" | "price" | "sales">("newest");
+  const [filterRole, setFilterRole] = useState<FilterRole>("all");
+  const [filterVis, setFilterVis] = useState<"all" | "PUBLIC" | "PRIVATE">("all");
+  const [sortBy, setSortBy] = useState<"newest" | "oldest" | "price" | "sales">("newest");
 
-  const [editPhoto, setEditPhoto]     = useState<StandalonePhoto | null>(null);
+  const [editPhoto, setEditPhoto] = useState<StandalonePhoto | null>(null);
   const [deletePhoto, setDeletePhoto] = useState<StandalonePhoto | null>(null);
 
   const loadPhotos = useCallback(async () => {
@@ -572,9 +572,9 @@ export default function PhotographerMyPhotos() {
     .sort((a, b) => {
       switch (sortBy) {
         case "oldest": return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
-        case "price":  return (b.price_cash || 0) - (a.price_cash || 0);
-        case "sales":  return (b.total_purchases || 0) - (a.total_purchases || 0);
-        default:       return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+        case "price": return (b.price_cash || 0) - (a.price_cash || 0);
+        case "sales": return (b.total_purchases || 0) - (a.total_purchases || 0);
+        default: return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
       }
     });
 
@@ -603,15 +603,15 @@ export default function PhotographerMyPhotos() {
             </button>
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
-                <h1 className="text-3xl font-black text-gray-900 mb-1">Foto Saya</h1>
-                <p className="text-gray-500 text-sm">Semua foto — standalone maupun via event</p>
+                <h1 className="text-3xl font-semibold text-slate-900 mb-1">Foto Saya</h1>
+                <p className="text-slate-500 text-sm">Semua foto — standalone maupun via event</p>
               </div>
               <div className="flex gap-2">
-                <Button variant="outline" size="sm" onClick={loadPhotos} className="rounded-xl border-2">
+                <Button variant="outline" size="sm" onClick={loadPhotos} className="rounded-xl border">
                   <RefreshCw className="h-4 w-4 mr-2" />Refresh
                 </Button>
                 <Link to="/photographer/upload">
-                  <Button size="sm" className="bg-blue-600 hover:bg-blue-700 rounded-xl gap-2 shadow-md">
+                  <Button size="sm" className="bg-blue-600 hover:bg-blue-700 rounded-xl gap-2 shadow-sm">
                     <Plus className="h-4 w-4" />Upload Foto Baru
                   </Button>
                 </Link>
@@ -623,24 +623,24 @@ export default function PhotographerMyPhotos() {
           {!loading && photos.length > 0 && <StatsBar photos={photos} />}
 
           {/* Filter bar */}
-          <Card className="mb-6 border-2 border-gray-100 rounded-2xl shadow-sm bg-white/70 backdrop-blur-sm">
+          <Card className="mb-6 border border-slate-100 rounded-xl shadow-sm bg-white">
             <CardContent className="p-4">
               <div className="flex flex-col md:flex-row gap-3 flex-wrap">
 
                 {/* Search */}
                 <div className="relative flex-1 min-w-[200px]">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                   <Input
                     placeholder="Cari nama file, lokasi, atau event..."
                     value={search}
                     onChange={e => setSearch(e.target.value)}
-                    className="pl-9 rounded-xl border-2 focus:border-blue-400 bg-white"
+                    className="pl-9 rounded-xl border focus:border-blue-400 bg-white"
                   />
                 </div>
 
                 {/* Filter: Source */}
                 <Select value={filterSource} onValueChange={v => handleSourceChange(v as FilterSource)}>
-                  <SelectTrigger className="w-full md:w-[170px] border-2 rounded-xl bg-white">
+                  <SelectTrigger className="w-full md:w-[170px] border rounded-xl bg-white">
                     <Filter className="mr-2 h-4 w-4" /><SelectValue placeholder="Semua Sumber" />
                   </SelectTrigger>
                   <SelectContent>
@@ -653,7 +653,7 @@ export default function PhotographerMyPhotos() {
                 {/* Filter: Role — muncul hanya jika source = event atau all */}
                 {(filterSource === "event" || filterSource === "all") && (
                   <Select value={filterRole} onValueChange={v => setFilterRole(v as FilterRole)}>
-                    <SelectTrigger className="w-full md:w-[170px] border-2 rounded-xl bg-white">
+                    <SelectTrigger className="w-full md:w-[170px] border rounded-xl bg-white">
                       <Users className="mr-2 h-4 w-4" /><SelectValue placeholder="Semua Role" />
                     </SelectTrigger>
                     <SelectContent>
@@ -667,7 +667,7 @@ export default function PhotographerMyPhotos() {
                 {/* Filter: Visibilitas — muncul hanya jika source = standalone atau all */}
                 {(filterSource === "standalone" || filterSource === "all") && (
                   <Select value={filterVis} onValueChange={v => setFilterVis(v as any)}>
-                    <SelectTrigger className="w-full md:w-[160px] border-2 rounded-xl bg-white">
+                    <SelectTrigger className="w-full md:w-[160px] border rounded-xl bg-white">
                       <Globe className="mr-2 h-4 w-4" /><SelectValue placeholder="Visibilitas" />
                     </SelectTrigger>
                     <SelectContent>
@@ -680,7 +680,7 @@ export default function PhotographerMyPhotos() {
 
                 {/* Sort */}
                 <Select value={sortBy} onValueChange={v => setSortBy(v as any)}>
-                  <SelectTrigger className="w-full md:w-[160px] border-2 rounded-xl bg-white">
+                  <SelectTrigger className="w-full md:w-[160px] border rounded-xl bg-white">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -692,7 +692,7 @@ export default function PhotographerMyPhotos() {
                 </Select>
 
                 {/* View toggle */}
-                <div className="flex gap-1 border-2 border-gray-200 rounded-xl p-1 bg-white self-start">
+                <div className="flex gap-1 border border-slate-200 rounded-xl p-1 bg-white self-start">
                   <Button variant={viewMode === "grid" ? "secondary" : "ghost"} size="sm" onClick={() => setViewMode("grid")} className="h-8 w-8 p-0 rounded-lg">
                     <Grid3x3 className="h-4 w-4" />
                   </Button>
@@ -705,7 +705,7 @@ export default function PhotographerMyPhotos() {
           </Card>
 
           {!loading && (
-            <p className="text-sm text-gray-500 mb-4">
+            <p className="text-sm text-slate-500 mb-4">
               {filtered.length} foto {search && `untuk "${search}"`}
             </p>
           )}
@@ -718,7 +718,7 @@ export default function PhotographerMyPhotos() {
             }>
               {Array.from({ length: 10 }).map((_, i) => (
                 viewMode === "grid"
-                  ? <Skeleton key={i} className="aspect-square rounded-2xl" />
+                  ? <Skeleton key={i} className="aspect-square rounded-xl" />
                   : <Skeleton key={i} className="h-24 rounded-xl" />
               ))}
             </div>
@@ -726,13 +726,13 @@ export default function PhotographerMyPhotos() {
 
           {/* Empty state */}
           {!loading && photos.length === 0 && (
-            <Card className="border-2 border-dashed border-gray-300 bg-white/80 rounded-3xl">
+            <Card className="border border-dashed border-slate-300 bg-white/80 rounded-xl">
               <CardContent className="py-20 text-center">
                 <div className="w-20 h-20 mx-auto mb-5 rounded-full bg-blue-50 flex items-center justify-center">
                   <Camera className="h-10 w-10 text-blue-400" />
                 </div>
-                <h3 className="text-xl font-black text-gray-800 mb-2">Belum ada foto</h3>
-                <p className="text-gray-500 mb-6 max-w-xs mx-auto">Upload foto pertama Anda.</p>
+                <h3 className="text-xl font-semibold text-slate-800 mb-2">Belum ada foto</h3>
+                <p className="text-slate-500 mb-6 max-w-xs mx-auto">Upload foto pertama Anda.</p>
                 <Link to="/photographer/upload">
                   <Button className="bg-blue-600 hover:bg-blue-700 rounded-xl gap-2">
                     <Upload className="h-4 w-4" />Upload Foto Sekarang
@@ -744,11 +744,11 @@ export default function PhotographerMyPhotos() {
 
           {/* No result */}
           {!loading && photos.length > 0 && filtered.length === 0 && (
-            <Card className="border-2 border-gray-200 bg-white/80 rounded-2xl">
+            <Card className="border border-slate-200 bg-white/80 rounded-xl">
               <CardContent className="py-12 text-center">
-                <Search className="h-12 w-12 text-gray-300 mx-auto mb-3" />
-                <p className="text-gray-600 font-semibold mb-1">Tidak ada hasil</p>
-                <p className="text-sm text-gray-400">Coba ubah kata kunci atau filter</p>
+                <Search className="h-12 w-12 text-slate-300 mx-auto mb-3" />
+                <p className="text-slate-600 font-semibold mb-1">Tidak ada hasil</p>
+                <p className="text-sm text-slate-400">Coba ubah kata kunci atau filter</p>
                 <button
                   className="mt-4 text-sm text-blue-600 hover:underline"
                   onClick={() => { setSearch(""); setFilterSource("all"); setFilterRole("all"); setFilterVis("all"); }}

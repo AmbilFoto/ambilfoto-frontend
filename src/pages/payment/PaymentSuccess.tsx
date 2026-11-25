@@ -54,17 +54,20 @@ const PaymentSuccess = () => {
               </CardContent>
             </Card>
           ) : (
-            <Card className="border-green-500/50 bg-green-500/5">
+            <Card className="border-emerald-500/50 bg-emerald-500/5">
               <CardHeader className="pb-4">
-                <div className="mx-auto mb-4 h-20 w-20 rounded-full bg-green-500/20 flex items-center justify-center">
-                  <CheckCircle2 className="h-10 w-10 text-green-500" />
+                <div className="mx-auto mb-4 h-20 w-20 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                  <CheckCircle2 className="h-10 w-10 text-emerald-500" />
                 </div>
                 <CardTitle className="text-2xl">Pembayaran Berhasil!</CardTitle>
                 <CardDescription>
+                  {/* HIDDEN: FotoPoin top-up message
                   {isTopUp 
                     ? 'Fotopoin telah ditambahkan ke akun Anda'
                     : 'Foto telah ditambahkan ke koleksi Anda'
                   }
+                  */}
+                  Foto telah ditambahkan ke koleksi Anda
                 </CardDescription>
               </CardHeader>
               
@@ -75,18 +78,20 @@ const PaymentSuccess = () => {
                       <span className="text-muted-foreground">Order ID</span>
                       <span className="font-medium">{transaction.midtrans_order_id || orderId}</span>
                     </div>
+                    {/* HIDDEN: FotoPoin amount
                     {transaction.points_amount && (
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">Fotopoin</span>
                         <span className="font-medium flex items-center gap-1">
-                          <Star className="h-4 w-4 text-yellow-500" />
+                          <Star className="h-4 w-4 text-amber-500" />
                           +{transaction.points_amount}
                         </span>
                       </div>
                     )}
+                    */}
                     <div className="flex justify-between text-sm">
                       <span className="text-muted-foreground">Status</span>
-                      <span className="font-medium text-green-600">Paid</span>
+                      <span className="font-medium text-emerald-600">Paid</span>
                     </div>
                   </div>
                 )}
@@ -102,6 +107,7 @@ const PaymentSuccess = () => {
                     </Button>
                   )}
                   
+                  {/* HIDDEN: FotoPoin top-up action
                   {isTopUp && (
                     <Button 
                       className="gap-2" 
@@ -111,6 +117,7 @@ const PaymentSuccess = () => {
                       Lihat Wallet
                     </Button>
                   )}
+                  */}
                   
                   <Button 
                     variant="outline"

@@ -23,8 +23,8 @@ import {
 Reflect.deleteProperty(L.Icon.Default.prototype, "_getIconUrl");
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-  iconUrl:       "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-  shadowUrl:     "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+  iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
 });
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -58,7 +58,7 @@ const createPreviewFile = async (file: File): Promise<PreviewFile> => {
   const previewBlob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
       (blob) => blob ? resolve(blob) : reject(new Error("Gagal membuat preview foto")),
-      "image/jpeg",
+ "image/jpeg",
       0.78,
     );
   });
@@ -94,7 +94,7 @@ interface MapPreviewProps {
 
 const MapPreview = ({ location }: MapPreviewProps) => {
   return (
-    <div className="rounded-xl overflow-hidden border border-green-200 shadow-sm" style={{ height: 220 }}>
+    <div className="rounded-xl overflow-hidden border border-emerald-200 shadow-sm" style={{ height: 220 }}>
       <MapContainer
         key={`${location.lat}-${location.lng}`}
         center={[location.lat, location.lng]}
@@ -353,7 +353,7 @@ const UploadPhoto = () => {
               <Label className="mb-2 block">Pilih Foto (maks. 20)</Label>
               <label
                 htmlFor="file-upload"
-                className="flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-border bg-muted/30 hover:bg-muted/60 hover:border-blue-400 transition-all cursor-pointer p-8"
+                className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-muted/30 hover:bg-muted/60 hover:border-blue-400 transition-all cursor-pointer p-8"
               >
                 <div className="p-3 rounded-full bg-blue-50">
                   <ImageIcon className="h-8 w-8 text-blue-500" />
@@ -434,13 +434,13 @@ const UploadPhoto = () => {
                       <Loader2 className="absolute right-3 h-4 w-4 animate-spin text-muted-foreground" />
                     )}
                     {selectedLocation && !isSearchingLocation && (
-                      <CheckCircle className="absolute right-3 h-4 w-4 text-green-500" />
+                      <CheckCircle className="absolute right-3 h-4 w-4 text-emerald-500" />
                     )}
                   </div>
 
                   {/* Dropdown suggestions */}
                   {showSuggestions && locationSuggestions.length > 0 && (
-                    <div className="absolute top-full left-0 right-0 z-50 mt-1 rounded-xl border bg-background shadow-lg overflow-hidden">
+                    <div className="absolute top-full left-0 right-0 z-50 mt-1 rounded-xl border bg-background shadow-sm overflow-hidden">
                       {locationSuggestions.map((suggestion) => (
                         <button
                           key={suggestion.place_id}
@@ -466,21 +466,21 @@ const UploadPhoto = () => {
                 {selectedLocation && (
                   <div className="space-y-2">
                     {/* Info lokasi */}
-                    <div className="flex items-start gap-2 p-3 rounded-lg bg-green-50 border border-green-200">
-                      <MapPin className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
+                    <div className="flex items-start gap-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+                      <MapPin className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-semibold text-green-800">Lokasi dipilih</p>
-                        <p className="text-xs text-green-700 mt-0.5 break-words">{selectedLocation.placeName}</p>
-                        <p className="text-xs text-green-600 mt-1">
+                        <p className="text-sm font-semibold text-emerald-800">Lokasi dipilih</p>
+                        <p className="text-xs text-emerald-700 mt-0.5 break-words">{selectedLocation.placeName}</p>
+                        <p className="text-xs text-emerald-600 mt-1">
                           {selectedLocation.lat.toFixed(6)}, {selectedLocation.lng.toFixed(6)}
                         </p>
                       </div>
                       <button
-                        className="shrink-0 p-0.5 rounded-full hover:bg-green-200 transition-colors"
+                        className="shrink-0 p-0.5 rounded-full hover:bg-emerald-200 transition-colors"
                         onClick={handleClearLocation}
                         title="Hapus lokasi"
                       >
-                        <X className="h-3.5 w-3.5 text-green-700" />
+                        <X className="h-3.5 w-3.5 text-emerald-700" />
                       </button>
                     </div>
 
@@ -525,23 +525,23 @@ const UploadPhoto = () => {
               )}
 
               <div className={`flex items-center gap-3 p-3 rounded-lg border ${
-                pricing.is_for_sale ? "bg-blue-50 border-blue-200" : "bg-green-50 border-green-200"
+                pricing.is_for_sale ? "bg-blue-50 border-blue-200" : "bg-emerald-50 border-emerald-200"
               }`}>
-                <div className={`p-1.5 rounded-full ${pricing.is_for_sale ? "bg-blue-100" : "bg-green-100"}`}>
+                <div className={`p-1.5 rounded-full ${pricing.is_for_sale ? "bg-blue-100" : "bg-emerald-100"}`}>
                   {pricing.is_for_sale
                     ? <DollarSign className="h-4 w-4 text-blue-600" />
-                    : <CheckCircle className="h-4 w-4 text-green-600" />
+                    : <CheckCircle className="h-4 w-4 text-emerald-600" />
                   }
                 </div>
                 <div>
-                  <p className={`text-sm font-semibold ${pricing.is_for_sale ? "text-blue-800" : "text-green-800"}`}>
+                  <p className={`text-sm font-semibold ${pricing.is_for_sale ? "text-blue-800" : "text-emerald-800"}`}>
                     {pricing.is_for_sale
                       ? `Harga: ${formatRupiah(pricing.price_cash)} per foto`
                       : "Foto dapat didownload gratis"}
                   </p>
-                  <p className={`text-xs mt-0.5 ${pricing.is_for_sale ? "text-blue-600" : "text-green-600"}`}>
+                  <p className={`text-xs mt-0.5 ${pricing.is_for_sale ? "text-blue-600" : "text-emerald-600"}`}>
                     {pricing.is_for_sale && pricing.price_cash === 0
-                      ? "⚠️ Harga 0 — pembeli bisa download gratis"
+                      ? "⚠ Harga 0 — pembeli bisa download gratis"
                       : pricing.is_for_sale
                       ? `Berlaku untuk ${previews.length || 0} foto yang dipilih`
                       : "Semua peserta event bisa download tanpa biaya"}

@@ -216,7 +216,7 @@ const PhotographerUpgradeRequest = () => {
         </Link>
 
         <div className="mb-6">
-          <h1 className="text-3xl font-bold mb-2">Upgrade ke Photographer</h1>
+          <h1 className="text-2xl font-semibold tracking-tight mb-2">Upgrade ke Photographer</h1>
           <p className="text-muted-foreground">
             Lengkapi formulir dan unggah dokumen untuk memulai proses verifikasi
           </p>
@@ -403,9 +403,9 @@ const PhotographerUpgradeRequest = () => {
                 />
 
                 {locationData && (
-                  <Alert className="bg-green-50 border-green-200">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <AlertDescription className="text-green-900">
+                  <Alert className="bg-emerald-50 border-emerald-200">
+                    <CheckCircle className="h-4 w-4 text-emerald-600" />
+                    <AlertDescription className="text-emerald-900">
                       Lokasi terpilih: <strong>{locationData.city_name}, {locationData.province_name}</strong>
                     </AlertDescription>
                   </Alert>
@@ -454,7 +454,7 @@ const PhotographerUpgradeRequest = () => {
                 </Alert>
 
                 <div 
-                  className="border-2 border-dashed rounded-lg p-8 text-center cursor-pointer hover:bg-muted/50 transition-colors"
+                  className="border border-dashed rounded-lg p-8 text-center cursor-pointer hover:bg-muted/50 transition-colors"
                   onClick={() => ktpInputRef.current?.click()}
                 >
                   {ktpPreview ? (
@@ -528,7 +528,7 @@ const PhotographerUpgradeRequest = () => {
                 </Alert>
 
                 <div 
-                  className="border-2 border-dashed rounded-lg p-8 text-center cursor-pointer hover:bg-muted/50 transition-colors"
+                  className="border border-dashed rounded-lg p-8 text-center cursor-pointer hover:bg-muted/50 transition-colors"
                   onClick={() => faceInputRef.current?.click()}
                 >
                   {facePreview ? (

@@ -2,12 +2,11 @@ import { useState, useEffect, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { AuthenticatedImage } from "@/components/AuthenticatedImage";
-import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { 
-  Camera, Scan, Image, Calendar, Wallet, CreditCard, 
+  Camera, Scan, Image, Calendar, /* HIDDEN: Wallet, CreditCard */
   ArrowRight, ShoppingCart, Download, TrendingUp, Award, 
   Sparkles, Eye, Star, MapPin, Clock, ChevronRight, Grid3x3,
   Zap, Heart, Map as MapIcon, Briefcase, CheckCircle, XCircle,
@@ -21,10 +20,8 @@ import { photographerUpgradeService, UpgradeStatus } from "@/services/api/photog
 import { aiService } from "@/services/api/ai.service";
 import { buyerEscrowService, BuyerPurchase, buyerEscrowHelpers } from "@/services/api/buyer.escrow.service";
 import { chatService } from "@/services/api/chat.service";
-import HeaderDash from "@/components/layout/HeaderDash";
-import { Footer } from "@/components/layout/Footer";
+import DashboardShell, { DashboardNavGroup } from "@/components/layout/DashboardShell";
 import { useAuth } from "@/contexts/AuthContext";
-import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
 import { format, formatDistanceToNow } from "date-fns";
 import { id } from "date-fns/locale";
@@ -36,7 +33,7 @@ const UserDashboard = () => {
   const [photos, setPhotos] = useState<UserPhoto[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // ✅ BARU: status AI matching background
+  // BARU: status AI matching background
   const [isMatchingBackground, setIsMatchingBackground] = useState(false);
 
   const [wallet, setWallet] = useState<UserWallet | null>(null);
@@ -51,12 +48,30 @@ const UserDashboard = () => {
 
   useEffect(() => {
     loadData();
+
+    // A user who enrolled once should see new matches after a normal login.
+    // Ask AI Service to reconcile any missed uploads, then keep the dashboard
+    // fresh while it stays open.
+    userService.refreshAiMatches().catch(() => {});
+    const interval = setInterval(() => {
+      if (!document.hidden) loadPhotosCached();
+    }, 15000);
+    const refreshWhenVisible = () => {
+      if (!document.hidden) loadPhotosCached();
+    };
+    window.addEventListener("focus", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("focus", refreshWhenVisible);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+    };
   }, []);
 
   const loadData = async () => {
     setIsLoading(true);
     await Promise.all([
-      loadPhotosCached(),        // ✅ Ganti: ambil cache dulu, instant
+      loadPhotosCached(), // Ganti: ambil cache dulu, instant
       loadUpgradeStatus(),
       loadRecentPurchases(),
       loadUnreadChats(),
@@ -64,7 +79,7 @@ const UserDashboard = () => {
     setIsLoading(false);
   };
 
-  // ✅ DIGANTI: load dari cache DB dulu (tidak trigger AI matching)
+  // DIGANTI: load dari cache DB dulu (tidak trigger AI matching)
   const loadPhotosCached = async () => {
     try {
       const [eventRes, standaloneRes] = await Promise.all([
@@ -187,796 +202,889 @@ const UserDashboard = () => {
 
   const getPurchaseStatusBadge = (status: string) => {
     const map: Record<string, { label: string; className: string }> = {
-      'HELD':                { label: 'Menunggu Upload',  className: 'bg-blue-100 text-blue-700' },
-      'WAITING_CONFIRMATION':{ label: 'Perlu Konfirmasi', className: 'bg-yellow-100 text-yellow-700' },
-      'REVISION_REQUESTED':  { label: 'Revisi',           className: 'bg-orange-100 text-orange-700' },
-      'RELEASED':            { label: 'Selesai',          className: 'bg-green-100 text-green-700' },
-      'REFUNDED':            { label: 'Dikembalikan',     className: 'bg-gray-100 text-gray-700' },
-      'NOT_APPLICABLE':      { label: 'Diproses',         className: 'bg-gray-100 text-gray-600' },
+ 'HELD': { label: 'Menunggu Upload', className: 'bg-blue-100 text-blue-700' },
+ 'WAITING_CONFIRMATION':{ label: 'Perlu Konfirmasi', className: 'bg-amber-100 text-amber-700' },
+ 'REVISION_REQUESTED': { label: 'Revisi', className: 'bg-orange-100 text-orange-700' },
+ 'RELEASED': { label: 'Selesai', className: 'bg-emerald-100 text-emerald-700' },
+ 'REFUNDED': { label: 'Dikembalikan', className: 'bg-slate-100 text-slate-700' },
+ 'NOT_APPLICABLE': { label: 'Diproses', className: 'bg-slate-100 text-slate-600' },
     };
-    const s = map[status] || { label: status, className: 'bg-gray-100 text-gray-600' };
+    const s = map[status] || { label: status, className: 'bg-slate-100 text-slate-600' };
     return <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${s.className}`}>{s.label}</span>;
   };
 
   const needsConfirmCount = recentPurchases.filter(p => p.escrow.status === 'WAITING_CONFIRMATION').length;
 
+  const USER_NAV: DashboardNavGroup[] = [
+    {
+      label: "Ringkasan",
+      items: [{ to: "/user/dashboard", label: "Dasbor", icon: Grid3x3, end: true }],
+    },
+    {
+      label: "Foto saya",
+      items: [
+        { to: "/user/photos", label: "Galeri foto", icon: Image },
+        { to: "/user/events", label: "Event", icon: Calendar },
+        { to: "/user/fotomap", label: "Fotomap", icon: MapIcon },
+        { to: "/user/scan-face", label: "Pindai wajah", icon: Scan },
+      ],
+    },
+    {
+      label: "Transaksi",
+      items: [
+        { to: "/user/purchases", label: "Pembelian", icon: ShoppingBag },
+        // HIDDEN: FotoPoin wallet
+        // { to: "/user/wallet", label: "Dompet", icon: Wallet },
+        // HIDDEN: FotoPoin top-up
+        // { to: "/user/topup", label: "Isi poin", icon: CreditCard },
+      ],
+    },
+    {
+      label: "Akun",
+      items: [
+        { to: "/user/chat", label: "Pesan", icon: MessageCircle },
+        { to: "/user/photographers", label: "Cari fotografer", icon: Users },
+        { to: "/user/upgrade-to-photographer", label: "Jadi fotografer", icon: CameraIcon },
+        { to: "/user/profile", label: "Profil", icon: UserCheck },
+      ],
+    },
+  ];
+
   const quickActions = [
     {
       icon: Camera,
-      label: "Hi Res Foto",
-      description: "Unduh versi Hi-Res",
+      label: "Hi-Res foto",
+      description: "Unduh versi resolusi tinggi",
       href: "/user/purchases",
-      color: "bg-blue-50 text-blue-600 hover:bg-blue-100 border-blue-200",
       badge: needsConfirmCount > 0 ? needsConfirmCount : null,
+      accent: false,
     },
     {
       icon: MapIcon,
-      label: "FotoMap",
+      label: "Fotomap",
       description: "Jelajahi event di peta",
       href: "/user/fotomap",
-      color: "bg-purple-50 text-purple-600 hover:bg-purple-100 border-purple-200",
       badge: null,
+      accent: false,
     },
     {
       icon: Grid3x3,
-      label: "Ambil Foto",
-      description: `${stats.totalPhotos} foto`,
+      label: "Ambil foto",
+      description: `${stats.totalPhotos} foto ditemukan`,
       href: "/user/photos",
-      color: "bg-yellow-50 text-yellow-700 hover:bg-yellow-100 border-yellow-200",
       badge: null,
+      accent: true,
     },
     {
       icon: Calendar,
-      label: "Event Saya",
+      label: "Event saya",
       description: `${stats.events} event`,
       href: "/user/events",
-      color: "bg-green-50 text-green-600 hover:bg-green-100 border-green-200",
       badge: null,
+      accent: false,
     },
     {
       icon: MessageCircle,
       label: "Pesan",
       description: "Chat dengan fotografer",
       href: "/user/chat",
-      color: "bg-orange-50 text-orange-600 hover:bg-orange-100 border-orange-200",
       badge: unreadChats > 0 ? unreadChats : null,
+      accent: false,
     },
   ];
 
+  const tabs = [
+    { id: "overview", label: "Ringkasan", icon: Sparkles, badge: null as number | null },
+    { id: "purchases", label: "Pembelian saya", icon: ShoppingBag, badge: needsConfirmCount > 0 ? needsConfirmCount : null },
+    { id: "recent", label: "Foto terbaru", icon: Clock, badge: null },
+    { id: "events", label: "Event", icon: Calendar, badge: stats.events > 0 ? stats.events : null },
+  ];
+
+  const collectionProgress = stats.totalPhotos > 0 ? (stats.purchased / stats.totalPhotos) * 100 : 0;
+  const firstName = user?.full_name?.split(" ")[0] || "Pengguna";
+
   return (
-    <div className="flex min-h-screen flex-col bg-white">
-      <HeaderDash />
-      
-      <main className="flex-1 py-8">
-        <div className="container max-w-7xl">
-
-          {/* ── Hero ── */}
-          <div className="mb-8">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h1 className="text-2xl font-bold mb-2 bg-gradient-to-r from-blue-600 to-yellow-500 bg-clip-text text-transparent">
-                  Selamat Datang {user?.full_name || 'Pengguna'}! 👋
-                </h1>
-                <p className="text-gray-600 text-lg flex items-center gap-2">
-                  {photos.length > 0 
-                    ? `Anda memiliki ${stats.totalPhotos} foto dari ${stats.events} event`
-                    : 'Mulai dengan pindai wajah untuk menemukan foto Anda'
-                  }
-                  {/* ✅ BARU: indikator AI matching berjalan di background */}
-                  {isMatchingBackground && (
-                    <span className="inline-flex items-center gap-1 text-xs text-blue-500 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
-                      <Loader2 className="h-3 w-3 animate-spin" />
-                      Mencarikan foto baru...
-                    </span>
-                  )}
-                </p>
-              </div>
-              <div className="hidden md:flex gap-2 items-center">
-                {unreadChats > 0 && (
-                  <Link to="/user/chat">
-                    <Button variant="outline" size="sm" className="gap-2 border-green-200 text-green-600 hover:bg-green-50 relative">
-                      <MessageCircle className="h-4 w-4" />
-                      {unreadChats} pesan baru
-                      <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-red-500 animate-pulse" />
-                    </Button>
-                  </Link>
-                )}
-                {needsConfirmCount > 0 && (
-                  <Link to="/user/purchases">
-                    <Button variant="outline" size="sm" className="gap-2 border-yellow-200 text-yellow-700 hover:bg-yellow-50">
-                      <Bell className="h-4 w-4" />
-                      {needsConfirmCount} perlu konfirmasi
-                    </Button>
-                  </Link>
-                )}
-              </div>
-            </div>
-
-            {stats.totalPhotos > 0 && (
-              <Card className="border-2 border-blue-100 shadow-sm bg-gradient-to-r from-blue-50 to-yellow-50">
-                <CardContent className="pt-6">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      <Award className="h-5 w-5 text-yellow-600" />
-                      <span className="font-semibold text-gray-800">Progress Koleksi</span>
-                    </div>
-                    <span className="text-sm text-gray-600">{stats.purchased}/{stats.totalPhotos} dibeli</span>
-                  </div>
-                  <Progress value={(stats.purchased / stats.totalPhotos) * 100} className="h-2 bg-gray-200" />
-                  <p className="text-xs text-gray-600 mt-2">
-                    {stats.notPurchased > 0 && `${stats.notPurchased} foto menunggu untuk dibeli`}
-                  </p>
-                </CardContent>
-              </Card>
-            )}
-          </div>
-
-          {/* ── Upgrade Status Alert ── */}
-          {upgradeStatus?.has_request && upgradeStatus.current_request && (
-            <Alert className={`mb-8 ${
-              upgradeStatus.current_request.status === 'pending' ? 'border-yellow-500 bg-yellow-50' :
-              upgradeStatus.current_request.status === 'approved' ? 'border-green-500 bg-green-50' :
-              'border-red-500 bg-red-50'
-            }`}>
-              {upgradeStatus.current_request.status === 'pending' && <Clock className="h-4 w-4 text-yellow-600" />}
-              {upgradeStatus.current_request.status === 'approved' && <CheckCircle className="h-4 w-4 text-green-600" />}
-              {upgradeStatus.current_request.status === 'rejected' && <XCircle className="h-4 w-4 text-red-600" />}
-              <AlertDescription>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <strong>
-                      {upgradeStatus.current_request.status === 'pending' && 'Permintaan Upgrade Sedang Diproses'}
-                      {upgradeStatus.current_request.status === 'approved' && 'Upgrade Berhasil! 🎉'}
-                      {upgradeStatus.current_request.status === 'rejected' && 'Permintaan Ditolak'}
-                    </strong>
-                    <p className="text-sm mt-1">
-                      {upgradeStatus.current_request.status === 'pending' && 'Tim kami sedang meninjau dokumen Anda. Proses ini biasanya memakan waktu 1-3 hari kerja.'}
-                      {upgradeStatus.current_request.status === 'approved' && 'Akun Anda sekarang adalah Photographer. Anda dapat mulai membuat event dan upload foto!'}
-                      {upgradeStatus.current_request.status === 'rejected' && upgradeStatus.current_request.rejection_reason}
-                    </p>
-                  </div>
-                  <Link to="/user/upgrade-status">
-                    <Button variant="outline" size="sm" className="gap-1">Lihat Detail<ArrowRight className="h-4 w-4" /></Button>
-                  </Link>
-                </div>
-              </AlertDescription>
-            </Alert>
+    <DashboardShell
+      role="user"
+      groups={USER_NAV}
+      headerRight={
+        <>
+          {unreadChats > 0 && (
+            <Link
+              to="/user/chat"
+              aria-label={`${unreadChats} pesan belum dibaca`}
+              className="relative rounded-lg border border-slate-200 p-2 text-slate-600 transition-colors hover:bg-slate-50"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-amber-400 ring-2 ring-white" />
+            </Link>
           )}
-
-          {/* ── FotoMap CTA ── */}
-          <div className="mb-8">
-            <Card className="border-2 border-blue-200 shadow-lg bg-gradient-to-br from-blue-500 to-yellow-500 text-white overflow-hidden relative">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
-              <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2" />
-              <CardContent className="pt-8 pb-8 relative z-10">
-                <div className="flex flex-col md:flex-row items-center gap-6">
-                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm">
-                    <MapIcon className="h-10 w-10" />
-                  </div>
-                  <div className="flex-1 text-center md:text-left">
-                    <h2 className="text-2xl font-bold mb-2">Jelajahi Event di Sekitar Anda</h2>
-                    <p className="text-white/90">Temukan event-event menarik di peta interaktif</p>
-                  </div>
-                  <Link to="/user/fotomap">
-                    <Button size="lg" className="bg-white text-yellow-600 hover:bg-gray-100 shadow-lg">
-                      <MapPin className="mr-2 h-5 w-5" />Buka FotoMap
-                    </Button>
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* ── Quick Actions ── */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-8">
-            {quickActions.map((action, index) => (
-              <Link key={index} to={action.href}>
-                <Card className={`border-2 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 cursor-pointer group relative ${action.color}`}>
-                  {action.badge !== null && (
-                    <span className="absolute -top-2 -right-2 z-10 h-6 w-6 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center shadow-md">
-                      {action.badge}
-                    </span>
-                  )}
-                  <CardContent className="pt-6">
-                    <div className="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform shadow-sm">
-                      <action.icon className="h-6 w-6" />
-                    </div>
-                    <h3 className="font-semibold mb-1 text-gray-800">{action.label}</h3>
-                    <p className="text-sm text-gray-600">{action.description}</p>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-
-          {/* ── Stats Grid ── */}
-          <div className="grid gap-3 md:grid-cols-3 mb-8">
-            {isLoading ? (
-              Array.from({ length: 3 }).map((_, i) => (
-                <Card key={i} className="border-2 border-gray-100 shadow-sm">
-                  <CardContent className="pt-6"><Skeleton className="h-20 w-full" /></CardContent>
-                </Card>
-              ))
-            ) : (
-              <>
-                <Card className="border-2 border-blue-100 shadow-sm hover:shadow-md transition-shadow bg-blue-50/30">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="p-2 rounded-lg bg-blue-100"><Image className="h-5 w-5 text-blue-600" /></div>
-                      <div className="flex-1">
-                        <p className="text-3xl font-bold text-gray-800">{stats.totalPhotos}</p>
-                        <p className="text-sm text-gray-600">Total Foto</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1 text-xs text-green-600">
-                      <TrendingUp className="h-3 w-3" />
-                      <span>{stats.avgMatch}% rata-rata kecocokan</span>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card
-                  className="border-2 border-yellow-100 shadow-sm hover:shadow-md transition-shadow bg-yellow-50/30 cursor-pointer"
-                  onClick={() => navigate("/user/events")}
-                >
-                  <CardContent className="pt-6">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="p-2 rounded-lg bg-yellow-100"><Calendar className="h-5 w-5 text-yellow-700" /></div>
-                      <div className="flex-1">
-                        <p className="text-3xl font-bold text-gray-800">{stats.events}</p>
-                        <p className="text-sm text-gray-600">Event</p>
-                      </div>
-                      <ChevronRight className="h-4 w-4 text-yellow-600" />
-                    </div>
-                    <p className="text-xs text-gray-600">
-                      {topEvents.length > 0 && `Terbaru: ${topEvents[0].name.substring(0, 20)}...`}
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-2 border-blue-100 shadow-sm hover:shadow-md transition-shadow bg-blue-50/30">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="p-2 rounded-lg bg-blue-100"><Download className="h-5 w-5 text-blue-600" /></div>
-                      <div className="flex-1">
-                        <p className="text-3xl font-bold text-gray-800">{stats.purchased}</p>
-                        <p className="text-sm text-gray-600">Dibeli</p>
-                      </div>
-                    </div>
-                    <p className="text-xs text-gray-600">{stats.notPurchased} menunggu</p>
-                  </CardContent>
-                </Card>
-              </>
-            )}
-          </div>
-
-          {/* ── Upgrade CTA ── */}
-          {!upgradeStatus?.has_request && (
-            <div className="mb-8">
-              <Card className="border-2 border-dashed border-gray-300 hover:border-blue-400 transition-colors bg-gray-50 hover:bg-blue-50/30 group">
-                <CardContent className="py-6">
-                  <div className="flex flex-col md:flex-row items-center gap-4">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-blue-100 group-hover:bg-blue-200 transition-colors">
-                      <CameraIcon className="h-7 w-7 text-blue-600" />
-                    </div>
-                    <div className="flex-1 text-center md:text-left">
-                      <h3 className="font-bold text-gray-800 text-lg">Jadilah Fotografer di AmbilFoto</h3>
-                      <p className="text-sm text-gray-600 mt-1">
-                        Upload foto event Anda, jual ke peserta, dan dapatkan penghasilan tambahan.
-                      </p>
-                    </div>
-                    <Link to="/user/upgrade-to-photographer">
-                      <Button className="bg-blue-600 hover:bg-blue-700 gap-2 shadow">
-                        <UserCheck className="h-4 w-4" />
-                        Daftar Jadi Fotografer
-                      </Button>
-                    </Link>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+          {needsConfirmCount > 0 && (
+            <Link
+              to="/user/purchases"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[12px] font-medium text-amber-900 transition-colors hover:bg-amber-100"
+            >
+              <Bell className="h-3.5 w-3.5" />
+              {needsConfirmCount} konfirmasi
+            </Link>
           )}
+          <Link to="/user/scan-face">
+            <Button size="sm" className="gap-1.5 bg-blue-600 text-white hover:bg-blue-700">
+              <Scan className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Pindai wajah</span>
+            </Button>
+          </Link>
+        </>
+      }
+    >
+      {/* Header */}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="dash-label">Dasbor pengguna</p>
+          <h1 className="mt-2 text-[26px] font-semibold tracking-tight text-slate-900">
+            Halo, {firstName}
+          </h1>
+          <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">
+            {photos.length > 0
+              ? `${stats.totalPhotos} foto dari ${stats.events} event sudah terkumpul.`
+              : "Pindai wajah untuk menemukan foto Anda di setiap acara."}
+            {isMatchingBackground && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700">
+                <Loader2 className="h-3 w-3 animate-spin" />
+                Mencari foto baru
+              </span>
+            )}
+          </p>
+        </div>
+      </div>
 
-          {/* ── Tabs ── */}
-          <div className="flex gap-2 mb-6 border-b-2 border-gray-200 overflow-x-auto">
-            {[
-              { id: 'overview',   label: 'Ringkasan',       icon: Sparkles },
-              { id: 'purchases',  label: 'Pembelian Saya',  icon: ShoppingBag,
-                badge: needsConfirmCount > 0 ? needsConfirmCount : null },
-              { id: 'recent',     label: 'Foto Terbaru',    icon: Clock },
-              { id: 'events',     label: 'Event',           icon: Calendar,
-                badge: stats.events > 0 ? stats.events : null },
-            ].map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
-                className={`relative flex items-center gap-2 px-4 py-3 font-medium whitespace-nowrap transition-colors ${
-                  activeTab === tab.id
-                    ? 'text-blue-600 border-b-2 border-blue-600'
-                    : 'text-gray-600 hover:text-gray-800'
+      {/* Collection progress */}
+      {stats.totalPhotos > 0 && (
+        <section className="dash-card mt-6 p-5">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p className="dash-label">Progres koleksi</p>
+              <p className="mt-2 text-sm text-slate-600">
+                <span className="text-base font-semibold text-slate-900">{stats.purchased}</span> dari{" "}
+                {stats.totalPhotos} foto sudah dimiliki
+              </p>
+            </div>
+            <p className="text-sm font-medium text-slate-700">{Math.round(collectionProgress)}%</p>
+          </div>
+          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div
+              className="h-full rounded-full bg-blue-600 transition-all"
+              style={{ width: `${collectionProgress}%` }}
+            />
+          </div>
+          <p className="mt-2 text-xs text-slate-500">
+            {stats.notPurchased > 0
+              ? `${stats.notPurchased} foto menunggu untuk dibeli · rata-rata kecocokan ${stats.avgMatch}%`
+              : `Semua foto sudah dimiliki · rata-rata kecocokan ${stats.avgMatch}%`}
+          </p>
+        </section>
+      )}
+
+      {/* Upgrade status */}
+      {upgradeStatus?.has_request && upgradeStatus.current_request && (
+        <section
+          className={`mt-3 flex flex-col gap-3 rounded-xl border border-slate-200 border-l-[3px] p-4 sm:flex-row sm:items-start sm:justify-between ${
+            upgradeStatus.current_request.status === "pending"
+              ? "border-l-amber-400 bg-white"
+              : upgradeStatus.current_request.status === "approved"
+                ? "border-l-emerald-500 bg-emerald-50/40"
+                : "border-l-rose-400 bg-rose-50/40"
+          }`}
+        >
+          <div className="flex gap-3">
+            {upgradeStatus.current_request.status === "pending" && (
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+            )}
+            {upgradeStatus.current_request.status === "approved" && (
+              <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+            )}
+            {upgradeStatus.current_request.status === "rejected" && (
+              <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+            )}
+            <div>
+              <p className="text-[13px] font-semibold text-slate-900">
+                {upgradeStatus.current_request.status === "pending" && "Permintaan upgrade sedang diproses"}
+                {upgradeStatus.current_request.status === "approved" && "Upgrade berhasil"}
+                {upgradeStatus.current_request.status === "rejected" && "Permintaan upgrade ditolak"}
+              </p>
+              <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
+                {upgradeStatus.current_request.status === "pending" &&
+ "Tim kami sedang meninjau dokumen Anda. Proses ini biasanya memakan waktu 1–3 hari kerja."}
+                {upgradeStatus.current_request.status === "approved" &&
+ "Akun Anda kini berperan sebagai fotografer. Anda dapat membuat event dan mengunggah foto."}
+                {upgradeStatus.current_request.status === "rejected" &&
+                  upgradeStatus.current_request.rejection_reason}
+              </p>
+            </div>
+          </div>
+          <Link
+            to="/user/upgrade-status"
+            className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-blue-700 hover:text-blue-800"
+          >
+            Lihat detail
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </section>
+      )}
+
+      {/* Stats */}
+      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        {isLoading ? (
+          [...Array(3)].map((_, i) => <Skeleton key={i} className="h-32 rounded-xl" />)
+        ) : (
+          <>
+            <div className="dash-card p-5">
+              <div className="flex items-start justify-between">
+                <p className="dash-label">Foto ditemukan</p>
+                <Image className="h-4 w-4 text-slate-300" />
+              </div>
+              <p className="mt-4 dash-metric">{stats.totalPhotos}</p>
+              <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-500">
+                <TrendingUp className="h-3 w-3 text-emerald-600" />
+                {stats.avgMatch}% rata-rata kecocokan
+              </p>
+            </div>
+            <div className="dash-card p-5">
+              <div className="flex items-start justify-between">
+                <p className="dash-label">Event</p>
+                <Calendar className="h-4 w-4 text-slate-300" />
+              </div>
+              <p className="mt-4 dash-metric">{stats.events}</p>
+              <p className="mt-2 truncate text-xs text-slate-500">
+                {topEvents.length > 0 ? `Terbaru: ${topEvents[0].name}` : "Belum ada event"}
+              </p>
+            </div>
+            <div className="dash-card p-5">
+              <div className="flex items-start justify-between">
+                <p className="dash-label">Foto dimiliki</p>
+                <Download className="h-4 w-4 text-slate-300" />
+              </div>
+              <p className="mt-4 dash-metric">{stats.purchased}</p>
+              <p className="mt-2 text-xs text-slate-500">{stats.notPurchased} menunggu dibeli</p>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Quick actions */}
+      <section className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+        <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-5">
+          {quickActions.map((action) => (
+            <Link
+              key={action.href}
+              to={action.href}
+              className="group relative bg-white p-4 transition-colors hover:bg-slate-50"
+            >
+              {action.badge !== null && (
+                <span className="absolute right-3 top-3 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-400 px-1.5 text-[10px] font-bold text-amber-950">
+                  {action.badge}
+                </span>
+              )}
+              <span
+                className={`flex h-9 w-9 items-center justify-center rounded-lg ${
+                  action.accent ? "bg-amber-50 text-amber-700" : "bg-blue-50 text-blue-600"
                 }`}
               >
-                <tab.icon className="h-4 w-4" />
-                {tab.label}
-                {(tab as any).badge && (
-                  <span className="ml-1 h-5 w-5 rounded-full bg-blue-500 text-white text-[10px] font-bold flex items-center justify-center">
-                    {(tab as any).badge}
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
-
-          {/* ── Tab: Overview ── */}
-          {activeTab === 'overview' && (
-            <div className="space-y-8">
-              <Card className="border-2 border-blue-200 shadow-lg bg-gradient-to-br from-blue-500 to-yellow-500 text-white overflow-hidden relative">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
-                <CardContent className="pt-8 pb-8 relative z-10">
-                  <div className="flex flex-col md:flex-row items-center gap-6">
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm">
-                      <Scan className="h-10 w-10" />
-                    </div>
-                    <div className="flex-1 text-center md:text-left">
-                      <h2 className="text-2xl font-bold mb-2">Temukan Lebih Banyak Foto Anda</h2>
-                      <p className="text-white/90">Gunakan teknologi pengenalan wajah AI</p>
-                    </div>
-                    <Link to="/user/scan-face">
-                      <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 shadow-lg">
-                        <Camera className="mr-2 h-5 w-5" />Pindai Wajah
-                      </Button>
-                    </Link>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {favoritePhotos.length > 0 && (
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-2">
-                      <Heart className="h-5 w-5 text-red-500" />
-                      <h2 className="text-2xl font-semibold text-gray-800">Kecocokan Terbaik</h2>
-                    </div>
-                    <Link to="/user/photos">
-                      <Button variant="ghost" size="sm" className="gap-1 text-blue-600 hover:bg-blue-50">
-                        Lihat Semua<ChevronRight className="h-4 w-4" />
-                      </Button>
-                    </Link>
-                  </div>
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                    {favoritePhotos.map((photo) => (
-                      <Link key={photo.photo_id} to="/user/photos">
-                        <Card className="overflow-hidden border-2 border-gray-200 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 group">
-                          <div className="aspect-square bg-gray-100 relative">
-                            <AuthenticatedImage
-                              src={photo.preview_url || aiService.getPreviewUrl(photo.photo_id)}
-                              alt={photo.filename}
-                              className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                            />
-                            <div className="absolute top-2 right-2 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">
-                              {Math.round((photo.similarity || 0) * 100)}%
-                            </div>
-                            {photo.is_purchased && (
-                              <div className="absolute top-2 left-2 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-full">Dimiliki</div>
-                            )}
-                          </div>
-                        </Card>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Recent Purchases Preview */}
-              {recentPurchases.length > 0 && (
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-2">
-                      <ShoppingBag className="h-5 w-5 text-blue-600" />
-                      <h2 className="text-2xl font-semibold text-gray-800">Pembelian Terbaru</h2>
-                    </div>
-                    <Link to="/user/purchases">
-                      <Button variant="ghost" size="sm" className="gap-1 text-blue-600 hover:bg-blue-50">
-                        Lihat Semua<ChevronRight className="h-4 w-4" />
-                      </Button>
-                    </Link>
-                  </div>
-                  <div className="space-y-3">
-                    {recentPurchases.map((purchase) => (
-                      <Card key={purchase.transaction_id} className="border border-gray-200 hover:border-blue-300 hover:shadow-sm transition-all">
-                        <CardContent className="p-4">
-                          <div className="flex items-center gap-4">
-                            <div className="w-14 h-14 rounded-lg bg-gray-100 overflow-hidden flex-shrink-0">
-                              {purchase.photo.preview_url ? (
-                                <AuthenticatedImage src={purchase.photo.preview_url} alt={purchase.photo.filename} className="w-full h-full object-cover" />
-                              ) : (
-                                <div className="w-full h-full flex items-center justify-center">
-                                  <Package className="h-6 w-6 text-gray-400" />
-                                </div>
-                              )}
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <p className="font-semibold text-sm truncate">{purchase.photo.filename}</p>
-                              <p className="text-xs text-gray-500 truncate">{purchase.photo.event_name}</p>
-                              <div className="flex items-center gap-2 mt-1">
-                                {getPurchaseStatusBadge(purchase.escrow.status)}
-                                <span className="text-xs text-gray-500">• {purchase.photographer.name}</span>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2 flex-shrink-0">
-                              <span className="font-bold text-sm text-gray-800">{purchase.payment.amount_formatted}</span>
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                className="h-8 w-8 text-blue-500 hover:bg-blue-50"
-                                onClick={() => handleChatWithPhotographer(purchase)}
-                                disabled={chattingId === purchase.transaction_id}
-                              >
-                                {chattingId === purchase.transaction_id
-                                  ? <RefreshCw className="h-4 w-4 animate-spin" />
-                                  : <MessageCircle className="h-4 w-4" />
-                                }
-                              </Button>
-                              {purchase.escrow.can_download && (
-                                <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  className="h-8 w-8 text-green-500 hover:bg-green-50"
-                                  onClick={() => {
-                                    if (purchase.photo.download_url) {
-                                      const a = document.createElement('a');
-                                      a.href = purchase.photo.download_url;
-                                      a.download = purchase.photo.filename;
-                                      a.click();
-                                    }
-                                  }}
-                                >
-                                  <Download className="h-4 w-4" />
-                                </Button>
-                              )}
-                            </div>
-                          </div>
-                          {purchase.escrow.status === 'WAITING_CONFIRMATION' && (
-                            <div className="mt-3 flex items-center justify-between bg-yellow-50 border border-yellow-200 rounded-lg px-3 py-2">
-                              <div className="flex items-center gap-2 text-yellow-700 text-xs">
-                                <AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />
-                                <span>
-                                  Konfirmasi dalam{' '}
-                                  <strong>{buyerEscrowHelpers.formatTimeRemaining(purchase.escrow.hours_remaining)}</strong>
-                                </span>
-                              </div>
-                              <Link to="/user/purchases">
-                                <Button size="sm" className="h-7 text-xs bg-yellow-500 hover:bg-yellow-600 text-white">
-                                  Konfirmasi
-                                </Button>
-                              </Link>
-                            </div>
-                          )}
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {topEvents.length > 0 && (
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="h-5 w-5 text-yellow-600" />
-                      <h2 className="text-2xl font-semibold text-gray-800">Event Terbaru</h2>
-                    </div>
-                    <Link to="/user/events">
-                      <Button variant="ghost" size="sm" className="gap-1 text-blue-600 hover:bg-blue-50">
-                        Lihat Semua<ChevronRight className="h-4 w-4" />
-                      </Button>
-                    </Link>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {topEvents.map((event, i) => (
-                      <Card
-                        key={i}
-                        className="border-2 border-gray-200 hover:border-yellow-300 hover:shadow-md transition-all cursor-pointer"
-                        onClick={() => navigate(`/user/events/${event.name.toLowerCase().replace(/\s+/g, "-")}`)}
-                      >
-                        <div className="relative h-28 overflow-hidden rounded-t-xl bg-gradient-to-br from-yellow-50 to-blue-50">
-                          {event.photos[0] && (
-                            <AuthenticatedImage
-                              src={event.photos[0].preview_url || aiService.getPreviewUrl(event.photos[0].photo_id)}
-                              alt={event.name}
-                              className="absolute inset-0 w-full h-full object-cover opacity-70"
-                            />
-                          )}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                          <div className="absolute bottom-2 left-3 right-3">
-                            <p className="text-white font-semibold text-sm truncate">{event.name}</p>
-                          </div>
-                        </div>
-                        <CardContent className="py-3 px-4">
-                          <div className="flex items-center justify-between text-xs text-gray-600">
-                            <span>{event.photos.length} foto</span>
-                            <span className="text-green-600">{event.purchased} dimiliki</span>
-                            <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* ── Tab: Pembelian Saya ── */}
-          {activeTab === 'purchases' && (
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-semibold text-gray-800">Pembelian Saya</h2>
-                <Link to="/user/purchases">
-                  <Button variant="outline" className="gap-1 border-blue-200 text-blue-600 hover:bg-blue-50">
-                    Kelola Semua<ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-              </div>
-              {isPurchasesLoading ? (
-                <div className="space-y-4">
-                  {[1,2,3].map(i => <Skeleton key={i} className="h-24" />)}
-                </div>
-              ) : recentPurchases.length === 0 ? (
-                <Card className="border-2 border-gray-200 p-12 text-center bg-gray-50">
-                  <ShoppingBag className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold mb-2 text-gray-800">Belum Ada Pembelian</h3>
-                  <p className="text-gray-600 mb-6">Beli foto hi-res dari event Anda</p>
-                  <Link to="/user/photos">
-                    <Button className="gap-2 bg-blue-600 hover:bg-blue-700">
-                      <Image className="h-5 w-5" />Lihat Foto Saya
-                    </Button>
-                  </Link>
-                </Card>
-              ) : (
-                <div className="space-y-4">
-                  {recentPurchases.map((purchase) => (
-                    <Card key={purchase.transaction_id} className="border-2 border-gray-200 hover:border-blue-300 hover:shadow-md transition-all">
-                      <CardContent className="p-5">
-                        <div className="flex flex-col md:flex-row gap-4">
-                          <div className="w-full md:w-24 h-20 rounded-lg bg-gray-100 overflow-hidden flex-shrink-0">
-                            {purchase.photo.preview_url ? (
-                              <AuthenticatedImage src={purchase.photo.preview_url} alt={purchase.photo.filename} className="w-full h-full object-cover" />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center">
-                                <Package className="h-8 w-8 text-gray-400" />
-                              </div>
-                            )}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-start justify-between gap-2">
-                              <div>
-                                <p className="font-semibold truncate">{purchase.photo.filename}</p>
-                                <p className="text-sm text-gray-500">{purchase.photo.event_name}</p>
-                                <p className="text-xs text-gray-400">Fotografer: {purchase.photographer.name}</p>
-                              </div>
-                              <div className="text-right">
-                                {getPurchaseStatusBadge(purchase.escrow.status)}
-                                <p className="font-bold text-gray-800 mt-1">{purchase.payment.amount_formatted}</p>
-                              </div>
-                            </div>
-                            <p className="text-xs text-gray-500 mt-2">{purchase.escrow.status_message}</p>
-                            <div className="flex flex-wrap gap-2 mt-3">
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => handleChatWithPhotographer(purchase)}
-                                disabled={chattingId === purchase.transaction_id}
-                                className="border-blue-300 text-blue-600 hover:bg-blue-50 gap-1.5"
-                              >
-                                {chattingId === purchase.transaction_id
-                                  ? <><RefreshCw className="h-3.5 w-3.5 animate-spin" />Membuka...</>
-                                  : <><MessageCircle className="h-3.5 w-3.5" />Chat Fotografer</>
-                                }
-                              </Button>
-                              {purchase.escrow.can_confirm && (
-                                <Link to="/user/purchases">
-                                  <Button size="sm" className="bg-green-600 hover:bg-green-700 gap-1.5">
-                                    <CheckCircle className="h-3.5 w-3.5" />Konfirmasi
-                                  </Button>
-                                </Link>
-                              )}
-                              {purchase.escrow.can_download && purchase.photo.download_url && (
-                                <Button
-                                  size="sm"
-                                  className="gap-1.5"
-                                  onClick={() => {
-                                    const a = document.createElement('a');
-                                    a.href = purchase.photo.download_url!;
-                                    a.download = purchase.photo.filename;
-                                    a.click();
-                                    toast.success('Download dimulai!');
-                                  }}
-                                >
-                                  <Download className="h-3.5 w-3.5" />Download Hi-Res
-                                </Button>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                  <div className="text-center pt-2">
-                    <Link to="/user/purchases">
-                      <Button variant="outline" className="gap-2 border-blue-200 text-blue-600 hover:bg-blue-50">
-                        Lihat Semua Pembelian<ArrowRight className="h-4 w-4" />
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* ── Tab: Foto Terbaru ── */}
-          {activeTab === 'recent' && (
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-semibold text-gray-800">Foto Terbaru ({recentPhotos.length})</h2>
-                {photos.length > 8 && (
-                  <Link to="/user/photos">
-                    <Button variant="outline" className="gap-1 border-blue-200 text-blue-600 hover:bg-blue-50">
-                      Lihat Semua {stats.totalPhotos} Foto<ArrowRight className="h-4 w-4" />
-                    </Button>
-                  </Link>
-                )}
-              </div>
-              {isLoading ? (
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {Array.from({ length: 8 }).map((_, i) => (
-                    <Card key={i} className="overflow-hidden border-2 border-gray-200">
-                      <Skeleton className="aspect-square w-full" />
-                    </Card>
-                  ))}
-                </div>
-              ) : recentPhotos.length > 0 ? (
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {recentPhotos.map((photo) => (
-                    <Link key={photo.photo_id} to="/user/photos">
-                      <Card className="overflow-hidden border-2 border-gray-200 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 group">
-                        <div className="aspect-square bg-gray-100 relative">
-                          <AuthenticatedImage
-                            src={photo.preview_url || aiService.getPreviewUrl(photo.photo_id)}
-                            alt={photo.filename}
-                            className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                          />
-                          {photo.is_purchased ? (
-                            <div className="absolute top-2 right-2 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1">
-                              <Download className="h-3 w-3" />Dimiliki
-                            </div>
-                          ) : (
-                            <div className="absolute top-2 right-2 bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded-full">
-                              {formatRupiah(photo.price_cash || 30000)}
-                            </div>
-                          )}
-                          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-3">
-                            <p className="text-xs text-white font-semibold truncate">{photo.event_name || 'Event'}</p>
-                          </div>
-                        </div>
-                      </Card>
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <Card className="border-2 border-gray-200 shadow-sm p-12 text-center bg-gray-50">
-                  <Image className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold mb-2 text-gray-800">Belum Ada Foto</h3>
-                  <p className="text-gray-600 mb-6">Mulai dengan pindai wajah</p>
-                  <Link to="/user/scan-face">
-                    <Button size="lg" className="gap-2 bg-blue-600 hover:bg-blue-700">
-                      <Camera className="h-5 w-5" />Pindai Wajah Sekarang
-                    </Button>
-                  </Link>
-                </Card>
-              )}
-            </div>
-          )}
-
-          {/* ── Tab: Events ── */}
-          {activeTab === 'events' && (
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-semibold text-gray-800">Event Saya ({eventStats.length})</h2>
-                <Link to="/user/events">
-                  <Button className="gap-2 bg-blue-600 hover:bg-blue-700">
-                    <Calendar className="h-4 w-4" />Lihat Semua Event
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-              </div>
-
-              {isLoading ? (
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  {Array.from({ length: 3 }).map((_, i) => (
-                    <Card key={i} className="border-2 border-gray-200 shadow-sm">
-                      <Skeleton className="h-28 w-full" />
-                      <CardContent className="pt-4"><Skeleton className="h-16 w-full" /></CardContent>
-                    </Card>
-                  ))}
-                </div>
-              ) : eventStats.length > 0 ? (
-                <>
-                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-6">
-                    {eventStats.slice(0, 6).map((event, index) => (
-                      <Card
-                        key={index}
-                        className="border-2 border-gray-200 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 group overflow-hidden cursor-pointer"
-                        onClick={() => navigate(`/user/events/${event.name.toLowerCase().replace(/\s+/g, "-")}`)}
-                      >
-                        <div className="h-32 bg-gradient-to-br from-blue-100 to-yellow-100 relative overflow-hidden">
-                          {event.photos[0] && (
-                            <AuthenticatedImage
-                              src={event.photos[0].preview_url || aiService.getPreviewUrl(event.photos[0].photo_id)}
-                              alt={event.name}
-                              className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-300"
-                            />
-                          )}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                          <div className="absolute bottom-3 left-3 right-3">
-                            <h3 className="font-bold text-white text-lg truncate mb-1">{event.name}</h3>
-                            <div className="flex items-center gap-2 text-white/90 text-xs">
-                              <MapPin className="h-3 w-3" />
-                              <span className="truncate">{event.location}</span>
-                            </div>
-                          </div>
-                        </div>
-                        <CardContent className="pt-4 bg-white">
-                          <div className="grid grid-cols-2 gap-4">
-                            <div>
-                              <p className="text-2xl font-bold text-blue-600">{event.photos.length}</p>
-                              <p className="text-xs text-gray-600">Total Foto</p>
-                            </div>
-                            <div>
-                              <p className="text-2xl font-bold text-green-600">{event.purchased}</p>
-                              <p className="text-xs text-gray-600">Dibeli</p>
-                            </div>
-                          </div>
-                          <div className="mt-3 pt-3 border-t border-gray-200 flex items-center justify-between text-xs">
-                            <div className="flex items-center gap-1 text-gray-600">
-                              <Calendar className="h-3 w-3" />
-                              {event.date 
-                                ? new Date(event.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
-                                : '-'}
-                            </div>
-                            <span className="text-blue-600 font-medium flex items-center gap-1">
-                              Lihat Foto<ChevronRight className="h-3 w-3" />
-                            </span>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-                  {eventStats.length > 6 && (
-                    <div className="text-center">
-                      <Link to="/user/events">
-                        <Button variant="outline" className="gap-2 border-blue-200 text-blue-600 hover:bg-blue-50">
-                          Lihat {eventStats.length - 6} Event Lainnya<ArrowRight className="h-4 w-4" />
-                        </Button>
-                      </Link>
-                    </div>
-                  )}
-                </>
-              ) : (
-                <Card className="border-2 border-gray-200 shadow-sm p-12 text-center bg-gray-50">
-                  <Calendar className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold mb-2 text-gray-800">Belum Ada Event</h3>
-                  <p className="text-gray-600">Event akan muncul setelah Anda menemukan foto</p>
-                </Card>
-              )}
-            </div>
-          )}
-
+                <action.icon className="h-[18px] w-[18px]" />
+              </span>
+              <p className="mt-3 text-[13px] font-medium text-slate-800">{action.label}</p>
+              <p className="mt-0.5 text-[11px] text-slate-500">{action.description}</p>
+            </Link>
+          ))}
         </div>
-      </main>
+      </section>
 
-      <Footer />
-    </div>
+      {/* Tabs */}
+      <div className="mt-6 flex gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-white p-1">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id as any)}
+            className={`flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-[13px] font-medium transition-colors ${
+              activeTab === tab.id
+                ? "bg-blue-50 text-blue-700"
+                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+            }`}
+          >
+            <tab.icon className="h-4 w-4" />
+            {tab.label}
+            {tab.badge !== null && (
+              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-slate-900 px-1 text-[10px] font-semibold text-white">
+                {tab.badge}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+
+      {/* Overview */}
+      {activeTab === "overview" && (
+        <div className="mt-4 space-y-3">
+          <section className="dash-card flex flex-col gap-4 border-l-[3px] border-l-blue-600 p-5 md:flex-row md:items-center">
+            <div className="flex min-w-0 flex-1 items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                <Scan className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <h2 className="dash-section-title">Temukan lebih banyak foto Anda</h2>
+                <p className="mt-1 text-[13px] leading-relaxed text-slate-500">
+                  Pindai wajah sekali, lalu sistem akan mencocokkan foto baru dari setiap event secara
+                  otomatis.
+                </p>
+              </div>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2">
+              <Link to="/user/fotomap">
+                <Button variant="outline" size="sm" className="gap-1.5 border-slate-200 text-slate-700">
+                  <MapPin className="h-3.5 w-3.5" />
+                  Buka fotomap
+                </Button>
+              </Link>
+              <Link to="/user/scan-face">
+                <Button size="sm" className="gap-1.5 bg-blue-600 text-white hover:bg-blue-700">
+                  <Camera className="h-3.5 w-3.5" />
+                  Pindai wajah
+                </Button>
+              </Link>
+            </div>
+          </section>
+
+          {favoritePhotos.length > 0 && (
+            <section className="dash-card">
+              <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+                <div>
+                  <h2 className="dash-section-title">Kecocokan terbaik</h2>
+                  <p className="mt-1 text-xs text-slate-500">Foto dengan kemiripan wajah tertinggi</p>
+                </div>
+                <Link
+                  to="/user/photos"
+                  className="inline-flex items-center gap-1 text-[13px] font-medium text-blue-700 hover:text-blue-800"
+                >
+                  Semua
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+              <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 lg:grid-cols-6">
+                {favoritePhotos.map((photo) => (
+                  <Link key={photo.photo_id} to="/user/photos" className="group block">
+                    <div className="relative aspect-square overflow-hidden rounded-lg bg-slate-100">
+                      <AuthenticatedImage
+                        src={photo.preview_url || aiService.getPreviewUrl(photo.photo_id)}
+                        alt={photo.filename}
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                      <span className="absolute right-1.5 top-1.5 rounded-full bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700 backdrop-blur">
+                        {Math.round((photo.similarity || 0) * 100)}%
+                      </span>
+                      {photo.is_purchased && (
+                        <span className="absolute left-1.5 top-1.5 rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] font-medium text-white">
+                          Dimiliki
+                        </span>
+                      )}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {recentPurchases.length > 0 && (
+            <section className="dash-card">
+              <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+                <h2 className="dash-section-title">Pembelian terbaru</h2>
+                <Link
+                  to="/user/purchases"
+                  className="inline-flex items-center gap-1 text-[13px] font-medium text-blue-700 hover:text-blue-800"
+                >
+                  Semua
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+              <div className="divide-y divide-slate-100">
+                {recentPurchases.map((purchase) => (
+                  <div key={purchase.transaction_id} className="p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-slate-100">
+                        {purchase.photo.preview_url ? (
+                          <AuthenticatedImage
+                            src={purchase.photo.preview_url}
+                            alt={purchase.photo.filename}
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center">
+                            <Package className="h-5 w-5 text-slate-400" />
+                          </div>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[13px] font-medium text-slate-800">
+                          {purchase.photo.filename}
+                        </p>
+                        <p className="truncate text-xs text-slate-500">
+                          {purchase.photo.event_name} · {purchase.photographer.name}
+                        </p>
+                        <div className="mt-1">{getPurchaseStatusBadge(purchase.escrow.status)}</div>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-1">
+                        <span className="mr-1 text-[13px] font-semibold text-slate-800">
+                          {purchase.payment.amount_formatted}
+                        </span>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 text-slate-500 hover:text-blue-600"
+                          onClick={() => handleChatWithPhotographer(purchase)}
+                          disabled={chattingId === purchase.transaction_id}
+                        >
+                          {chattingId === purchase.transaction_id ? (
+                            <RefreshCw className="h-4 w-4 animate-spin" />
+                          ) : (
+                            <MessageCircle className="h-4 w-4" />
+                          )}
+                        </Button>
+                        {purchase.escrow.can_download && (
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 text-slate-500 hover:text-blue-600"
+                            onClick={() => {
+                              if (purchase.photo.download_url) {
+                                const a = document.createElement("a");
+                                a.href = purchase.photo.download_url;
+                                a.download = purchase.photo.filename;
+                                a.click();
+                              }
+                            }}
+                          >
+                            <Download className="h-4 w-4" />
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                    {purchase.escrow.status === "WAITING_CONFIRMATION" && (
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50/60 px-3 py-2">
+                        <div className="flex items-center gap-2 text-xs text-amber-900">
+                          <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                          <span>
+                            Konfirmasi dalam{" "}
+                            <strong className="font-semibold">
+                              {buyerEscrowHelpers.formatTimeRemaining(purchase.escrow.hours_remaining)}
+                            </strong>
+                          </span>
+                        </div>
+                        <Link to="/user/purchases">
+                          <Button
+                            size="sm"
+                            className="h-7 bg-amber-500 px-2.5 text-xs text-amber-950 hover:bg-amber-400"
+                          >
+                            Konfirmasi
+                          </Button>
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {topEvents.length > 0 && (
+            <section className="dash-card">
+              <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+                <h2 className="dash-section-title">Event terbaru</h2>
+                <Link
+                  to="/user/events"
+                  className="inline-flex items-center gap-1 text-[13px] font-medium text-blue-700 hover:text-blue-800"
+                >
+                  Semua
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+              <div className="grid gap-3 p-4 md:grid-cols-3">
+                {topEvents.map((event, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => navigate(`/user/events/${event.name.toLowerCase().replace(/\s+/g, "-")}`)}
+                    className="group overflow-hidden rounded-lg border border-slate-200 text-left transition-colors hover:border-slate-300"
+                  >
+                    <div className="relative h-28 overflow-hidden bg-slate-100">
+                      {event.photos[0] && (
+                        <AuthenticatedImage
+                          src={event.photos[0].preview_url || aiService.getPreviewUrl(event.photos[0].photo_id)}
+                          alt={event.name}
+                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/10 to-transparent" />
+                      <p className="absolute bottom-2 left-3 right-3 truncate text-[13px] font-semibold text-white">
+                        {event.name}
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between px-3 py-2.5 text-[11px] text-slate-500">
+                      <span>{event.photos.length} foto</span>
+                      <span>{event.purchased} dimiliki</span>
+                      <ChevronRight className="h-3.5 w-3.5 text-slate-300" />
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      )}
+
+      {/* Purchases */}
+      {activeTab === "purchases" && (
+        <div className="mt-4">
+          <section className="dash-card">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-4">
+              <div>
+                <h2 className="dash-section-title">Pembelian saya</h2>
+                <p className="mt-1 text-xs text-slate-500">Status escrow dan unduhan foto Hi-Res</p>
+              </div>
+              <Link to="/user/purchases">
+                <Button variant="outline" size="sm" className="gap-1.5 border-slate-200 text-slate-700">
+                  Kelola semua
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Button>
+              </Link>
+            </div>
+            <div className="divide-y divide-slate-100">
+              {isPurchasesLoading ? (
+                [...Array(3)].map((_, i) => (
+                  <div key={i} className="p-4">
+                    <Skeleton className="h-20 rounded-lg" />
+                  </div>
+                ))
+              ) : recentPurchases.length === 0 ? (
+                <div className="px-5 py-12 text-center">
+                  <ShoppingBag className="mx-auto h-8 w-8 text-slate-300" />
+                  <h3 className="mt-3 text-sm font-semibold text-slate-800">Belum ada pembelian</h3>
+                  <p className="mt-1 text-xs text-slate-500">Beli foto Hi-Res dari event Anda.</p>
+                  <Link to="/user/photos" className="mt-4 inline-block">
+                    <Button size="sm" className="gap-1.5 bg-blue-600 text-white hover:bg-blue-700">
+                      <Image className="h-3.5 w-3.5" />
+                      Lihat foto saya
+                    </Button>
+                  </Link>
+                </div>
+              ) : (
+                recentPurchases.map((purchase) => (
+                  <div key={purchase.transaction_id} className="p-4 md:p-5">
+                    <div className="flex flex-col gap-4 md:flex-row">
+                      <div className="h-20 w-full shrink-0 overflow-hidden rounded-lg bg-slate-100 md:w-24">
+                        {purchase.photo.preview_url ? (
+                          <AuthenticatedImage
+                            src={purchase.photo.preview_url}
+                            alt={purchase.photo.filename}
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center">
+                            <Package className="h-6 w-6 text-slate-400" />
+                          </div>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="truncate text-[13px] font-medium text-slate-800">
+                              {purchase.photo.filename}
+                            </p>
+                            <p className="truncate text-xs text-slate-500">{purchase.photo.event_name}</p>
+                            <p className="truncate text-[11px] text-slate-400">
+                              Fotografer: {purchase.photographer.name}
+                            </p>
+                          </div>
+                          <div className="text-right">
+                            {getPurchaseStatusBadge(purchase.escrow.status)}
+                            <p className="mt-1 text-[13px] font-semibold text-slate-800">
+                              {purchase.payment.amount_formatted}
+                            </p>
+                          </div>
+                        </div>
+                        <p className="mt-2 text-xs text-slate-500">{purchase.escrow.status_message}</p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleChatWithPhotographer(purchase)}
+                            disabled={chattingId === purchase.transaction_id}
+                            className="gap-1.5 border-slate-200 text-slate-700"
+                          >
+                            {chattingId === purchase.transaction_id ? (
+                              <>
+                                <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                                Membuka...
+                              </>
+                            ) : (
+                              <>
+                                <MessageCircle className="h-3.5 w-3.5" />
+                                Chat fotografer
+                              </>
+                            )}
+                          </Button>
+                          {purchase.escrow.can_confirm && (
+                            <Link to="/user/purchases">
+                              <Button
+                                size="sm"
+                                className="gap-1.5 bg-blue-600 text-white hover:bg-blue-700"
+                              >
+                                <CheckCircle className="h-3.5 w-3.5" />
+                                Konfirmasi
+                              </Button>
+                            </Link>
+                          )}
+                          {purchase.escrow.can_download && purchase.photo.download_url && (
+                            <Button
+                              size="sm"
+                              className="gap-1.5 bg-blue-600 text-white hover:bg-blue-700"
+                              onClick={() => {
+                                const a = document.createElement("a");
+                                a.href = purchase.photo.download_url!;
+                                a.download = purchase.photo.filename;
+                                a.click();
+                                toast.success("Download dimulai!");
+                              }}
+                            >
+                              <Download className="h-3.5 w-3.5" />
+                              Download Hi-Res
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+            {recentPurchases.length > 0 && (
+              <div className="border-t border-slate-100 px-5 py-3 text-right">
+                <Link
+                  to="/user/purchases"
+                  className="inline-flex items-center gap-1 text-[13px] font-medium text-blue-700 hover:text-blue-800"
+                >
+                  Lihat semua pembelian
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            )}
+          </section>
+        </div>
+      )}
+
+      {/* Recent photos */}
+      {activeTab === "recent" && (
+        <div className="mt-4">
+          <section className="dash-card">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-4">
+              <div>
+                <h2 className="dash-section-title">Foto terbaru</h2>
+                <p className="mt-1 text-xs text-slate-500">{recentPhotos.length} foto terakhir</p>
+              </div>
+              {photos.length > 8 && (
+                <Link
+                  to="/user/photos"
+                  className="inline-flex items-center gap-1 text-[13px] font-medium text-blue-700 hover:text-blue-800"
+                >
+                  Semua {stats.totalPhotos} foto
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              )}
+            </div>
+            {isLoading ? (
+              <div className="grid grid-cols-2 gap-3 p-4 md:grid-cols-4">
+                {[...Array(8)].map((_, i) => (
+                  <Skeleton key={i} className="aspect-square rounded-lg" />
+                ))}
+              </div>
+            ) : recentPhotos.length > 0 ? (
+              <div className="grid grid-cols-2 gap-3 p-4 md:grid-cols-4">
+                {recentPhotos.map((photo) => (
+                  <Link key={photo.photo_id} to="/user/photos" className="group block">
+                    <div className="relative aspect-square overflow-hidden rounded-lg bg-slate-100">
+                      <AuthenticatedImage
+                        src={photo.preview_url || aiService.getPreviewUrl(photo.photo_id)}
+                        alt={photo.filename}
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                      {photo.is_purchased ? (
+                        <span className="absolute right-1.5 top-1.5 inline-flex items-center gap-1 rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] font-medium text-white">
+                          <Download className="h-2.5 w-2.5" />
+                          Dimiliki
+                        </span>
+                      ) : (
+                        <span className="absolute right-1.5 top-1.5 rounded-full bg-white/95 px-1.5 py-0.5 text-[10px] font-semibold text-slate-800 backdrop-blur">
+                          {formatRupiah(photo.price_cash || 30000)}
+                        </span>
+                      )}
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/80 to-transparent p-2.5">
+                        <p className="truncate text-[11px] font-medium text-white">
+                          {photo.event_name || "Event"}
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="px-5 py-12 text-center">
+                <Image className="mx-auto h-8 w-8 text-slate-300" />
+                <h3 className="mt-3 text-sm font-semibold text-slate-800">Belum ada foto</h3>
+                <p className="mt-1 text-xs text-slate-500">Mulai dengan memindai wajah Anda.</p>
+                <Link to="/user/scan-face" className="mt-4 inline-block">
+                  <Button size="sm" className="gap-1.5 bg-blue-600 text-white hover:bg-blue-700">
+                    <Camera className="h-3.5 w-3.5" />
+                    Pindai wajah
+                  </Button>
+                </Link>
+              </div>
+            )}
+          </section>
+        </div>
+      )}
+
+      {/* Events */}
+      {activeTab === "events" && (
+        <div className="mt-4">
+          <section className="dash-card">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-4">
+              <div>
+                <h2 className="dash-section-title">Event saya</h2>
+                <p className="mt-1 text-xs text-slate-500">{eventStats.length} event dengan foto Anda</p>
+              </div>
+              <Link to="/user/events">
+                <Button variant="outline" size="sm" className="gap-1.5 border-slate-200 text-slate-700">
+                  <Calendar className="h-3.5 w-3.5" />
+                  Semua event
+                </Button>
+              </Link>
+            </div>
+            {isLoading ? (
+              <div className="grid gap-3 p-4 md:grid-cols-2 lg:grid-cols-3">
+                {[...Array(3)].map((_, i) => (
+                  <Skeleton key={i} className="h-48 rounded-lg" />
+                ))}
+              </div>
+            ) : eventStats.length > 0 ? (
+              <div className="grid gap-3 p-4 md:grid-cols-2 lg:grid-cols-3">
+                {eventStats.slice(0, 6).map((event, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    onClick={() => navigate(`/user/events/${event.name.toLowerCase().replace(/\s+/g, "-")}`)}
+                    className="group overflow-hidden rounded-lg border border-slate-200 text-left transition-colors hover:border-slate-300"
+                  >
+                    <div className="relative h-32 overflow-hidden bg-slate-100">
+                      {event.photos[0] && (
+                        <AuthenticatedImage
+                          src={event.photos[0].preview_url || aiService.getPreviewUrl(event.photos[0].photo_id)}
+                          alt={event.name}
+                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/10 to-transparent" />
+                      <div className="absolute inset-x-3 bottom-2.5">
+                        <h3 className="truncate text-[13px] font-semibold text-white">{event.name}</h3>
+                        <div className="mt-0.5 flex items-center gap-1 text-[11px] text-white/80">
+                          <MapPin className="h-3 w-3" />
+                          <span className="truncate">{event.location}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="px-3 py-3">
+                      <div className="flex items-end justify-between">
+                        <div>
+                          <p className="text-lg font-semibold leading-none text-slate-900">
+                            {event.photos.length}
+                          </p>
+                          <p className="mt-1 text-[11px] text-slate-500">total foto</p>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-lg font-semibold leading-none text-blue-700">
+                            {event.purchased}
+                          </p>
+                          <p className="mt-1 text-[11px] text-slate-500">dimiliki</p>
+                        </div>
+                      </div>
+                      <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2 text-[11px] text-slate-500">
+                        <span className="flex items-center gap-1">
+                          <Calendar className="h-3 w-3" />
+                          {event.date
+                            ? new Date(event.date).toLocaleDateString("id-ID", {
+                                day: "numeric",
+                                month: "short",
+                                year: "numeric",
+                              })
+                            : "-"}
+                        </span>
+                        <span className="flex items-center gap-0.5 font-medium text-blue-700">
+                          Lihat foto
+                          <ChevronRight className="h-3 w-3" />
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="px-5 py-12 text-center">
+                <Calendar className="mx-auto h-8 w-8 text-slate-300" />
+                <h3 className="mt-3 text-sm font-semibold text-slate-800">Belum ada event</h3>
+                <p className="mt-1 text-xs text-slate-500">
+                  Event akan muncul setelah Anda menemukan foto.
+                </p>
+              </div>
+            )}
+            {eventStats.length > 6 && (
+              <div className="border-t border-slate-100 px-5 py-3 text-right">
+                <Link
+                  to="/user/events"
+                  className="inline-flex items-center gap-1 text-[13px] font-medium text-blue-700 hover:text-blue-800"
+                >
+                  Lihat {eventStats.length - 6} event lainnya
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            )}
+          </section>
+        </div>
+      )}
+
+      {/* Upgrade CTA */}
+      {!upgradeStatus?.has_request && (
+        <section className="dash-card mt-3 flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+              <CameraIcon className="h-[18px] w-[18px]" />
+            </span>
+            <div>
+              <p className="text-[13px] font-semibold text-slate-800">Jadilah fotografer di AmbilFoto</p>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Unggah foto event, jual ke peserta, dan dapatkan penghasilan tambahan.
+              </p>
+            </div>
+          </div>
+          <Link to="/user/upgrade-to-photographer" className="shrink-0">
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1.5 border-slate-200 text-slate-700 hover:bg-slate-50"
+            >
+              <UserCheck className="h-3.5 w-3.5" />
+              Daftar jadi fotografer
+            </Button>
+          </Link>
+        </section>
+      )}
+    </DashboardShell>
   );
 };
 

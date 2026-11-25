@@ -45,17 +45,17 @@ const TYPE_LABELS: Record<string, string> = {
   graduation: "Wisuda", concert: "Konser", sports: "Olahraga", other: "Lainnya",
 };
 const TYPE_COLORS: Record<string, string> = {
-  wedding: "bg-pink-100 text-pink-700", birthday: "bg-yellow-100 text-yellow-700",
+  wedding: "bg-pink-100 text-pink-700", birthday: "bg-amber-100 text-amber-700",
   corporate: "bg-slate-100 text-slate-700", graduation: "bg-emerald-100 text-emerald-700",
-  concert: "bg-violet-100 text-violet-700", sports: "bg-orange-100 text-orange-700",
-  other: "bg-gray-100 text-gray-600",
+  concert: "bg-blue-100 text-blue-700", sports: "bg-orange-100 text-orange-700",
+  other: "bg-slate-100 text-slate-600",
 };
 
 // ─── Komponen skeleton ───────────────────────────────────────────────────────
 
 const PhotoSkeleton = ({ view }: { view: ViewMode }) =>
   view === "grid" ? (
-    <div className="rounded-2xl overflow-hidden border border-border bg-card">
+    <div className="rounded-xl overflow-hidden border border-border bg-card">
       <Skeleton className="aspect-square w-full" />
       <div className="p-3 space-y-2">
         <Skeleton className="h-3 w-3/4" />
@@ -63,7 +63,7 @@ const PhotoSkeleton = ({ view }: { view: ViewMode }) =>
       </div>
     </div>
   ) : (
-    <div className="flex gap-4 p-4 rounded-2xl border border-border bg-card">
+    <div className="flex gap-4 p-4 rounded-xl border border-border bg-card">
       <Skeleton className="w-20 h-20 rounded-xl flex-shrink-0" />
       <div className="flex-1 space-y-2">
         <Skeleton className="h-4 w-1/2" />
@@ -85,7 +85,7 @@ const PhotoModal = ({
     onClick={onClose}
   >
     <div
-      className="relative bg-card rounded-2xl overflow-hidden shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col"
+      className="relative bg-card rounded-xl overflow-hidden shadow-sm max-w-2xl w-full max-h-[90vh] flex flex-col"
       onClick={(e) => e.stopPropagation()}
     >
       {/* Close */}
@@ -112,20 +112,20 @@ const PhotoModal = ({
             <p className="font-semibold text-base truncate">{photo.filename}</p>
             <p className="text-sm text-muted-foreground">{photo.event_name}</p>
             <div className="flex items-center gap-1.5 mt-1">
-              <Star className="h-3.5 w-3.5 text-yellow-500" />
+              <Star className="h-3.5 w-3.5 text-amber-500" />
               <span className="text-xs font-medium">{Math.round((photo.similarity || 0) * 100)}% kecocokan</span>
             </div>
           </div>
 
           {photo.is_purchased ? (
             <div className="flex flex-col items-end gap-2">
-              <Badge className="bg-green-100 text-green-700 border-green-200">
+              <Badge className="bg-emerald-100 text-emerald-700 border-emerald-200">
                 <CheckCircle className="h-3 w-3 mr-1" />Dimiliki
               </Badge>
               {photo.download_url && (
                 <Button
                   size="sm"
-                  className="gap-1.5 bg-green-600 hover:bg-green-700"
+                  className="gap-1.5 bg-emerald-600 hover:bg-emerald-700"
                   onClick={() => {
                     const a = document.createElement("a");
                     a.href = photo.download_url!;
@@ -295,7 +295,7 @@ const UserEventPage = () => {
                   </span>
                 </div>
 
-                <h1 className="text-2xl md:text-3xl font-bold mb-2">{eventInfo.event_name}</h1>
+                <h1 className="text-2xl md:text-2xl font-semibold tracking-tight mb-2">{eventInfo.event_name}</h1>
 
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
                   {eventInfo.event_date && (
@@ -325,14 +325,14 @@ const UserEventPage = () => {
                   <p className="text-2xl font-bold text-blue-700">{eventInfo.photo_count}</p>
                   <p className="text-xs text-blue-600">Foto</p>
                 </div>
-                <div className="text-center px-4 py-3 rounded-xl bg-green-50 border border-green-100">
-                  <p className="text-2xl font-bold text-green-700">{eventInfo.purchased_count}</p>
-                  <p className="text-xs text-green-600">Dimiliki</p>
+                <div className="text-center px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                  <p className="text-2xl font-bold text-emerald-700">{eventInfo.purchased_count}</p>
+                  <p className="text-xs text-emerald-600">Dimiliki</p>
                 </div>
                 {unpurchasedCount > 0 && (
-                  <div className="text-center px-4 py-3 rounded-xl bg-yellow-50 border border-yellow-100">
-                    <p className="text-2xl font-bold text-yellow-700">{unpurchasedCount}</p>
-                    <p className="text-xs text-yellow-600">Belum Dibeli</p>
+                  <div className="text-center px-4 py-3 rounded-xl bg-amber-50 border border-amber-100">
+                    <p className="text-2xl font-bold text-amber-700">{unpurchasedCount}</p>
+                    <p className="text-xs text-amber-600">Belum Dibeli</p>
                   </div>
                 )}
               </div>
@@ -340,7 +340,7 @@ const UserEventPage = () => {
 
             {/* CTA beli semua */}
             {unpurchasedCount > 0 && (
-              <div className="mt-4 flex items-center gap-3 p-4 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200">
+              <div className="mt-4 flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-blue-200">
                 <Sparkles className="h-5 w-5 text-blue-600 flex-shrink-0" />
                 <div className="flex-1">
                   <p className="text-sm font-semibold text-blue-800">
@@ -418,7 +418,7 @@ const UserEventPage = () => {
                 <ChevronDown className="h-3.5 w-3.5" />
               </Button>
               {showSort && (
-                <div className="absolute right-0 top-full mt-1 z-20 bg-card border border-border rounded-xl shadow-lg w-44 overflow-hidden">
+                <div className="absolute right-0 top-full mt-1 z-20 bg-card border border-border rounded-xl shadow-sm w-44 overflow-hidden">
                   {(Object.entries(sortLabels) as [SortOption, string][]).map(([key, label]) => (
                     <button
                       key={key}
@@ -486,7 +486,7 @@ const UserEventPage = () => {
             {processedPhotos.map((photo) => (
               <article
                 key={photo.photo_id}
-                className="group rounded-2xl overflow-hidden border border-border bg-card hover:shadow-lg hover:border-blue-300 transition-all duration-200 cursor-pointer"
+                className="group rounded-xl overflow-hidden border border-border bg-card hover:border-slate-300 hover:border-blue-300 transition-all duration-200 cursor-pointer"
                 onClick={() => setSelectedPhoto(photo)}
               >
                 {/* Thumbnail */}
@@ -505,7 +505,7 @@ const UserEventPage = () => {
 
                   {/* Badge purchased */}
                   {photo.is_purchased ? (
-                    <div className="absolute top-2 left-2 flex items-center gap-1 px-2 py-1 rounded-full bg-green-500/90 backdrop-blur-sm text-white text-[10px] font-bold">
+                    <div className="absolute top-2 left-2 flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500/90 backdrop-blur-sm text-white text-[10px] font-bold">
                       <CheckCircle className="h-3 w-3" />Dimiliki
                     </div>
                   ) : (
@@ -516,7 +516,7 @@ const UserEventPage = () => {
 
                   {/* Match score */}
                   <div className="absolute top-2 right-2 flex items-center gap-1 px-2 py-1 rounded-full bg-black/50 backdrop-blur-sm text-white text-[10px] font-semibold">
-                    <Star className="h-3 w-3 text-yellow-400" />
+                    <Star className="h-3 w-3 text-amber-400" />
                     {Math.round((photo.similarity || 0) * 100)}%
                   </div>
                 </div>
@@ -529,7 +529,7 @@ const UserEventPage = () => {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="h-7 text-xs gap-1 border-green-200 text-green-700 hover:bg-green-50"
+                        className="h-7 text-xs gap-1 border-emerald-200 text-emerald-700 hover:bg-emerald-50"
                         onClick={(e) => {
                           e.stopPropagation();
                           if (photo.download_url) {
@@ -566,7 +566,7 @@ const UserEventPage = () => {
             {processedPhotos.map((photo) => (
               <article
                 key={photo.photo_id}
-                className="flex gap-4 p-4 rounded-2xl border border-border bg-card hover:shadow-md hover:border-blue-200 transition-all cursor-pointer"
+                className="flex gap-4 p-4 rounded-xl border border-border bg-card hover:border-slate-300 hover:border-blue-200 transition-all cursor-pointer"
                 onClick={() => setSelectedPhoto(photo)}
               >
                 {/* Thumbnail */}
@@ -578,8 +578,8 @@ const UserEventPage = () => {
                     loading="lazy"
                   />
                   {photo.is_purchased && (
-                    <div className="absolute inset-0 bg-green-500/20 flex items-center justify-center">
-                      <CheckCircle className="h-6 w-6 text-green-500" />
+                    <div className="absolute inset-0 bg-emerald-500/20 flex items-center justify-center">
+                      <CheckCircle className="h-6 w-6 text-emerald-500" />
                     </div>
                   )}
                 </div>
@@ -590,7 +590,7 @@ const UserEventPage = () => {
                     <p className="font-semibold text-sm truncate">{photo.filename}</p>
                     <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
                       <span className="flex items-center gap-1">
-                        <Star className="h-3 w-3 text-yellow-500" />
+                        <Star className="h-3 w-3 text-amber-500" />
                         {Math.round((photo.similarity || 0) * 100)}% cocok
                       </span>
                       {photo.price_cash && (
@@ -607,7 +607,7 @@ const UserEventPage = () => {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="gap-1.5 border-green-200 text-green-700 hover:bg-green-50"
+                        className="gap-1.5 border-emerald-200 text-emerald-700 hover:bg-emerald-50"
                         onClick={(e) => {
                           e.stopPropagation();
                           if (photo.download_url) {

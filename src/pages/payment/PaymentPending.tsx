@@ -17,10 +17,10 @@ const PaymentPending = () => {
       
       <main className="container mx-auto px-4 py-16">
         <div className="max-w-lg mx-auto text-center">
-          <Card className="border-yellow-500/50 bg-yellow-500/5">
+          <Card className="border-amber-500/50 bg-amber-500/5">
             <CardHeader className="pb-4">
-              <div className="mx-auto mb-4 h-20 w-20 rounded-full bg-yellow-500/20 flex items-center justify-center">
-                <Clock className="h-10 w-10 text-yellow-500" />
+              <div className="mx-auto mb-4 h-20 w-20 rounded-full bg-amber-500/20 flex items-center justify-center">
+                <Clock className="h-10 w-10 text-amber-500" />
               </div>
               <CardTitle className="text-2xl">Menunggu Pembayaran</CardTitle>
               <CardDescription>
@@ -36,7 +36,7 @@ const PaymentPending = () => {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Status</span>
-                  <span className="font-medium text-yellow-600">Pending</span>
+                  <span className="font-medium text-amber-600">Pending</span>
                 </div>
               </div>
 

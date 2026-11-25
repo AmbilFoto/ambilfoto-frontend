@@ -31,7 +31,7 @@ export function FaceGrowthChart({ data, isLoading, error, onRetry }: FaceGrowthC
     <Card className="shadow-soft">
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-semibold flex items-center gap-2">
-          <ScanFace className="h-4 w-4 text-violet-600" />
+          <ScanFace className="h-4 w-4 text-blue-600" />
           Database Wajah Tersimpan
         </CardTitle>
         {!isLoading && !error && data.length > 0 && (

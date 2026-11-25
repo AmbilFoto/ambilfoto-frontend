@@ -14,7 +14,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { adminService, DashboardStats } from '@/services/api/admin.service';
 import { paymentService, WalletStatistics, WithdrawalAnalytics } from '@/services/api/payment.service';
 import { toast } from 'sonner';
-import { Header } from '@/components/layout/Header';
+import DashboardShell, { DashboardNavGroup } from '@/components/layout/DashboardShell';
 
 // Revenue data interface matching the API response
 interface RevenueData {
@@ -89,496 +89,467 @@ const AdminDashboard = () => {
     }).format(num || 0);
   };
 
+  const ADMIN_NAV: DashboardNavGroup[] = [
+    {
+      label: "Ringkasan",
+      items: [
+        { to: "/admin/dashboard", label: "Dasbor", icon: Activity, end: true },
+        { to: "/admin/photographer-statistics", label: "Statistik fotografer", icon: BarChart3 },
+      ],
+    },
+    {
+      label: "Operasional",
+      items: [
+        { to: "/admin/users", label: "Pengguna", icon: Users },
+        { to: "/admin/photographer-requests", label: "Pengajuan fotografer", icon: Briefcase },
+        { to: "/admin/events", label: "Acara", icon: Camera },
+        { to: "/admin/downloads", label: "Unduhan", icon: Download },
+        { to: "/admin/chat-management", label: "Keluhan & pesan", icon: MessageCircle },
+      ],
+    },
+    {
+      label: "Keuangan",
+      items: [
+        { to: "/admin/revenue", label: "Pendapatan", icon: DollarSign },
+        { to: "/admin/withdrawals", label: "Penarikan", icon: Banknote },
+        { to: "/admin/hires-analytics", label: "Analitik HiRes", icon: TrendingUp },
+      ],
+    },
+    {
+      label: "Sistem",
+      items: [
+        { to: "/admin/dropbox-import", label: "Import Dropbox", icon: Database },
+        { to: "/admin/logs", label: "Log aktivitas", icon: FileText },
+        { to: "/admin/storage", label: "Penyimpanan", icon: Server },
+        { to: "/admin/settings", label: "Pengaturan", icon: Settings },
+      ],
+    },
+  ];
+
+  const statusPill = (ok: boolean, okText: string, failText: string) => (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
+        ok
+          ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+          : "border-rose-200 bg-rose-50 text-rose-700"
+      }`}
+    >
+      <span className={`h-1.5 w-1.5 rounded-full ${ok ? "bg-emerald-500" : "bg-rose-500"}`} />
+      {ok ? okText : failText}
+    </span>
+  );
+
   if (loading) {
     return (
-      <div className="min-h-screen bg-background">
-        <Header />
-        <div className="container mx-auto px-4 py-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[...Array(8)].map((_, i) => (
-              <Skeleton key={i} className="h-32" />
+      <DashboardShell role="admin" groups={ADMIN_NAV}>
+        <div className="space-y-3">
+          <Skeleton className="h-9 w-56 rounded-lg" />
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[...Array(4)].map((_, i) => (
+              <Skeleton key={i} className="h-32 rounded-xl" />
             ))}
           </div>
+          <Skeleton className="h-72 rounded-xl" />
         </div>
-      </div>
+      </DashboardShell>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl font-bold">Dasbor Admin</h1>
-            <p className="text-muted-foreground">
-              Kelola dan monitor sistem AmbilFoto
-            </p>
-          </div>
-          <Button onClick={fetchStats} variant="outline" size="sm">
-            <RefreshCw className="w-4 h-4 mr-2" />
-            Perbarui
-          </Button>
+    <DashboardShell
+      role="admin"
+      groups={ADMIN_NAV}
+      headerRight={
+        <Button
+          onClick={fetchStats}
+          variant="outline"
+          size="sm"
+          className="gap-1.5 border-slate-200 text-slate-700"
+        >
+          <RefreshCw className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Perbarui</span>
+        </Button>
+      }
+    >
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-[26px] font-semibold tracking-tight text-slate-900">Dasbor Admin</h1>
+          <p className="mt-1 text-sm text-slate-500">
+            Ringkasan operasional AmbilFoto — pengguna, acara, foto, dan pendapatan.
+          </p>
         </div>
-
-        {/* System Health */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Basis Data</CardTitle>
-              <Database className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <Badge variant={stats?.system_health?.database === 'OK' ? 'default' : 'destructive'}>
-                {stats?.system_health?.database === 'OK' ? (
-                  <><CheckCircle className="w-3 h-3 mr-1" /> Terhubung</>
-                ) : (
-                  <><AlertCircle className="w-3 h-3 mr-1" /> Error</>
-                )}
-              </Badge>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Server AI</CardTitle>
-              <Server className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <Badge variant={stats?.system_health?.ai_server === 'OK' ? 'default' : 'destructive'}>
-                {stats?.system_health?.ai_server === 'OK' ? (
-                  <><CheckCircle className="w-3 h-3 mr-1" /> Terhubung</>
-                ) : (
-                  <><AlertCircle className="w-3 h-3 mr-1" /> {stats?.system_health?.ai_server || 'Tidak tersedia'}</>
-                )}
-              </Badge>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Main Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Total Pengguna</CardTitle>
-              <Users className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{formatNumber(stats?.users?.total_users || 0)}</div>
-              <p className="text-xs text-muted-foreground">
-                +{stats?.users?.today_registrations || 0} hari ini
-              </p>
-              <div className="mt-2 flex gap-2 text-xs">
-                <Badge variant="outline">{stats?.users?.regular_users || 0} Pengguna</Badge>
-                <Badge variant="outline">{stats?.users?.photographers || 0} Fotografer</Badge>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Total Acara</CardTitle>
-              <Camera className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{formatNumber(stats?.events?.total_events || 0)}</div>
-              <p className="text-xs text-muted-foreground">
-                {stats?.events?.active_events || 0} aktif
-              </p>
-              <div className="mt-2 flex gap-2 text-xs">
-                <Badge variant="outline">{stats?.events?.public_events || 0} Publik</Badge>
-                <Badge variant="outline">{stats?.events?.private_events || 0} Privat</Badge>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Total Foto</CardTitle>
-              <Image className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{formatNumber(stats?.photos?.total_photos || 0)}</div>
-              <p className="text-xs text-muted-foreground">
-                +{stats?.photos?.today_uploads || 0} hari ini
-              </p>
-              <div className="mt-2 text-xs text-muted-foreground">
-                {formatNumber(stats?.photos?.total_faces_detected || 0)} wajah terdeteksi
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Total Pendapatan (30 hari)</CardTitle>
-              <DollarSign className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                {formatCurrency(parseFloat(revenueData?.summary?.total_platform_revenue || '0'))}
-              </div>
-              <p className="text-xs text-muted-foreground">
-                {revenueData?.summary?.total_transactions || 0} transaksi
-              </p>
-              <div className="mt-2 text-xs text-muted-foreground">
-                {revenueData?.summary?.unique_buyers || 0} pembeli unik
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Revenue Breakdown */}
-        <Card className="mb-8 bg-gradient-to-br from-blue-500/10 to-indigo-500/5 border-blue-500/20">
-          <CardHeader className="pb-2">
-            <div className="flex items-center justify-between">
-              <CardTitle className="flex items-center gap-2">
-                <TrendingUp className="h-5 w-5 text-blue-600" />
-                Rincian Pendapatan (30 Hari)
-              </CardTitle>
-              <Link to="/admin/revenue">
-                <Button variant="outline" size="sm" className="gap-1">
-                  <DollarSign className="h-4 w-4" />
-                  Detail Pendapatan
-                </Button>
-              </Link>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              {/* HIDDEN: FotoPoin Top-Up Revenue Card
-              <div className="p-4 bg-background/80 rounded-lg">
-                <div className="flex items-center gap-2 mb-1">
-                  <Coins className="h-4 w-4 text-green-600" />
-                  <p className="text-sm text-muted-foreground">Isi Ulang Poin</p>
-                </div>
-                <p className="text-xl font-bold text-green-600">
-                  {formatCurrency(parseFloat(revenueData?.summary?.point_topup_revenue || '0'))}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {revenueData?.revenue_sources?.point_topup?.percentage || '0'}% dari total
-                </p>
-              </div>
-              */}
-              <div className="p-4 bg-background/80 rounded-lg">
-                <div className="flex items-center gap-2 mb-1">
-                  <ShoppingCart className="h-4 w-4 text-purple-600" />
-                  <p className="text-sm text-muted-foreground">Penjualan Foto</p>
-                </div>
-                <p className="text-xl font-bold text-purple-600">
-                  {formatCurrency(revenueData?.summary?.photo_gross_sales || 0)}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Biaya platform: {formatCurrency(revenueData?.summary?.photo_platform_fee || 0)}
-                </p>
-              </div>
-              <div className="p-4 bg-background/80 rounded-lg">
-                <div className="flex items-center gap-2 mb-1">
-                  <CreditCard className="h-4 w-4 text-orange-600" />
-                  <p className="text-sm text-muted-foreground">Token API</p>
-                </div>
-                <p className="text-xl font-bold text-orange-600">
-                  {formatCurrency(revenueData?.summary?.api_token_revenue || 0)}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {revenueData?.revenue_sources?.api_token?.percentage || '0'}% dari total
-                </p>
-              </div>
-              <div className="p-4 bg-background/80 rounded-lg">
-                <div className="flex items-center gap-2 mb-1">
-                  <Percent className="h-4 w-4 text-muted-foreground" />
-                  <p className="text-sm text-muted-foreground">Rata-rata Transaksi</p>
-                </div>
-                <p className="text-xl font-bold">
-                  {formatCurrency(revenueData?.summary?.avg_transaction || 0)}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Fotografer: {formatCurrency(revenueData?.summary?.photographer_earnings_total || 0)}
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Secondary Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Pencocokan Wajah</CardTitle>
-              <Eye className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{formatNumber(stats?.matches?.total_matches || 0)}</div>
-              <p className="text-xs text-muted-foreground">
-                {stats?.matches?.unique_users_matched || 0} pengguna unik
-              </p>
-              <p className="text-xs text-muted-foreground mt-1">
-                Rata-rata akurasi: {((stats?.matches?.avg_confidence || 0) * 100).toFixed(1)}%
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Kunci API</CardTitle>
-              <Activity className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{formatNumber(stats?.api_keys?.total_api_keys || 0)}</div>
-              <p className="text-xs text-muted-foreground">
-                {stats?.api_keys?.active_keys || 0} aktif
-              </p>
-              <div className="mt-2 text-xs text-muted-foreground">
-                {formatNumber(stats?.api_keys?.total_tokens_used || 0)} token terpakai
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Pendapatan Token</CardTitle>
-              <TrendingUp className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{formatCurrency(stats?.tokens?.total_revenue || 0)}</div>
-              <p className="text-xs text-muted-foreground">
-                {stats?.tokens?.total_transactions || 0} transaksi
-              </p>
-              <div className="mt-2 flex gap-2 text-xs">
-                <Badge variant="outline">{stats?.tokens?.purchases || 0} Pembelian</Badge>
-                <Badge variant="outline">{stats?.tokens?.renewals || 0} Perpanjangan</Badge>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Wallet & Withdrawal Stats */}
-        <Card className="mb-8 bg-gradient-to-br from-green-500/10 to-emerald-500/5 border-green-500/20">
-          <CardHeader className="pb-2">
-            <div className="flex items-center justify-between">
-              <CardTitle className="flex items-center gap-2">
-                <Wallet className="h-5 w-5 text-green-600" />
-                Statistik Dompet & Penarikan
-              </CardTitle>
-              <div className="flex gap-2">
-                <Link to="/admin/withdrawals">
-                  <Button variant="outline" size="sm" className="gap-1">
-                    <Banknote className="h-4 w-4" />
-                    Kelola Penarikan
-                  </Button>
-                </Link>
-                <Link to="/admin/settings">
-                  <Button variant="outline" size="sm" className="gap-1">
-                    <Settings className="h-4 w-4" />
-                    Pengaturan
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-              {/* HIDDEN: User FotoPoin balance card
-              <div className="p-4 bg-background/80 rounded-lg">
-                <p className="text-sm text-muted-foreground">Poin Pengguna di Sistem</p>
-                <p className="text-xl font-bold text-primary">
-                  {walletStats?.user_wallets?.total_points_in_system?.toLocaleString('id-ID') || '0'}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {walletStats?.user_wallets?.total_wallets || 0} dompet
-                </p>
-              </div>
-              */}
-              <div className="p-4 bg-background/80 rounded-lg">
-                <p className="text-sm text-muted-foreground">Saldo Fotografer</p>
-                <p className="text-xl font-bold text-green-600">
-                  {formatCurrency(walletStats?.photographer_wallets?.total_balance || 0)}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {walletStats?.photographer_wallets?.total_wallets || 0} fotografer
-                </p>
-              </div>
-              <div className="p-4 bg-background/80 rounded-lg">
-                <p className="text-sm text-muted-foreground">Penarikan Tertunda</p>
-                <p className="text-xl font-bold text-yellow-600">
-                  {formatCurrency(withdrawalStats?.summary?.pending_amount || 0)}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {withdrawalStats?.summary?.pending_count || 0} permintaan
-                </p>
-              </div>
-              <div className="p-4 bg-background/80 rounded-lg">
-                <p className="text-sm text-muted-foreground">Disetujui (Belum Dibayar)</p>
-                <p className="text-xl font-bold text-blue-600">
-                  {formatCurrency(withdrawalStats?.summary?.approved_amount || 0)}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {withdrawalStats?.summary?.approved_count || 0} disetujui
-                </p>
-              </div>
-              <div className="p-4 bg-background/80 rounded-lg">
-                <p className="text-sm text-muted-foreground">Total Ditarik</p>
-                <p className="text-xl font-bold text-green-700">
-                  {formatCurrency(withdrawalStats?.summary?.paid_amount || 0)}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {withdrawalStats?.summary?.paid_count || 0} penarikan dibayar
-                </p>
-              </div>
-            </div>
-            {(withdrawalStats?.summary?.pending_count || 0) > 0 && (
-              <div className="p-3 bg-yellow-500/10 rounded-lg border border-yellow-500/20 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <AlertCircle className="h-5 w-5 text-yellow-600" />
-                  <span className="text-sm font-medium">
-                    {withdrawalStats?.summary?.pending_count} permintaan penarikan menunggu persetujuan
-                  </span>
-                </div>
-                <Link to="/admin/withdrawals">
-                  <Button size="sm" variant="outline" className="gap-1">
-                    Tinjau Sekarang <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* B2B & Advanced Features */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-          <Link to="/admin/dropbox-import">
-            <Card className="hover:shadow-lg cursor-pointer transition-all bg-gradient-to-br from-blue-500/10 to-cyan-500/5 border-blue-500/20">
-              <CardHeader className="pb-3">
-                <div className="flex items-center justify-between">
-                  <CardTitle className="flex items-center gap-2 text-lg">
-                    <Database className="h-5 w-5 text-blue-600" />
-                    Import Dropbox B2B
-                  </CardTitle>
-                  <Badge variant="secondary" className="bg-blue-100 text-blue-700">
-                    Enterprise
-                  </Badge>
-                </div>
-                <CardDescription>
-                  Import foto dari Dropbox untuk klien korporat
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">Manajemen foto massal</span>
-                  <ArrowRight className="h-4 w-4 text-blue-600" />
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-
-          <Link to="/admin/hires-analytics">
-            <Card className="hover:shadow-lg cursor-pointer transition-all bg-gradient-to-br from-purple-500/10 to-pink-500/5 border-purple-500/20">
-              <CardHeader className="pb-3">
-                <div className="flex items-center justify-between">
-                  <CardTitle className="flex items-center gap-2 text-lg">
-                    <TrendingUp className="h-5 w-5 text-purple-600" />
-                    Analitik HiRes
-                  </CardTitle>
-                  <Badge variant="secondary" className="bg-purple-100 text-purple-700">
-                    Premium
-                  </Badge>
-                </div>
-                <CardDescription>
-                  Monitor dan analisis penjualan foto HiRes
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">Pelacakan performa penjualan</span>
-                  <ArrowRight className="h-4 w-4 text-purple-600" />
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-        </div>
-
-        {/* Quick Links */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 mb-7">
-          <Link to="/admin/users">
-            <Card className="hover:bg-accent cursor-pointer transition-colors">
-              <CardContent className="flex flex-col items-center justify-center py-6">
-                <Users className="h-8 w-8 mb-2 text-primary" />
-                <span className="text-sm font-medium">Pengguna</span>
-              </CardContent>
-            </Card>
-          </Link>
-          <Link to="/admin/photographer-requests">
-            <Card className="hover:bg-accent cursor-pointer transition-colors">
-              <CardContent className="flex flex-col items-center justify-center py-6">
-                <Briefcase className="h-8 w-8 mb-2 text-primary" />
-                <span className="text-sm font-medium">Request</span>
-              </CardContent>
-            </Card>
-          </Link>
-          <Link to="/admin/photographer-statistics">
-            <Card className="hover:bg-accent cursor-pointer transition-colors">
-              <CardContent className="flex flex-col items-center justify-center py-6">
-                <BarChart3 className="h-8 w-8 mb-2 text-primary" />
-                <span className="text-sm font-medium">Statistik</span>
-              </CardContent>
-            </Card>
-          </Link>
-          <Link to="/admin/events">
-            <Card className="hover:bg-accent cursor-pointer transition-colors">
-              <CardContent className="flex flex-col items-center justify-center py-6">
-                <Camera className="h-8 w-8 mb-2 text-primary" />
-                <span className="text-sm font-medium">Acara</span>
-              </CardContent>
-            </Card>
-          </Link>
-          <Link to="/admin/downloads">
-            <Card className="hover:bg-accent cursor-pointer transition-colors">
-              <CardContent className="flex flex-col items-center justify-center py-6">
-                <Download className="h-8 w-8 mb-2 text-primary" />
-                <span className="text-sm font-medium">Unduhan</span>
-              </CardContent>
-            </Card>
-          </Link>
-          <Link to="/admin/settings">
-            <Card className="hover:bg-accent cursor-pointer transition-colors">
-              <CardContent className="flex flex-col items-center justify-center py-6">
-                <Settings className="h-8 w-8 mb-2 text-primary" />
-                <span className="text-sm font-medium">Pengaturan</span>
-              </CardContent>
-            </Card>
-          </Link>
-          <Link to="/admin/chat-management">
-          <Card className="hover:bg-accent cursor-pointer transition-colors">
-            <CardContent className="flex flex-col items-center justify-center py-6">
-              <MessageCircle className="h-8 w-8 mb-2 text-primary" />
-              <span className="text-sm font-medium">Pesan Keluhan</span>
-            </CardContent>
-          </Card>
+        <Link
+          to="/admin/revenue"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-blue-700 hover:text-blue-800"
+        >
+          Laporan pendapatan
+          <ArrowRight className="h-3.5 w-3.5" />
         </Link>
+      </div>
+
+      {/* Key metrics */}
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="dash-card p-5">
+          <div className="flex items-start justify-between">
+            <p className="dash-label">Total pengguna</p>
+            <Users className="h-4 w-4 text-slate-300" />
+          </div>
+          <p className="mt-4 dash-metric">{formatNumber(stats?.users?.total_users || 0)}</p>
+          <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-500">
+            <TrendingUp className="h-3 w-3 text-emerald-600" />
+            <span className="font-medium text-emerald-700">
+              +{stats?.users?.today_registrations || 0}
+            </span>
+            hari ini
+          </p>
+          <p className="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500">
+            {stats?.users?.regular_users || 0} pengguna · {stats?.users?.photographers || 0} fotografer
+          </p>
         </div>
 
-        {/* Recent Activity */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Aktivitas Terbaru (24 Jam)</CardTitle>
-            <CardDescription>Aktivitas teratas dalam 24 jam terakhir</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              {stats?.recent_activity?.map((activity, index) => (
-                <div key={index} className="flex items-center justify-between py-2 border-b last:border-0">
-                  <span className="text-sm font-medium">{activity.action}</span>
-                  <Badge variant="secondary">{activity.count}x</Badge>
-                </div>
-              ))}
-              {(!stats?.recent_activity || stats.recent_activity.length === 0) && (
-                <p className="text-sm text-muted-foreground text-center py-4">
-                  Tidak ada aktivitas terbaru
-                </p>
+        <div className="dash-card p-5">
+          <div className="flex items-start justify-between">
+            <p className="dash-label">Total acara</p>
+            <Camera className="h-4 w-4 text-slate-300" />
+          </div>
+          <p className="mt-4 dash-metric">{formatNumber(stats?.events?.total_events || 0)}</p>
+          <p className="mt-2 text-xs text-slate-500">
+            <span className="font-medium text-slate-700">{stats?.events?.active_events || 0}</span> acara
+            aktif
+          </p>
+          <p className="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500">
+            {stats?.events?.public_events || 0} publik · {stats?.events?.private_events || 0} privat
+          </p>
+        </div>
+
+        <div className="dash-card p-5">
+          <div className="flex items-start justify-between">
+            <p className="dash-label">Total foto</p>
+            <Image className="h-4 w-4 text-slate-300" />
+          </div>
+          <p className="mt-4 dash-metric">{formatNumber(stats?.photos?.total_photos || 0)}</p>
+          <p className="mt-2 text-xs text-slate-500">
+            <span className="font-medium text-slate-700">+{stats?.photos?.today_uploads || 0}</span>{" "}
+            diunggah hari ini
+          </p>
+          <p className="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500">
+            {formatNumber(stats?.photos?.total_faces_detected || 0)} wajah terdeteksi
+          </p>
+        </div>
+
+        <div className="dash-card p-5">
+          <div className="flex items-start justify-between">
+            <p className="dash-label">Pendapatan · 30 hari</p>
+            <DollarSign className="h-4 w-4 text-slate-300" />
+          </div>
+          <p className="mt-4 dash-metric">
+            {formatCurrency(parseFloat(revenueData?.summary?.total_platform_revenue || "0"))}
+          </p>
+          <p className="mt-2 text-xs text-slate-500">
+            <span className="font-medium text-slate-700">
+              {revenueData?.summary?.total_transactions || 0}
+            </span>{" "}
+            transaksi
+          </p>
+          <p className="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500">
+            {revenueData?.summary?.unique_buyers || 0} pembeli unik
+          </p>
+        </div>
+      </div>
+
+      {/* Revenue + system health */}
+      <div className="mt-3 grid gap-3 lg:grid-cols-3">
+        <section className="dash-card overflow-hidden lg:col-span-2">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="h-1.5 w-6 rounded-full bg-amber-400" />
+                <h2 className="dash-section-title">Rincian pendapatan</h2>
+              </div>
+              <p className="mt-1 text-xs text-slate-500">30 hari terakhir · semua sumber</p>
+            </div>
+            <Link to="/admin/revenue">
+              <Button variant="ghost" size="sm" className="gap-1 text-slate-600 hover:text-slate-900">
+                Detail
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Button>
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-px bg-slate-100">
+            <div className="bg-white p-4">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500">
+                Penjualan foto
+              </p>
+              <p className="mt-2 text-lg font-semibold tracking-tight text-slate-900">
+                {formatCurrency(revenueData?.summary?.photo_gross_sales || 0)}
+              </p>
+              <p className="mt-1 text-[11px] text-slate-500">
+                Biaya platform {formatCurrency(revenueData?.summary?.photo_platform_fee || 0)}
+              </p>
+            </div>
+            <div className="bg-white p-4">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500">
+                Token API
+              </p>
+              <p className="mt-2 text-lg font-semibold tracking-tight text-slate-900">
+                {formatCurrency(revenueData?.summary?.api_token_revenue || 0)}
+              </p>
+              <p className="mt-1 text-[11px] text-slate-500">
+                {revenueData?.revenue_sources?.api_token?.percentage || "0"}% dari total
+              </p>
+            </div>
+            <div className="bg-white p-4">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500">
+                Rata-rata transaksi
+              </p>
+              <p className="mt-2 text-lg font-semibold tracking-tight text-slate-900">
+                {formatCurrency(revenueData?.summary?.avg_transaction || 0)}
+              </p>
+              <p className="mt-1 text-[11px] text-slate-500">
+                {revenueData?.summary?.total_transactions || 0} transaksi tercatat
+              </p>
+            </div>
+            <div className="bg-white p-4">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500">
+                Pendapatan fotografer
+              </p>
+              <p className="mt-2 text-lg font-semibold tracking-tight text-amber-700">
+                {formatCurrency(revenueData?.summary?.photographer_earnings_total || 0)}
+              </p>
+              <p className="mt-1 text-[11px] text-slate-500">dibayarkan ke fotografer</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="dash-card">
+          <div className="border-b border-slate-100 px-5 py-4">
+            <h2 className="dash-section-title">Status sistem</h2>
+            <p className="mt-1 text-xs text-slate-500">Diperiksa saat halaman dimuat</p>
+          </div>
+          <div className="divide-y divide-slate-100">
+            <div className="flex items-center justify-between gap-2 px-5 py-4">
+              <span className="flex items-center gap-2 text-sm text-slate-700">
+                <Database className="h-4 w-4 text-slate-400" />
+                Basis data
+              </span>
+              {statusPill(stats?.system_health?.database === "OK", "Normal", "Error")}
+            </div>
+            <div className="flex items-center justify-between gap-2 px-5 py-4">
+              <span className="flex items-center gap-2 text-sm text-slate-700">
+                <Server className="h-4 w-4 text-slate-400" />
+                Server AI
+              </span>
+              {statusPill(
+                stats?.system_health?.ai_server === "OK",
+ "Normal",
+                stats?.system_health?.ai_server || "Tidak tersedia",
               )}
             </div>
-          </CardContent>
-        </Card>
+          </div>
+          <div className="grid grid-cols-2 gap-px border-t border-slate-100 bg-slate-100">
+            <div className="bg-white px-5 py-4">
+              <p className="text-[11px] uppercase tracking-[0.12em] text-slate-500">Pencocokan wajah</p>
+              <p className="mt-1.5 text-lg font-semibold text-slate-900">
+                {formatNumber(stats?.matches?.total_matches || 0)}
+              </p>
+              <p className="text-[11px] text-slate-500">
+                akurasi {((stats?.matches?.avg_confidence || 0) * 100).toFixed(1)}%
+              </p>
+            </div>
+            <div className="bg-white px-5 py-4">
+              <p className="text-[11px] uppercase tracking-[0.12em] text-slate-500">Kunci API</p>
+              <p className="mt-1.5 text-lg font-semibold text-slate-900">
+                {formatNumber(stats?.api_keys?.total_api_keys || 0)}
+              </p>
+              <p className="text-[11px] text-slate-500">{stats?.api_keys?.active_keys || 0} aktif</p>
+            </div>
+          </div>
+        </section>
       </div>
-    </div>
+
+      {/* Wallet & withdrawals */}
+      <section className="dash-card mt-3 overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+          <div>
+            <h2 className="dash-section-title">Dompet & penarikan</h2>
+            <p className="mt-1 text-xs text-slate-500">Saldo fotografer dan antrean pencairan</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/admin/withdrawals">
+              <Button variant="outline" size="sm" className="gap-1.5 border-slate-200 text-slate-700">
+                <Banknote className="h-3.5 w-3.5" />
+                Kelola penarikan
+              </Button>
+            </Link>
+            <Link to="/admin/settings">
+              <Button variant="ghost" size="sm" className="gap-1.5 text-slate-600">
+                <Settings className="h-3.5 w-3.5" />
+                Pengaturan
+              </Button>
+            </Link>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-px bg-slate-100 lg:grid-cols-4">
+          <div className="bg-white p-4">
+            <p className="text-[11px] uppercase tracking-[0.12em] text-slate-500">Saldo fotografer</p>
+            <p className="mt-2 text-lg font-semibold text-slate-900">
+              {formatCurrency(walletStats?.photographer_wallets?.total_balance || 0)}
+            </p>
+            <p className="mt-1 text-[11px] text-slate-500">
+              {walletStats?.photographer_wallets?.total_wallets || 0} fotografer
+            </p>
+          </div>
+          <div className="bg-white p-4">
+            <p className="text-[11px] uppercase tracking-[0.12em] text-slate-500">Penarikan tertunda</p>
+            <p className="mt-2 text-lg font-semibold text-amber-700">
+              {formatCurrency(withdrawalStats?.summary?.pending_amount || 0)}
+            </p>
+            <p className="mt-1 text-[11px] text-slate-500">
+              {withdrawalStats?.summary?.pending_count || 0} permintaan
+            </p>
+          </div>
+          <div className="bg-white p-4">
+            <p className="text-[11px] uppercase tracking-[0.12em] text-slate-500">
+              Disetujui, belum dibayar
+            </p>
+            <p className="mt-2 text-lg font-semibold text-slate-900">
+              {formatCurrency(withdrawalStats?.summary?.approved_amount || 0)}
+            </p>
+            <p className="mt-1 text-[11px] text-slate-500">
+              {withdrawalStats?.summary?.approved_count || 0} disetujui
+            </p>
+          </div>
+          <div className="bg-white p-4">
+            <p className="text-[11px] uppercase tracking-[0.12em] text-slate-500">Total ditarik</p>
+            <p className="mt-2 text-lg font-semibold text-slate-900">
+              {formatCurrency(withdrawalStats?.summary?.paid_amount || 0)}
+            </p>
+            <p className="mt-1 text-[11px] text-slate-500">
+              {withdrawalStats?.summary?.paid_count || 0} pembayaran
+            </p>
+          </div>
+        </div>
+        {(withdrawalStats?.summary?.pending_count || 0) > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-amber-100 bg-amber-50/60 px-5 py-3">
+            <div className="flex items-center gap-2 text-sm text-amber-900">
+              <AlertCircle className="h-4 w-4 shrink-0 text-amber-600" />
+              {withdrawalStats?.summary?.pending_count} permintaan penarikan menunggu persetujuan
+            </div>
+            <Link to="/admin/withdrawals">
+              <Button size="sm" variant="outline" className="gap-1 border-amber-300 bg-white text-amber-900 hover:bg-amber-100">
+                Tinjau
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Button>
+            </Link>
+          </div>
+        )}
+      </section>
+
+      {/* Shortcuts + tools */}
+      <div className="mt-3 grid gap-3 lg:grid-cols-3">
+        <section className="dash-card lg:col-span-2">
+          <div className="border-b border-slate-100 px-5 py-4">
+            <h2 className="dash-section-title">Pintasan</h2>
+          </div>
+          <div className="grid gap-1 p-3 sm:grid-cols-2">
+            {[
+              { to: "/admin/users", label: "Pengguna", note: "Kelola akun & peran", icon: Users },
+              { to: "/admin/photographer-requests", label: "Pengajuan fotografer", note: "Tinjau dokumen", icon: Briefcase },
+              { to: "/admin/photographer-statistics", label: "Statistik fotografer", note: "Performa & kontribusi", icon: BarChart3 },
+              { to: "/admin/events", label: "Acara", note: "Semua event terdaftar", icon: Calendar },
+              { to: "/admin/downloads", label: "Unduhan", note: "Riwayat unduhan foto", icon: Download },
+              { to: "/admin/chat-management", label: "Keluhan & pesan", note: "Percakapan pengguna", icon: MessageCircle },
+              { to: "/admin/logs", label: "Log aktivitas", note: "Jejak audit sistem", icon: FileText },
+              { to: "/admin/settings", label: "Pengaturan", note: "Konfigurasi platform", icon: Settings },
+            ].map((item) => (
+              <Link key={item.to} to={item.to} className="dash-row-link group px-3">
+                <span className="flex min-w-0 items-center gap-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-50 text-slate-500 transition-colors group-hover:bg-blue-50 group-hover:text-blue-600">
+                    <item.icon className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[13px] font-medium text-slate-800">
+                      {item.label}
+                    </span>
+                    <span className="block truncate text-[11px] font-normal text-slate-500">
+                      {item.note}
+                    </span>
+                  </span>
+                </span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:text-slate-500" />
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="dash-card">
+          <div className="border-b border-slate-100 px-5 py-4">
+            <h2 className="dash-section-title">Alat lanjutan</h2>
+            <p className="mt-1 text-xs text-slate-500">Untuk operasi foto berskala besar</p>
+          </div>
+          <div className="divide-y divide-slate-100">
+            <Link to="/admin/dropbox-import" className="group block px-5 py-4 hover:bg-slate-50">
+              <div className="flex items-center justify-between gap-2">
+                <span className="flex items-center gap-2 text-sm font-medium text-slate-800">
+                  <Database className="h-4 w-4 text-slate-400" />
+                  Import Dropbox B2B
+                </span>
+                <ArrowRight className="h-3.5 w-3.5 text-slate-300 group-hover:text-slate-500" />
+              </div>
+              <p className="mt-1 text-xs text-slate-500">Impor foto massal untuk klien korporat.</p>
+            </Link>
+            <Link to="/admin/hires-analytics" className="group block px-5 py-4 hover:bg-slate-50">
+              <div className="flex items-center justify-between gap-2">
+                <span className="flex items-center gap-2 text-sm font-medium text-slate-800">
+                  <TrendingUp className="h-4 w-4 text-slate-400" />
+                  Analitik HiRes
+                </span>
+                <ArrowRight className="h-3.5 w-3.5 text-slate-300 group-hover:text-slate-500" />
+              </div>
+              <p className="mt-1 text-xs text-slate-500">Pantau penjualan foto resolusi tinggi.</p>
+            </Link>
+            <div className="px-5 py-4">
+              <p className="text-[11px] uppercase tracking-[0.12em] text-slate-500">Token terpakai</p>
+              <p className="mt-1.5 text-lg font-semibold text-slate-900">
+                {formatNumber(stats?.api_keys?.total_tokens_used || 0)}
+              </p>
+              <p className="text-[11px] text-slate-500">
+                pendapatan token {formatCurrency(stats?.tokens?.total_revenue || 0)}
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Recent activity */}
+      <section className="dash-card mt-3 overflow-hidden">
+        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+          <div>
+            <h2 className="dash-section-title">Aktivitas terbaru</h2>
+            <p className="mt-1 text-xs text-slate-500">24 jam terakhir</p>
+          </div>
+          <Link to="/admin/logs" className="text-[13px] font-medium text-blue-700 hover:text-blue-800">
+            Lihat log
+          </Link>
+        </div>
+        <div className="divide-y divide-slate-100">
+          {stats?.recent_activity?.map((activity, index) => (
+            <div key={index} className="flex items-center justify-between px-5 py-3">
+              <span className="flex items-center gap-2.5 text-[13px] text-slate-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+                {activity.action}
+              </span>
+              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                {activity.count}×
+              </span>
+            </div>
+          ))}
+          {(!stats?.recent_activity || stats.recent_activity.length === 0) && (
+            <p className="px-5 py-8 text-center text-sm text-slate-500">Tidak ada aktivitas terbaru</p>
+          )}
+        </div>
+      </section>
+    </DashboardShell>
   );
 };
 

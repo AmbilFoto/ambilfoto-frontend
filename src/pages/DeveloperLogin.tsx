@@ -218,8 +218,8 @@ const DeveloperLogin = () => {
       theme: "light",
       language: "id",
       callback: (token: string) => setTurnstileToken(token),
-      "expired-callback": () => setTurnstileToken(null),
-      "error-callback": () => setTurnstileToken(null),
+ "expired-callback": () => setTurnstileToken(null),
+ "error-callback": () => setTurnstileToken(null),
     });
 
     turnstileWidgetIdRef.current = widgetId;
@@ -278,7 +278,7 @@ const DeveloperLogin = () => {
         err?.response?.data?.error ||
         err?.response?.data?.message ||
         err?.message ||
-        "Terjadi kesalahan. Coba lagi.";
+ "Terjadi kesalahan. Coba lagi.";
       setError(msg);
     } finally {
       setLoading(false);

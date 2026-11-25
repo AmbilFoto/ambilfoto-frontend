@@ -67,8 +67,8 @@ const Pricing = () => {
       priceYearly: 0,
       description: "Untuk mencoba fitur dasar",
       popular: false,
-      color: "text-gray-500",
-      gradient: "from-gray-400 to-gray-600",
+      color: "text-slate-500",
+      gradient: "from-slate-400 to-slate-600",
       features: [
         { text: "5 pencarian per bulan", included: true },
         { text: "1 upload wajah", included: true },
@@ -113,8 +113,8 @@ const Pricing = () => {
       priceYearly: 990000,
       description: "Untuk power users",
       popular: false,
-      color: "text-yellow-500",
-      gradient: "from-yellow-500 to-orange-500",
+      color: "text-amber-500",
+      gradient: "from-amber-500 to-orange-500",
       features: [
         { text: "Unlimited pencarian", included: true },
         { text: "Unlimited upload wajah", included: true },
@@ -166,8 +166,8 @@ const Pricing = () => {
       pricePerToken: "Rp 10",
       description: "Untuk bisnis berkembang",
       popular: true,
-      color: "text-purple-500",
-      gradient: "from-purple-500 to-pink-500",
+      color: "text-blue-500",
+      gradient: "from-blue-500 to-pink-500",
       features: [
         { text: "50,000 API calls/bulan", included: true },
         { text: "Rate limit: 500 req/min", included: true },
@@ -191,8 +191,8 @@ const Pricing = () => {
       pricePerToken: "Custom",
       description: "Untuk perusahaan besar",
       popular: false,
-      color: "text-green-500",
-      gradient: "from-green-500 to-emerald-500",
+      color: "text-emerald-500",
+      gradient: "from-emerald-500 to-emerald-500",
       features: [
         { text: "Unlimited API calls", included: true },
         { text: "Custom rate limits", included: true },
@@ -280,14 +280,14 @@ const Pricing = () => {
               isVisible['animate-hero'] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-sm font-medium text-primary animate-pulse">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-primary/5 px-4 py-2 text-sm font-medium text-primary animate-pulse">
               <Sparkles className="h-4 w-4" />
               <span>Paket Harga</span>
             </div>
             
             <h1 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               Pilih Paket yang{" "}
-              <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+              <span className=" ">
                 Sesuai Kebutuhan Anda
               </span>
             </h1>
@@ -314,7 +314,7 @@ const Pricing = () => {
               <span className={`text-sm font-medium ${billingCycle === 'yearly' ? 'text-foreground' : 'text-muted-foreground'}`}>
                 Tahunan
               </span>
-              <span className="inline-flex items-center rounded-full bg-green-500/10 px-3 py-1 text-xs font-medium text-green-600">
+              <span className="inline-flex items-center rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-600">
                 Hemat 17%
               </span>
             </div>
@@ -330,7 +330,7 @@ const Pricing = () => {
               onClick={() => setActiveTab("user")}
               className={`px-6 py-3 rounded-lg font-medium transition-all duration-300 ${
                 activeTab === "user"
-                  ? "bg-primary text-primary-foreground shadow-lg"
+                  ? "bg-primary text-primary-foreground shadow-sm"
                   : "bg-muted text-muted-foreground hover:bg-muted/80"
               }`}
             >
@@ -341,7 +341,7 @@ const Pricing = () => {
               onClick={() => setActiveTab("api")}
               className={`px-6 py-3 rounded-lg font-medium transition-all duration-300 ${
                 activeTab === "api"
-                  ? "bg-primary text-primary-foreground shadow-lg"
+                  ? "bg-primary text-primary-foreground shadow-sm"
                   : "bg-muted text-muted-foreground hover:bg-muted/80"
               }`}
             >
@@ -369,8 +369,8 @@ const Pricing = () => {
                   id={`animate-plan-${index}`}
                   className={`relative overflow-hidden transition-all duration-500 ${
                     plan.popular
-                      ? 'border-primary shadow-xl scale-105 lg:scale-110'
-                      : 'border-border/50 hover:shadow-lg hover:-translate-y-2'
+                      ? 'border-primary shadow-sm scale-105 lg:scale-110'
+                      : 'border-border/50 hover:border-slate-300 hover:-translate-y-2'
                   } ${
                     isVisible[`animate-plan-${index}`]
                       ? 'opacity-100 translate-y-0'
@@ -426,7 +426,7 @@ const Pricing = () => {
 
                   <CardContent>
                     <Button 
-                      className={`w-full mb-6 ${plan.popular ? 'shadow-lg' : ''}`}
+                      className={`w-full mb-6 ${plan.popular ? 'shadow-sm' : ''}`}
                       variant={plan.ctaVariant}
                       size="lg"
                     >
@@ -438,7 +438,7 @@ const Pricing = () => {
                       {plan.features.map((feature, idx) => (
                         <div key={idx} className="flex gap-3 items-start">
                           {feature.included ? (
-                            <Check className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
+                            <Check className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />
                           ) : (
                             <X className="h-5 w-5 text-muted-foreground/30 shrink-0 mt-0.5" />
                           )}
@@ -500,7 +500,7 @@ const Pricing = () => {
                             <td className="p-4 text-right font-bold text-primary">{tier.price}</td>
                             <td className="p-4 text-right">
                               {tier.discount && (
-                                <span className="inline-flex items-center rounded-full bg-green-500/10 px-3 py-1 text-xs font-medium text-green-600">
+                                <span className="inline-flex items-center rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-600">
                                   {tier.discount}
                                 </span>
                               )}
@@ -558,7 +558,7 @@ const Pricing = () => {
                   }`}
                   style={{ transitionDelay: `${index * 100}ms` }}
                 >
-                  <div className="mb-4 inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-primary/10 text-primary transform hover:scale-110 transition-transform duration-300">
+                  <div className="mb-4 inline-flex items-center justify-center h-16 w-16 rounded-xl bg-primary/10 text-primary transform hover:scale-110 transition-transform duration-300">
                     <Icon className="h-8 w-8" />
                   </div>
                   <h3 className="font-semibold mb-2">{feature.title}</h3>
@@ -592,7 +592,7 @@ const Pricing = () => {
               <Card
                 key={index}
                 id={`animate-faq-${index}`}
-                className={`transition-all duration-1000 hover:shadow-lg ${
+                className={`transition-all duration-1000 hover:border-slate-300 ${
                   isVisible[`animate-faq-${index}`]
                     ? 'opacity-100 translate-y-0'
                     : 'opacity-0 translate-y-10'
@@ -646,7 +646,7 @@ const Pricing = () => {
               Tidak perlu kartu kredit. Upgrade kapan saja sesuai kebutuhan.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" variant="secondary" className="shadow-lg hover:scale-105 transition-transform duration-300">
+              <Button size="lg" variant="secondary" className="shadow-sm hover:scale-105 transition-transform duration-300">
                 <Camera className="mr-2 h-5 w-5" />
                 Coba Gratis
               </Button>

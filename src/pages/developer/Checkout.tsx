@@ -292,10 +292,10 @@ const DeveloperCheckout = () => {
               <Skeleton className="h-8 w-48 rounded-xl" />
               <Skeleton className="h-4 w-72 rounded-xl" />
               <Skeleton className="h-12 w-56 rounded-xl mx-auto" />
-              <Skeleton className="h-[280px] rounded-2xl" />
-              <Skeleton className="h-[160px] rounded-2xl" />
+              <Skeleton className="h-[280px] rounded-xl" />
+              <Skeleton className="h-[160px] rounded-xl" />
             </div>
-            <Skeleton className="h-[460px] rounded-2xl" />
+            <Skeleton className="h-[460px] rounded-xl" />
           </div>
         </main>
         <Footer />
@@ -336,7 +336,7 @@ const DeveloperCheckout = () => {
 
           {/* Active sub warning */}
           {hasActiveSub && (
-            <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4">
+            <div className="mb-6 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4">
               <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
               <div>
                 <p className="text-sm font-semibold text-amber-800">Kamu sudah punya subscription aktif</p>
@@ -357,7 +357,7 @@ const DeveloperCheckout = () => {
               </div>
 
               {/* ── Billing cycle toggle ── */}
-              <div className="rounded-2xl border border-slate-200 bg-white px-6 py-5 shadow-sm">
+              <div className="rounded-xl border border-slate-200 bg-white px-6 py-5 shadow-sm">
                 <p className="text-sm font-bold text-slate-700 text-center mb-4">Pilih Siklus Pembayaran</p>
                 <CycleToggle
                   value={billingCycle}
@@ -375,8 +375,8 @@ const DeveloperCheckout = () => {
               </div>
 
               {/* Plan detail card */}
-              <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-                <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-5">
+              <div className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+                <div className="bg-gradient-to-r from-blue-600 to-blue-600 px-6 py-5">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-xs font-bold text-blue-200 uppercase tracking-widest mb-1">Paket yang dipilih</p>
@@ -428,7 +428,7 @@ const DeveloperCheckout = () => {
               </div>
 
               {/* Company name input */}
-              <div className="rounded-2xl border border-slate-200 bg-white px-6 py-5 shadow-sm space-y-3">
+              <div className="rounded-xl border border-slate-200 bg-white px-6 py-5 shadow-sm space-y-3">
                 <div>
                   <h3 className="text-sm font-bold text-slate-800">Detail Akun Developer</h3>
                   <p className="text-xs text-slate-500 mt-0.5">Akan muncul di invoice dan dashboard kamu.</p>
@@ -456,15 +456,15 @@ const DeveloperCheckout = () => {
               </div>
 
               {/* Info notes */}
-              <div className="rounded-2xl border border-blue-100 bg-blue-50 px-5 py-4 space-y-2">
+              <div className="rounded-xl border border-blue-100 bg-blue-50 px-5 py-4 space-y-2">
                 <p className="text-xs font-bold text-blue-700 flex items-center gap-1.5">
                   <Info className="w-3.5 h-3.5" /> Yang perlu kamu ketahui
                 </p>
                 {[
-                  "API Keys dikirim ke email setelah pembayaran berhasil",
-                  "Subscription aktif langsung otomatis via webhook Midtrans",
-                  "Tidak ada auto-renew — kamu perpanjang manual kapan saja",
-                  "Upload count reset setiap awal periode baru",
+ "API Keys dikirim ke email setelah pembayaran berhasil",
+ "Subscription aktif langsung otomatis via webhook Midtrans",
+ "Tidak ada auto-renew — kamu perpanjang manual kapan saja",
+ "Upload count reset setiap awal periode baru",
                 ].map((t) => (
                   <div key={t} className="flex items-start gap-2">
                     <Check className="w-3.5 h-3.5 text-blue-500 shrink-0 mt-0.5" />
@@ -478,7 +478,7 @@ const DeveloperCheckout = () => {
             <div className="sticky top-6 space-y-4">
 
               {/* Receipt card */}
-              <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+              <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
                 <div className="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
                   <Receipt className="w-4 h-4 text-blue-600" />
                   <h3 className="text-sm font-bold text-slate-800">Ringkasan Pembayaran</h3>
@@ -550,14 +550,14 @@ const DeveloperCheckout = () => {
               <Button
                 onClick={handlePay}
                 disabled={paying}
-                className="w-full h-14 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600
-                  hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-base
-                  shadow-lg shadow-blue-200 hover:shadow-blue-300 transition-all duration-200
+                className="w-full h-14 rounded-xl bg-gradient-to-r from-blue-600 to-blue-600
+                  hover:from-blue-700 hover:to-blue-700 text-white font-extrabold text-base
+                  shadow-sm shadow-blue-200 hover:shadow-blue-300 transition-all duration-200
                   disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {paying ? (
                   <span className="flex items-center gap-2.5">
-                    <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <span className="w-5 h-5 border border-white/30 border-t-white rounded-full animate-spin" />
                     Membuka payment gateway...
                   </span>
                 ) : (

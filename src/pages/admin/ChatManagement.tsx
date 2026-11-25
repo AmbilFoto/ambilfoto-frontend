@@ -23,7 +23,7 @@ const AdminChatManagement = () => {
   const [chats, setChats] = useState<Chat[]>([]);
   const [complaints, setComplaints] = useState<ComplaintTicket[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  // ✅ FIX: gunakan "all" sebagai nilai default, bukan string kosong ""
+  // FIX: gunakan "all" sebagai nilai default, bukan string kosong ""
   const [chatFilter, setChatFilter] = useState<string>("all");
   const [complaintFilter, setComplaintFilter] = useState<string>("all");
   const [complaintSearch, setComplaintSearch] = useState("");
@@ -93,7 +93,7 @@ const AdminChatManagement = () => {
     }
   };
 
-  // ✅ FIX: filter pakai "all" bukan ""
+  // FIX: filter pakai "all" bukan ""
   const filteredChats = chatFilter === "all"
     ? chats
     : chats.filter(c => c.type === chatFilter);
@@ -113,10 +113,10 @@ const AdminChatManagement = () => {
 
   const statusBadge = (status: string) => {
     const map: Record<string, { variant: "default" | "secondary" | "destructive" | "outline"; icon: React.ReactNode }> = {
-      Open:      { variant: "default",     icon: <Clock className="h-3 w-3" /> },
-      Reviewing: { variant: "secondary",   icon: <Eye className="h-3 w-3" /> },
-      Resolved:  { variant: "outline",     icon: <CheckCircle2 className="h-3 w-3" /> },
-      Rejected:  { variant: "destructive", icon: <XCircle className="h-3 w-3" /> },
+      Open: { variant: "default", icon: <Clock className="h-3 w-3" /> },
+      Reviewing: { variant: "secondary", icon: <Eye className="h-3 w-3" /> },
+      Resolved: { variant: "outline", icon: <CheckCircle2 className="h-3 w-3" /> },
+      Rejected: { variant: "destructive", icon: <XCircle className="h-3 w-3" /> },
     };
     const m = map[status] || map.Open;
     return <Badge variant={m.variant} className="gap-1 text-xs">{m.icon}{status}</Badge>;
@@ -173,7 +173,7 @@ const AdminChatManagement = () => {
                   className="pl-10"
                 />
               </div>
-              {/* ✅ FIX: value="all" bukan value="" */}
+              {/* FIX: value="all" bukan value="" */}
               <Select value={complaintFilter} onValueChange={setComplaintFilter}>
                 <SelectTrigger className="w-[150px]">
                   <SelectValue placeholder="All Status" />
@@ -238,7 +238,7 @@ const AdminChatManagement = () => {
           {/* ── Chats Tab ── */}
           <TabsContent value="chats">
             <div className="flex gap-3 mb-4">
-              {/* ✅ FIX: value="all" bukan value="" */}
+              {/* FIX: value="all" bukan value="" */}
               <Select value={chatFilter} onValueChange={setChatFilter}>
                 <SelectTrigger className="w-[150px]">
                   <SelectValue placeholder="All Types" />
@@ -318,7 +318,7 @@ const AdminChatManagement = () => {
                 </div>
                 <div>
                   <label className="text-sm font-medium mb-1 block">Refund Method</label>
-                  {/* ✅ value tidak kosong — "points" dan "wallet" sudah benar */}
+                  {/* value tidak kosong — "points" dan "wallet" sudah benar */}
                   <Select
                     value={resolveForm.refund_method}
                     onValueChange={(v) => setResolveForm(f => ({ ...f, refund_method: v }))}

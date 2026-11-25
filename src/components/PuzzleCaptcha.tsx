@@ -243,12 +243,12 @@ export const PuzzleCaptcha: React.FC<PuzzleCaptchaProps> = ({
       {/* Instructions */}
       <div className="text-sm text-muted-foreground">
         {completed ? (
-          <div className="flex items-center gap-2 text-green-600">
+          <div className="flex items-center gap-2 text-emerald-600">
             <CheckCircle2 className="h-4 w-4" />
             <span>Verified successfully!</span>
           </div>
         ) : (
-          'Slide the puzzle piece to complete the image'
+ 'Slide the puzzle piece to complete the image'
         )}
       </div>
 
@@ -269,8 +269,8 @@ export const PuzzleCaptcha: React.FC<PuzzleCaptchaProps> = ({
             <div
               aria-hidden="true"
               className={cn(
-                'absolute top-[39.3%] aspect-square rounded-md border-[3px] border-white shadow-lg transition-colors',
-                completed ? 'bg-green-500' : 'bg-primary'
+ 'absolute top-[39.3%] aspect-square rounded-md border-[3px] border-white shadow-sm transition-colors',
+                completed ? 'bg-emerald-500' : 'bg-primary'
               )}
               style={{
                 width: '12.22%',
@@ -284,13 +284,13 @@ export const PuzzleCaptcha: React.FC<PuzzleCaptchaProps> = ({
         {/* Slider Track */}
         <div 
           ref={sliderRef}
-          className="relative w-full h-16 mt-4 bg-muted rounded-lg border-2 border-border"
+          className="relative w-full h-16 mt-4 bg-muted rounded-lg border border-border"
         >
           {/* Track fill */}
           <div 
             className={cn(
-              "absolute left-0 top-0 h-full rounded-lg transition-colors",
-              completed ? "bg-green-500/20" : "bg-primary/10"
+ "absolute left-0 top-0 h-full rounded-lg transition-colors",
+              completed ? "bg-emerald-500/20" : "bg-primary/10"
             )}
             style={{ width: `${position}px` }}
           />
@@ -298,9 +298,9 @@ export const PuzzleCaptcha: React.FC<PuzzleCaptchaProps> = ({
           {/* Slider handle (puzzle piece) */}
           <div
             className={cn(
-              "absolute top-1/2 -translate-y-1/2 w-11 h-11 rounded-lg shadow-lg cursor-grab active:cursor-grabbing transition-all",
-              completed ? "bg-green-500" : "bg-primary",
-              dragging && "scale-110 shadow-xl"
+ "absolute top-1/2 -translate-y-1/2 w-11 h-11 rounded-lg shadow-sm cursor-grab active:cursor-grabbing transition-all",
+              completed ? "bg-emerald-500" : "bg-primary",
+              dragging && "scale-110 shadow-sm"
             )}
             style={{ left: `${position}px` }}
             onMouseDown={handleDragStart}

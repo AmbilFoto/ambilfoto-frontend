@@ -86,9 +86,9 @@ const PhotographerUpgradeStatus = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'pending':
-        return <Badge className="bg-yellow-500"><Clock className="h-3 w-3 mr-1" /> Pending</Badge>;
+        return <Badge className="bg-amber-500"><Clock className="h-3 w-3 mr-1" /> Pending</Badge>;
       case 'approved':
-        return <Badge className="bg-green-500"><CheckCircle className="h-3 w-3 mr-1" /> Approved</Badge>;
+        return <Badge className="bg-emerald-500"><CheckCircle className="h-3 w-3 mr-1" /> Approved</Badge>;
       case 'rejected':
         return <Badge variant="destructive"><XCircle className="h-3 w-3 mr-1" /> Rejected</Badge>;
       default:
@@ -125,7 +125,7 @@ const PhotographerUpgradeStatus = () => {
 
         <div className="mb-6 flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold mb-2">Status Upgrade Photographer</h1>
+            <h1 className="text-2xl font-semibold tracking-tight mb-2">Status Upgrade Photographer</h1>
             <p className="text-muted-foreground">
               Pantau status permintaan upgrade akun Anda
             </p>
@@ -182,9 +182,9 @@ const PhotographerUpgradeStatus = () => {
                 )}
 
                 {status.current_request.status === 'approved' && (
-                  <Alert className="border-green-500 bg-green-50">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <AlertDescription className="text-green-900">
+                  <Alert className="border-emerald-500 bg-emerald-50">
+                    <CheckCircle className="h-4 w-4 text-emerald-600" />
+                    <AlertDescription className="text-emerald-900">
                       Selamat! Permintaan Anda telah disetujui. Akun Anda sekarang adalah photographer.
                       {status.current_request.reviewed_at && (
                         <span className="block text-sm mt-1">
@@ -282,11 +282,11 @@ const PhotographerUpgradeStatus = () => {
                     <p className="text-sm text-muted-foreground">Total Percobaan</p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold text-yellow-600">{status.stats.max_attempts}</p>
+                    <p className="text-2xl font-bold text-amber-600">{status.stats.max_attempts}</p>
                     <p className="text-sm text-muted-foreground">Maksimal</p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold text-green-600">{status.stats.remaining_attempts}</p>
+                    <p className="text-2xl font-bold text-emerald-600">{status.stats.remaining_attempts}</p>
                     <p className="text-sm text-muted-foreground">Tersisa</p>
                   </div>
                 </div>

@@ -409,7 +409,7 @@ const DeveloperPricing = () => {
               {[1, 2, 3, 4].map(i => (
                 <Skeleton
                   key={i}
-                  className="h-[420px] rounded-2xl w-full md:w-[calc(50%-10px)] lg:w-[calc(33.333%-13.33px)]"
+                  className="h-[420px] rounded-xl w-full md:w-[calc(50%-10px)] lg:w-[calc(33.333%-13.33px)]"
                 />
               ))}
             </div>
@@ -515,7 +515,7 @@ const DeveloperPricing = () => {
       {/* ══ CTA ═════════════════════════════════════════════ */}
       <section className="py-20 bg-white border-t border-slate-100">
         <div className="container max-w-2xl mx-auto px-6 text-center">
-          <div className="rv rv-s relative overflow-hidden rounded-3xl p-12 shadow-2xl shadow-blue-100"
+          <div className="rv rv-s relative overflow-hidden rounded-xl p-12 shadow-sm shadow-blue-100"
             style={{ background: "linear-gradient(135deg,#1d4ed8 0%,#1e40af 100%)" }}>
             <div className="absolute inset-0 opacity-10 pointer-events-none"
               style={{ backgroundImage: "radial-gradient(circle,white 1px,transparent 1px)", backgroundSize: "28px 28px" }} />
@@ -531,7 +531,7 @@ const DeveloperPricing = () => {
               </p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <button onClick={() => navigate("/developer/login")}
-                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-blue-700 font-bold text-sm hover:bg-blue-50 shadow-lg transition-all hover:-translate-y-0.5">
+                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-blue-700 font-bold text-sm hover:bg-blue-50 shadow-sm transition-all hover:-translate-y-0.5">
                   Masuk ke Dashboard <ArrowRight className="w-4 h-4" />
                 </button>
                 <button onClick={() => navigate("/register")} className="btn-g text-sm">

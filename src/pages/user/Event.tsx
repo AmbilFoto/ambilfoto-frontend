@@ -38,10 +38,10 @@ const TYPE_LABELS: Record<string, string> = {
   graduation: "Wisuda", concert: "Konser", sports: "Olahraga", other: "Lainnya",
 };
 const TYPE_COLORS: Record<string, string> = {
-  wedding: "bg-pink-100 text-pink-700", birthday: "bg-yellow-100 text-yellow-700",
+  wedding: "bg-pink-100 text-pink-700", birthday: "bg-amber-100 text-amber-700",
   corporate: "bg-slate-100 text-slate-700", graduation: "bg-emerald-100 text-emerald-700",
-  concert: "bg-violet-100 text-violet-700", sports: "bg-orange-100 text-orange-700",
-  other: "bg-gray-100 text-gray-600",
+  concert: "bg-blue-100 text-blue-700", sports: "bg-orange-100 text-orange-700",
+  other: "bg-slate-100 text-slate-600",
 };
 
 type SortOption = "date" | "photos" | "match";
@@ -51,7 +51,7 @@ type ViewMode = "grid" | "list";
 
 const EventSkeleton = ({ view }: { view: ViewMode }) =>
   view === "grid" ? (
-    <div className="rounded-2xl overflow-hidden border border-border bg-card">
+    <div className="rounded-xl overflow-hidden border border-border bg-card">
       <Skeleton className="h-40 w-full" />
       <div className="p-4 space-y-2">
         <Skeleton className="h-5 w-2/3" />
@@ -64,7 +64,7 @@ const EventSkeleton = ({ view }: { view: ViewMode }) =>
       </div>
     </div>
   ) : (
-    <div className="flex gap-4 p-4 rounded-2xl border border-border bg-card">
+    <div className="flex gap-4 p-4 rounded-xl border border-border bg-card">
       <Skeleton className="w-24 h-24 rounded-xl flex-shrink-0" />
       <div className="flex-1 space-y-2">
         <Skeleton className="h-5 w-1/2" />
@@ -192,17 +192,17 @@ const UserEventsListPage = () => {
           {/* Summary stats */}
           {!isLoading && totalPhotos > 0 && (
             <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl bg-blue-50 border border-blue-100 p-4 text-center">
+              <div className="rounded-xl border border-slate-200 bg-white p-5 text-center">
                 <p className="text-2xl font-bold text-blue-700">{events.length}</p>
                 <p className="text-xs text-blue-600 mt-0.5">Event</p>
               </div>
-              <div className="rounded-xl bg-green-50 border border-green-100 p-4 text-center">
-                <p className="text-2xl font-bold text-green-700">{totalPurchased}</p>
-                <p className="text-xs text-green-600 mt-0.5">Dibeli</p>
+              <div className="rounded-xl border border-slate-200 bg-white p-5 text-center">
+                <p className="text-2xl font-bold text-emerald-700">{totalPurchased}</p>
+                <p className="text-xs text-emerald-600 mt-0.5">Dibeli</p>
               </div>
-              <div className="rounded-xl bg-yellow-50 border border-yellow-100 p-4 text-center">
-                <p className="text-2xl font-bold text-yellow-700">{totalUnpurchased}</p>
-                <p className="text-xs text-yellow-600 mt-0.5">Belum Dibeli</p>
+              <div className="rounded-xl border border-slate-200 bg-white p-5 text-center">
+                <p className="text-2xl font-bold text-amber-700">{totalUnpurchased}</p>
+                <p className="text-xs text-amber-600 mt-0.5">Belum Dibeli</p>
               </div>
             </div>
           )}
@@ -309,7 +309,7 @@ const UserEventsListPage = () => {
               return (
                 <article
                   key={event.event_id}
-                  className="group rounded-2xl overflow-hidden border border-border bg-card hover:shadow-lg hover:border-blue-200 transition-all duration-200 cursor-pointer"
+                  className="group rounded-xl overflow-hidden border border-border bg-card hover:border-slate-300 hover:border-blue-200 transition-all duration-200 cursor-pointer"
                   onClick={() => goToEvent(event)}
                 >
                   {/* Cover */}
@@ -363,12 +363,12 @@ const UserEventsListPage = () => {
                         <span className="text-muted-foreground text-xs">foto</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <CheckCircle className="h-4 w-4 text-green-500" />
-                        <span className="font-semibold text-green-700">{event.purchased_count}</span>
+                        <CheckCircle className="h-4 w-4 text-emerald-500" />
+                        <span className="font-semibold text-emerald-700">{event.purchased_count}</span>
                         <span className="text-muted-foreground text-xs">dimiliki</span>
                       </div>
                       <div className="flex items-center gap-1.5 ml-auto">
-                        <Star className="h-4 w-4 text-yellow-500" />
+                        <Star className="h-4 w-4 text-amber-500" />
                         <span className="font-semibold text-xs">{Math.round(event.avg_similarity * 100)}%</span>
                       </div>
                     </div>
@@ -418,7 +418,7 @@ const UserEventsListPage = () => {
               return (
                 <article
                   key={event.event_id}
-                  className="flex gap-4 p-4 rounded-2xl border border-border bg-card hover:shadow-md hover:border-blue-200 transition-all cursor-pointer"
+                  className="flex gap-4 p-4 rounded-xl border border-border bg-card hover:border-slate-300 hover:border-blue-200 transition-all cursor-pointer"
                   onClick={() => goToEvent(event)}
                 >
                   {/* Thumbnail */}
@@ -474,16 +474,16 @@ const UserEventsListPage = () => {
                       <span className="text-muted-foreground">
                         <strong className="text-foreground">{event.photos.length}</strong> foto
                       </span>
-                      <span className="text-green-600">
+                      <span className="text-emerald-600">
                         <strong>{event.purchased_count}</strong> dimiliki
                       </span>
                       {unpurchased > 0 && (
-                        <span className="text-yellow-600">
+                        <span className="text-amber-600">
                           <strong>{unpurchased}</strong> belum dibeli
                         </span>
                       )}
                       <span className="flex items-center gap-0.5 text-muted-foreground ml-auto">
-                        <Star className="h-3 w-3 text-yellow-500" />
+                        <Star className="h-3 w-3 text-amber-500" />
                         {Math.round(event.avg_similarity * 100)}%
                       </span>
                     </div>

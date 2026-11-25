@@ -31,15 +31,15 @@ const formatRupiah = (v: number) =>
   }).format(v);
 
 const STATUS_COLORS: Record<string, string> = {
-  paid:      "bg-secondary/10 text-secondary border-secondary/20",
-  pending:   "bg-yellow-100 text-yellow-700 border-yellow-200",
+  paid: "bg-secondary/10 text-secondary border-secondary/20",
+  pending: "bg-amber-100 text-amber-700 border-amber-200",
   cancelled: "bg-muted text-muted-foreground",
-  refunded:  "bg-blue-100 text-blue-700 border-blue-200",
+  refunded: "bg-blue-100 text-blue-700 border-blue-200",
 };
 
 const CYCLE_LABEL: Record<string, string> = {
   monthly: "Bulanan",
-  yearly:  "Tahunan",
+  yearly: "Tahunan",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

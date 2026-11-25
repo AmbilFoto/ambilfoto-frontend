@@ -101,7 +101,7 @@ const PhotoCard = ({
 
   return (
     <div
-      className="group relative overflow-hidden rounded-2xl bg-gray-950 cursor-pointer"
+      className="group relative overflow-hidden rounded-xl bg-slate-950 cursor-pointer"
       style={{
         animationDelay: `${(index % 8) * 60}ms`,
       }}
@@ -110,7 +110,7 @@ const PhotoCard = ({
       {/* Image */}
       <div className="relative overflow-hidden aspect-[3/4]">
         {!imgLoaded && (
-          <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-900 animate-pulse" />
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900 animate-pulse" />
         )}
         <AuthenticatedImage
           src={photo.thumbnail_url || photo.preview_url}
@@ -164,7 +164,7 @@ const PhotoCard = ({
             ) : (
               <button
                 onClick={() => onBuy(photo)}
-                className="flex-1 bg-white hover:bg-gray-100 text-gray-900 text-xs font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-colors"
+                className="flex-1 bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-colors"
               >
                 {isFree ? (
                   <><Download className="h-3.5 w-3.5" />Ambil Gratis</>
@@ -211,7 +211,7 @@ const PreviewModal = ({
       onClick={onClose}
     >
       <div
-        className="relative max-w-4xl w-full bg-gray-950 rounded-3xl overflow-hidden shadow-2xl border border-white/5 flex flex-col md:flex-row max-h-[90vh]"
+        className="relative max-w-4xl w-full bg-slate-950 rounded-xl overflow-hidden shadow-sm border border-white/5 flex flex-col md:flex-row max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Image side */}
@@ -224,7 +224,7 @@ const PreviewModal = ({
         </div>
 
         {/* Info side */}
-        <div className="md:w-2/5 p-6 flex flex-col justify-between bg-gray-950 overflow-y-auto">
+        <div className="md:w-2/5 p-6 flex flex-col justify-between bg-slate-950 overflow-y-auto">
           <div>
             <button
               onClick={onClose}
@@ -234,21 +234,21 @@ const PreviewModal = ({
             </button>
 
             <div className="mb-6">
-              <p className="text-gray-500 text-xs uppercase tracking-widest mb-1">Fotografer</p>
+              <p className="text-slate-500 text-xs uppercase tracking-widest mb-1">Fotografer</p>
               <p className="text-white font-bold text-lg">{photo.photographer_name}</p>
               {photo.business_name && (
-                <p className="text-gray-400 text-sm">{photo.business_name}</p>
+                <p className="text-slate-400 text-sm">{photo.business_name}</p>
               )}
             </div>
 
             {photo.place_name && (
-              <div className="flex items-center gap-2 mb-4 text-gray-400 text-sm">
+              <div className="flex items-center gap-2 mb-4 text-slate-400 text-sm">
                 <MapPin className="h-4 w-4 text-blue-400 flex-shrink-0" />
                 <span>{photo.place_name}</span>
               </div>
             )}
 
-            <div className="flex items-center gap-3 mb-6 text-sm text-gray-500">
+            <div className="flex items-center gap-3 mb-6 text-sm text-slate-500">
               <span className="flex items-center gap-1">
                 <Clock className="h-3.5 w-3.5" />
                 {new Date(photo.uploaded_at).toLocaleDateString("id-ID", {
@@ -260,15 +260,17 @@ const PreviewModal = ({
             <div className="h-px bg-white/5 mb-6" />
 
             <div className="mb-6">
-              <p className="text-gray-500 text-xs uppercase tracking-widest mb-2">Harga</p>
+              <p className="text-slate-500 text-xs uppercase tracking-widest mb-2">Harga</p>
               {isFree ? (
                 <p className="text-emerald-400 text-3xl font-black">GRATIS</p>
               ) : (
                 <div>
                   <p className="text-white text-3xl font-black">{formatRupiah(photo.price_cash)}</p>
+                  {/* HIDDEN: FotoPoin price
                   {photo.price_points && (
-                    <p className="text-gray-500 text-sm mt-1">atau {photo.price_points} poin</p>
+                    <p className="text-slate-500 text-sm mt-1">atau {photo.price_points} poin</p>
                   )}
+                  */}
                 </div>
               )}
             </div>
@@ -276,14 +278,14 @@ const PreviewModal = ({
 
           <div className="space-y-2">
             {photo.is_purchased ? (
-              <button className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2 transition-colors">
+              <button className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 transition-colors">
                 <Download className="h-5 w-5" />
                 Download Hi-Res
               </button>
             ) : (
               <button
                 onClick={() => { onBuy(photo); onClose(); }}
-                className="w-full bg-white hover:bg-gray-100 text-gray-900 font-bold py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2 transition-colors"
+                className="w-full bg-white hover:bg-slate-100 text-slate-900 font-bold py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 transition-colors"
               >
                 {isFree ? (
                   <><Download className="h-5 w-5" />Ambil Gratis</>
@@ -423,14 +425,14 @@ export default function PublicPhotosPage() {
   const freeCount = photos.filter(p => p.price_cash === 0).length;
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
+    <div className="min-h-screen bg-slate-950 text-white">
       <Header />
 
       {/* ── Hero Header ── */}
       <div className="relative overflow-hidden border-b border-white/5">
         {/* Background mosaic blur dari foto */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-gray-950/60 via-gray-950/80 to-gray-950" />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/80 to-slate-950" />
           {photos.slice(0, 6).map((p, i) => (
             <div
               key={p.id}
@@ -452,11 +454,11 @@ export default function PublicPhotosPage() {
             </div>
             <h1 className="text-5xl md:text-6xl font-black mb-4 leading-none tracking-tight">
               Foto dari<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
+              <span className=" ">
                 Para Fotografer
               </span>
             </h1>
-            <p className="text-gray-400 text-lg mb-8 max-w-lg">
+            <p className="text-slate-400 text-lg mb-8 max-w-lg">
               Temukan dan beli foto berkualitas tinggi dari fotografer profesional di seluruh Indonesia.
             </p>
 
@@ -465,7 +467,7 @@ export default function PublicPhotosPage() {
               <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm">
                 <ImageIcon className="h-4 w-4 text-blue-400" />
                 <span className="text-white font-semibold">{total.toLocaleString()}</span>
-                <span className="text-gray-400">foto tersedia</span>
+                <span className="text-slate-400">foto tersedia</span>
               </div>
               {freeCount > 0 && (
                 <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-2 text-sm">
@@ -474,8 +476,8 @@ export default function PublicPhotosPage() {
                 </div>
               )}
               <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm">
-                <Users className="h-4 w-4 text-yellow-400" />
-                <span className="text-gray-400">dari fotografer profesional</span>
+                <Users className="h-4 w-4 text-amber-400" />
+                <span className="text-slate-400">dari fotografer profesional</span>
               </div>
             </div>
           </div>
@@ -483,24 +485,24 @@ export default function PublicPhotosPage() {
       </div>
 
       {/* ── Controls bar ── */}
-      <div className="sticky top-0 z-30 bg-gray-950/95 backdrop-blur-xl border-b border-white/5">
+      <div className="sticky top-0 z-30 bg-slate-950/95 backdrop-blur-xl border-b border-white/5">
         <div className="container max-w-7xl py-4">
           <div className="flex flex-col md:flex-row gap-3">
 
             {/* Search */}
             <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
               <input
                 type="text"
                 placeholder="Cari foto, fotografer, lokasi..."
                 value={searchInput}
                 onChange={e => setSearchInput(e.target.value)}
-                className="w-full bg-gray-900 border border-white/10 text-white placeholder-gray-500 rounded-2xl pl-11 pr-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 focus:bg-gray-800 transition-all"
+                className="w-full bg-slate-900 border border-white/10 text-white placeholder-slate-500 rounded-xl pl-11 pr-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 focus:bg-slate-800 transition-all"
               />
               {searchInput && (
                 <button
                   onClick={() => setSearchInput("")}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -518,8 +520,8 @@ export default function PublicPhotosPage() {
                     onClick={() => setFilters(f => ({ ...f, sort: opt.value as any }))}
                     className={`flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                       active
-                        ? "bg-blue-600 text-white shadow-lg shadow-blue-900/40"
-                        : "bg-gray-900 text-gray-400 border border-white/10 hover:border-white/20 hover:text-white"
+                        ? "bg-blue-600 text-white shadow-sm shadow-blue-900/40"
+                        : "bg-slate-900 text-slate-400 border border-white/10 hover:border-white/20 hover:text-white"
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -535,7 +537,7 @@ export default function PublicPhotosPage() {
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all ${
                 showFilters
                   ? "bg-white/10 border-white/20 text-white"
-                  : "bg-gray-900 border-white/10 text-gray-400 hover:text-white"
+                  : "bg-slate-900 border-white/10 text-slate-400 hover:text-white"
               }`}
             >
               <SlidersHorizontal className="h-4 w-4" />
@@ -547,21 +549,21 @@ export default function PublicPhotosPage() {
           {showFilters && (
             <div className="mt-3 pt-3 border-t border-white/5 flex flex-wrap gap-3">
               <div className="flex items-center gap-2">
-                <span className="text-gray-500 text-xs">Harga:</span>
+                <span className="text-slate-500 text-xs">Harga:</span>
                 <input
                   type="number"
                   placeholder="Min"
                   value={filters.priceMin ?? ""}
                   onChange={e => setFilters(f => ({ ...f, priceMin: e.target.value ? Number(e.target.value) : null }))}
-                  className="bg-gray-900 border border-white/10 text-white rounded-xl px-3 py-2 text-xs w-24 focus:outline-none focus:border-blue-500/50"
+                  className="bg-slate-900 border border-white/10 text-white rounded-xl px-3 py-2 text-xs w-24 focus:outline-none focus:border-blue-500/50"
                 />
-                <span className="text-gray-600">—</span>
+                <span className="text-slate-600">—</span>
                 <input
                   type="number"
                   placeholder="Max"
                   value={filters.priceMax ?? ""}
                   onChange={e => setFilters(f => ({ ...f, priceMax: e.target.value ? Number(e.target.value) : null }))}
-                  className="bg-gray-900 border border-white/10 text-white rounded-xl px-3 py-2 text-xs w-24 focus:outline-none focus:border-blue-500/50"
+                  className="bg-slate-900 border border-white/10 text-white rounded-xl px-3 py-2 text-xs w-24 focus:outline-none focus:border-blue-500/50"
                 />
               </div>
               <input
@@ -569,14 +571,14 @@ export default function PublicPhotosPage() {
                 placeholder="Lokasi..."
                 value={filters.location}
                 onChange={e => setFilters(f => ({ ...f, location: e.target.value }))}
-                className="bg-gray-900 border border-white/10 text-white placeholder-gray-500 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500/50"
+                className="bg-slate-900 border border-white/10 text-white placeholder-slate-500 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500/50"
               />
               <button
                 onClick={() => {
                   setFilters({ search: "", sort: "newest", location: "", priceMin: null, priceMax: null });
                   setSearchInput("");
                 }}
-                className="text-xs text-gray-500 hover:text-white transition-colors px-3 py-2"
+                className="text-xs text-slate-500 hover:text-white transition-colors px-3 py-2"
               >
                 Reset semua
               </button>
@@ -591,7 +593,7 @@ export default function PublicPhotosPage() {
         {/* Result count */}
         {!loading && (
           <div className="flex items-center justify-between mb-6">
-            <p className="text-gray-500 text-sm">
+            <p className="text-slate-500 text-sm">
               Menampilkan <span className="text-white font-semibold">{photos.length}</span>
               {total > photos.length && ` dari ${total.toLocaleString()}`} foto
               {filters.search && (
@@ -605,7 +607,7 @@ export default function PublicPhotosPage() {
         {loading && (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
             {Array.from({ length: 18 }).map((_, i) => (
-              <div key={i} className="aspect-[3/4] rounded-2xl bg-gray-900 animate-pulse" style={{ animationDelay: `${i * 40}ms` }} />
+              <div key={i} className="aspect-[3/4] rounded-xl bg-slate-900 animate-pulse" style={{ animationDelay: `${i * 40}ms` }} />
             ))}
           </div>
         )}
@@ -613,11 +615,11 @@ export default function PublicPhotosPage() {
         {/* Empty state */}
         {!loading && photos.length === 0 && (
           <div className="py-24 text-center">
-            <div className="w-20 h-20 rounded-full bg-gray-900 flex items-center justify-center mx-auto mb-6">
-              <ImageIcon className="h-10 w-10 text-gray-700" />
+            <div className="w-20 h-20 rounded-full bg-slate-900 flex items-center justify-center mx-auto mb-6">
+              <ImageIcon className="h-10 w-10 text-slate-700" />
             </div>
-            <h3 className="text-xl font-bold text-gray-300 mb-2">Tidak ada foto ditemukan</h3>
-            <p className="text-gray-600 mb-6">
+            <h3 className="text-xl font-bold text-slate-300 mb-2">Tidak ada foto ditemukan</h3>
+            <p className="text-slate-600 mb-6">
               {filters.search ? `Tidak ada hasil untuk "${filters.search}"` : "Belum ada foto yang diupload"}
             </p>
             {filters.search && (
@@ -653,7 +655,7 @@ export default function PublicPhotosPage() {
             <button
               onClick={() => loadPhotos(false)}
               disabled={loadingMore}
-              className="bg-gray-900 hover:bg-gray-800 border border-white/10 hover:border-white/20 text-white font-semibold px-8 py-4 rounded-2xl transition-all flex items-center gap-3 mx-auto"
+              className="bg-slate-900 hover:bg-slate-800 border border-white/10 hover:border-white/20 text-white font-semibold px-8 py-4 rounded-xl transition-all flex items-center gap-3 mx-auto"
             >
               {loadingMore ? (
                 <><Loader2 className="h-5 w-5 animate-spin" />Memuat...</>
@@ -666,18 +668,18 @@ export default function PublicPhotosPage() {
 
         {/* CTA untuk fotografer */}
         {!loading && (
-          <div className="mt-20 rounded-3xl border border-white/5 bg-gradient-to-br from-blue-950/50 to-gray-950 p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-blue-600/20 border border-blue-500/20">
+          <div className="mt-20 rounded-xl border border-white/5 bg-gradient-to-br from-blue-950/50 to-slate-950 p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-blue-600/20 border border-blue-500/20">
               <Camera className="h-8 w-8 text-blue-400" />
             </div>
             <div className="flex-1 text-center md:text-left">
               <h3 className="text-2xl font-bold mb-2">Kamu seorang fotografer?</h3>
-              <p className="text-gray-400">
+              <p className="text-slate-400">
                 Upload foto-foto terbaikmu dan mulai jual ke ribuan pembeli di seluruh Indonesia.
               </p>
             </div>
             <Link to="/user/upgrade-to-photographer">
-              <button className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3.5 rounded-2xl transition-colors whitespace-nowrap">
+              <button className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3.5 rounded-xl transition-colors whitespace-nowrap">
                 Jadi Fotografer
                 <ArrowUpRight className="h-4 w-4" />
               </button>

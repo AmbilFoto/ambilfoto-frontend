@@ -52,7 +52,8 @@ export const PhotoDetailModal = ({
   const isPurchased = photo.is_purchased;
   const isForSale = photo.is_for_sale !== false;
   const priceCash = photo.price_cash || photo.price || photo.purchase_price || 0;
-  const pricePoints = photo.price_points || photo.price_in_points || Math.ceil(priceCash / 5000);
+  // HIDDEN: FotoPoin price
+  // const pricePoints = photo.price_points || photo.price_in_points || Math.ceil(priceCash / 5000);
 
   // Get additional metadata
   const eventId = photo.event_id;
@@ -62,8 +63,8 @@ export const PhotoDetailModal = ({
   const uploadTimestamp = photo.upload_timestamp;
 
   const getMatchColor = (percentage: number) => {
-    if (percentage >= 90) return "bg-green-500/20 text-green-400 border-green-500/30";
-    if (percentage >= 70) return "bg-yellow-500/20 text-yellow-400 border-yellow-500/30";
+    if (percentage >= 90) return "bg-emerald-500/20 text-emerald-400 border-emerald-500/30";
+    if (percentage >= 70) return "bg-amber-500/20 text-amber-400 border-amber-500/30";
     return "bg-orange-500/20 text-orange-400 border-orange-500/30";
   };
 
@@ -78,7 +79,7 @@ export const PhotoDetailModal = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl p-0 gap-0 bg-card/95 backdrop-blur-xl border-border/50 overflow-hidden rounded-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-2xl p-0 gap-0 bg-card/95 backdrop-blur-xl border-border/50 overflow-hidden rounded-xl max-h-[90vh] overflow-y-auto">
         {/* Header with gradient */}
         <div className="relative">
           {/* Close button */}
@@ -154,7 +155,7 @@ export const PhotoDetailModal = ({
                     onToggleFavorite();
                   }}
                   className={cn(
-                    "h-9 px-3 rounded-full backdrop-blur-sm transition-all",
+ "h-9 px-3 rounded-full backdrop-blur-sm transition-all",
                     photo.is_favorited 
                       ? "bg-red-500 hover:bg-red-600 text-white" 
                       : "bg-black/40 hover:bg-black/60 text-white"
@@ -162,7 +163,7 @@ export const PhotoDetailModal = ({
                 >
                   <Heart 
                     className={cn(
-                      "h-4 w-4 mr-1.5",
+ "h-4 w-4 mr-1.5",
                       photo.is_favorited && "fill-current"
                     )} 
                   />
@@ -174,7 +175,7 @@ export const PhotoDetailModal = ({
             {/* Purchase Badge */}
             {isPurchased && (
               <div className="absolute top-14 left-3">
-                <Badge className="bg-green-500/90 text-white border-green-400/50 backdrop-blur-sm">
+                <Badge className="bg-emerald-500/90 text-white border-emerald-400/50 backdrop-blur-sm">
                   ✓ Sudah Dibeli
                 </Badge>
               </div>
@@ -182,7 +183,7 @@ export const PhotoDetailModal = ({
 
             {/* Event name overlay */}
             <div className="absolute bottom-3 left-3 right-3">
-              <h3 className="text-white font-bold text-xl drop-shadow-lg">
+              <h3 className="text-white font-bold text-xl drop-shadow-sm">
                 {eventName}
               </h3>
               {location && (
@@ -230,14 +231,14 @@ export const PhotoDetailModal = ({
 
           {/* Match Stats */}
           {matchPercentage > 0 && (
-            <div className="p-4 rounded-xl bg-gradient-to-r from-primary/5 via-primary/10 to-secondary/5 border border-primary/20">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-sm font-medium text-muted-foreground">Tingkat Kecocokan Wajah</span>
                 <span className="text-2xl font-bold text-primary">{matchPercentage}%</span>
               </div>
               <div className="h-2 bg-muted rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-gradient-to-r from-primary to-secondary rounded-full transition-all duration-500"
+                  className="h-full rounded-full bg-blue-600 transition-all duration-500"
                   style={{ width: `${matchPercentage}%` }}
                 />
               </div>
@@ -291,11 +292,11 @@ export const PhotoDetailModal = ({
 
           {/* Price Info for unpurchased photos that are for sale */}
           {!isPurchased && isForSale && priceCash > 0 && (
-            <div className="p-4 rounded-xl bg-gradient-to-r from-yellow-500/10 via-orange-500/10 to-red-500/10 border border-yellow-500/30">
+            <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <div className="h-10 w-10 rounded-full bg-yellow-500/20 flex items-center justify-center">
-                    <Coins className="h-5 w-5 text-yellow-500" />
+                  <div className="h-10 w-10 rounded-full bg-amber-500/20 flex items-center justify-center">
+                    <Coins className="h-5 w-5 text-amber-500" />
                   </div>
                   <div>
                     <p className="font-semibold">Harga Foto</p>
@@ -303,7 +304,7 @@ export const PhotoDetailModal = ({
                   </div>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3">
                 <div className="p-3 rounded-lg bg-background/60 border border-border/50 hover:border-primary/50 transition-colors">
                   <p className="text-xs text-muted-foreground mb-1">💵 Bayar Cash</p>
                   <p className="text-lg font-bold text-primary">
@@ -311,14 +312,16 @@ export const PhotoDetailModal = ({
                   </p>
                   <p className="text-xs text-muted-foreground">Via Midtrans</p>
                 </div>
-                <div className="p-3 rounded-lg bg-background/60 border border-border/50 hover:border-yellow-500/50 transition-colors">
+                {/* HIDDEN: FotoPoin payment option
+                <div className="p-3 rounded-lg bg-background/60 border border-border/50 hover:border-amber-500/50 transition-colors">
                   <p className="text-xs text-muted-foreground mb-1">🪙 Bayar FOTOPOIN</p>
-                  <p className="text-lg font-bold text-yellow-600 flex items-center gap-1">
+                  <p className="text-lg font-bold text-amber-600 flex items-center gap-1">
                     <Coins className="h-4 w-4" />
                     {pricePoints} Points
                   </p>
                   <p className="text-xs text-muted-foreground">Instant download</p>
                 </div>
+                */}
               </div>
             </div>
           )}
@@ -342,13 +345,13 @@ export const PhotoDetailModal = ({
 
           {/* Already purchased info */}
           {isPurchased && (
-            <div className="p-4 rounded-xl bg-green-500/10 border border-green-500/30">
+            <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-green-500/20 flex items-center justify-center">
-                  <CheckCircle className="h-5 w-5 text-green-500" />
+                <div className="h-10 w-10 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                  <CheckCircle className="h-5 w-5 text-emerald-500" />
                 </div>
                 <div>
-                  <p className="font-semibold text-green-600">Foto Sudah Dibeli!</p>
+                  <p className="font-semibold text-emerald-600">Foto Sudah Dibeli!</p>
                   <p className="text-xs text-muted-foreground">
                     Anda bisa download foto ini kapan saja dalam resolusi HD
                   </p>
@@ -371,10 +374,10 @@ export const PhotoDetailModal = ({
               <Button 
                 onClick={() => onBuy?.(photoId)}
                 disabled={isDownloading}
-                className="flex-1 h-12 rounded-xl font-semibold bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70"
+                className="h-12 flex-1 rounded-xl font-semibold bg-blue-600 hover:bg-blue-700"
               >
                 {isDownloading ? (
-                  "Processing..."
+ "Processing..."
                 ) : (
                   <>
                     <ShoppingCart className="mr-2 h-4 w-4" />
@@ -386,10 +389,10 @@ export const PhotoDetailModal = ({
               <Button 
                 onClick={() => onDownload(photoId)}
                 disabled={isDownloading}
-                className="flex-1 h-12 rounded-xl font-semibold bg-gradient-to-r from-green-600 to-green-500 hover:from-green-500 hover:to-green-400"
+                className="h-12 flex-1 rounded-xl font-semibold bg-emerald-600 hover:bg-emerald-700"
               >
                 {isDownloading ? (
-                  "Downloading..."
+ "Downloading..."
                 ) : (
                   <>
                     <Download className="mr-2 h-4 w-4" />

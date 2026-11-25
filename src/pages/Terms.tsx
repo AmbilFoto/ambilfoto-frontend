@@ -105,7 +105,7 @@ const TermsOfService = () => {
       {/* Hero Section */}
       <section className="relative overflow-hidden py-20 md:py-28">
         <div 
-          className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-primary/10"
+          className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-blue-500/10 to-primary/10"
           style={{ transform: `translateY(${scrollY * 0.5}px)` }}
         />
         <div className="container relative">
@@ -115,7 +115,7 @@ const TermsOfService = () => {
               isVisible['animate-hero'] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-sm font-medium text-primary">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-primary/5 px-4 py-2 text-sm font-medium text-primary">
               <Scale className="h-4 w-4" />
               <span>Syarat & Ketentuan</span>
             </div>
@@ -226,15 +226,15 @@ const TermsOfService = () => {
                       icon: Camera,
                       title: "Database Foto Event",
                       desc: "Akses ke ribuan foto dari berbagai event yang di-upload oleh fotografer partner kami.",
-                      color: "text-purple-500",
-                      bg: "bg-purple-500/10"
+                      color: "text-blue-500",
+                      bg: "bg-blue-500/10"
                     },
                     {
                       icon: Eye,
                       title: "Preview & Download",
                       desc: "Lihat preview foto Anda dan download dalam kualitas tinggi setelah melakukan pembayaran.",
-                      color: "text-green-500",
-                      bg: "bg-green-500/10"
+                      color: "text-emerald-500",
+                      bg: "bg-emerald-500/10"
                     },
                     {
                       icon: Shield,
@@ -246,7 +246,7 @@ const TermsOfService = () => {
                   ].map((item, i) => {
                     const Icon = item.icon;
                     return (
-                      <Card key={i} className="hover:shadow-lg transition-all hover:-translate-y-1">
+                      <Card key={i} className="hover:border-slate-300 transition-all hover:border-slate-300">
                         <CardContent className="pt-6">
                           <div className={`mb-4 flex h-12 w-12 items-center justify-center rounded-lg ${item.bg}`}>
                             <Icon className={`h-6 w-6 ${item.color}`} />
@@ -283,7 +283,7 @@ const TermsOfService = () => {
                 }`}
               >
                 <div className="mb-6 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-500/10 text-purple-500">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-500">
                     <UserCheck className="h-5 w-5" />
                   </div>
                   <h2 className="text-2xl font-bold">2. Akun Pengguna & Persyaratan</h2>
@@ -300,11 +300,11 @@ const TermsOfService = () => {
                     </p>
                     <ul className="space-y-2 ml-6">
                       {[
-                        "Berusia minimal 13 tahun (atau sesuai hukum negara Anda)",
-                        "Memberikan informasi yang akurat, lengkap, dan terkini",
-                        "Memiliki email aktif yang dapat diverifikasi",
-                        "Menyetujui Kebijakan Privasi dan Ketentuan Layanan kami",
-                        "Bertanggung jawab penuh atas keamanan akun Anda"
+ "Berusia minimal 13 tahun (atau sesuai hukum negara Anda)",
+ "Memberikan informasi yang akurat, lengkap, dan terkini",
+ "Memiliki email aktif yang dapat diverifikasi",
+ "Menyetujui Kebijakan Privasi dan Ketentuan Layanan kami",
+ "Bertanggung jawab penuh atas keamanan akun Anda"
                       ].map((item, i) => (
                         <li key={i} className="flex items-start gap-2 text-muted-foreground">
                           <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
@@ -326,10 +326,10 @@ const TermsOfService = () => {
                         </p>
                         <ul className="space-y-2 ml-6">
                           {[
-                            "Tidak membagikan password kepada siapa pun",
-                            "Segera memberitahu kami jika terjadi akses tidak sah",
-                            "Logout setelah selesai menggunakan layanan di perangkat publik",
-                            "Menggunakan password yang kuat dan unik"
+ "Tidak membagikan password kepada siapa pun",
+ "Segera memberitahu kami jika terjadi akses tidak sah",
+ "Logout setelah selesai menggunakan layanan di perangkat publik",
+ "Menggunakan password yang kuat dan unik"
                           ].map((item, i) => (
                             <li key={i} className="flex items-start gap-2 text-muted-foreground text-sm">
                               <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
@@ -353,10 +353,10 @@ const TermsOfService = () => {
                         </p>
                         <ul className="space-y-2 ml-6">
                           {[
-                            "Melanggar Ketentuan Layanan ini",
-                            "Menggunakan layanan untuk tujuan ilegal atau merugikan",
-                            "Memberikan informasi palsu saat pendaftaran",
-                            "Melakukan aktivitas yang mencurigakan atau berbahaya"
+ "Melanggar Ketentuan Layanan ini",
+ "Menggunakan layanan untuk tujuan ilegal atau merugikan",
+ "Memberikan informasi palsu saat pendaftaran",
+ "Melakukan aktivitas yang mencurigakan atau berbahaya"
                           ].map((item, i) => (
                             <li key={i} className="flex items-start gap-2 text-muted-foreground text-sm">
                               <AlertCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
@@ -380,7 +380,7 @@ const TermsOfService = () => {
                 }`}
               >
                 <div className="mb-6 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-500/10 text-green-500">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-500">
                     <Users className="h-5 w-5" />
                   </div>
                   <h2 className="text-2xl font-bold">3. Aturan Penggunaan Platform</h2>
@@ -396,7 +396,7 @@ const TermsOfService = () => {
                       title: "Penggunaan yang Sah",
                       desc: "Menggunakan layanan hanya untuk tujuan yang sah dan sesuai dengan ketentuan yang berlaku.",
                       icon: CheckCircle2,
-                      color: "text-green-500"
+                      color: "text-emerald-500"
                     },
                     {
                       title: "Upload Foto Wajah",
@@ -408,7 +408,7 @@ const TermsOfService = () => {
                       title: "Tidak Menyalahgunakan AI",
                       desc: "Tidak menggunakan teknologi face recognition kami untuk stalking, surveillance, atau tujuan yang melanggar privasi orang lain.",
                       icon: Shield,
-                      color: "text-purple-500"
+                      color: "text-blue-500"
                     },
                     {
                       title: "Menghormati Hak Cipta",
@@ -419,7 +419,7 @@ const TermsOfService = () => {
                   ].map((item, i) => {
                     const Icon = item.icon;
                     return (
-                      <Card key={i} className="hover:shadow-md transition-shadow">
+                      <Card key={i} className="hover:border-slate-300 transition-shadow">
                         <CardContent className="pt-5">
                           <div className="flex items-start gap-4">
                             <Icon className={`h-6 w-6 ${item.color} shrink-0 mt-0.5`} />
@@ -469,10 +469,10 @@ const TermsOfService = () => {
                     </h3>
                     <ul className="space-y-2 ml-6">
                       {[
-                        "Pembayaran dilakukan melalui metode yang tersedia di platform (transfer bank, e-wallet, kartu kredit)",
-                        "Semua harga tercantum dalam Rupiah (IDR) dan sudah termasuk pajak jika berlaku",
-                        "Pembayaran bersifat final dan tidak dapat dibatalkan setelah foto berhasil di-download",
-                        "Kami tidak menyimpan informasi kartu kredit Anda (ditangani oleh payment gateway terpercaya)"
+ "Pembayaran dilakukan melalui metode yang tersedia di platform (transfer bank, e-wallet, kartu kredit)",
+ "Semua harga tercantum dalam Rupiah (IDR) dan sudah termasuk pajak jika berlaku",
+ "Pembayaran bersifat final dan tidak dapat dibatalkan setelah foto berhasil di-download",
+ "Kami tidak menyimpan informasi kartu kredit Anda (ditangani oleh payment gateway terpercaya)"
                       ].map((item, i) => (
                         <li key={i} className="flex items-start gap-2 text-muted-foreground">
                           <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
@@ -494,9 +494,9 @@ const TermsOfService = () => {
                         </p>
                         <ul className="space-y-2 ml-6">
                           {[
-                            "Kesalahan teknis yang menyebabkan Anda tidak dapat mengakses foto yang sudah dibeli",
-                            "Duplikasi pembayaran yang tidak disengaja",
-                            "Foto yang di-download rusak atau tidak sesuai (dalam 24 jam setelah pembelian)"
+ "Kesalahan teknis yang menyebabkan Anda tidak dapat mengakses foto yang sudah dibeli",
+ "Duplikasi pembayaran yang tidak disengaja",
+ "Foto yang di-download rusak atau tidak sesuai (dalam 24 jam setelah pembelian)"
                           ].map((item, i) => (
                             <li key={i} className="flex items-start gap-2 text-muted-foreground text-sm">
                               <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
@@ -523,7 +523,7 @@ const TermsOfService = () => {
                 }`}
               >
                 <div className="mb-6 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-500/10 text-purple-500">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-500">
                     <FileText className="h-5 w-5" />
                   </div>
                   <h2 className="text-2xl font-bold">5. Hak Kekayaan Intelektual & Konten</h2>
@@ -542,12 +542,12 @@ const TermsOfService = () => {
                         </p>
                         <ul className="space-y-2 ml-6">
                           {[
-                            "Lisensi untuk penggunaan pribadi (non-komersial)",
-                            "Hak untuk menyimpan dan mencetak foto untuk koleksi pribadi",
-                            "Hak untuk membagikan di media sosial dengan memberikan credit ke fotografer"
+ "Lisensi untuk penggunaan pribadi (non-komersial)",
+ "Hak untuk menyimpan dan mencetak foto untuk koleksi pribadi",
+ "Hak untuk membagikan di media sosial dengan memberikan credit ke fotografer"
                           ].map((item, i) => (
                             <li key={i} className="flex items-start gap-2 text-muted-foreground text-sm">
-                              <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0 mt-0.5" />
+                              <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -565,11 +565,11 @@ const TermsOfService = () => {
                       <CardContent className="pt-5">
                         <ul className="space-y-2 ml-6">
                           {[
-                            "Menjual kembali foto yang telah dibeli",
-                            "Menggunakan foto untuk tujuan komersial tanpa izin fotografer",
-                            "Menghapus watermark atau credit fotografer",
-                            "Mengklaim foto sebagai karya Anda sendiri",
-                            "Memodifikasi foto secara substansial yang dapat merugikan reputasi fotografer"
+ "Menjual kembali foto yang telah dibeli",
+ "Menggunakan foto untuk tujuan komersial tanpa izin fotografer",
+ "Menghapus watermark atau credit fotografer",
+ "Mengklaim foto sebagai karya Anda sendiri",
+ "Memodifikasi foto secara substansial yang dapat merugikan reputasi fotografer"
                           ].map((item, i) => (
                             <li key={i} className="flex items-start gap-2 text-muted-foreground text-sm">
                               <XCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
@@ -593,9 +593,9 @@ const TermsOfService = () => {
                         </p>
                         <ul className="space-y-2 ml-6">
                           {[
-                            "Menyalin, memodifikasi, atau mendistribusikan kode atau teknologi kami",
-                            "Menggunakan nama atau logo AmbilFoto.id tanpa izin tertulis",
-                            "Melakukan reverse engineering terhadap teknologi face recognition kami"
+ "Menyalin, memodifikasi, atau mendistribusikan kode atau teknologi kami",
+ "Menggunakan nama atau logo AmbilFoto.id tanpa izin tertulis",
+ "Melakukan reverse engineering terhadap teknologi face recognition kami"
                           ].map((item, i) => (
                             <li key={i} className="flex items-start gap-2 text-muted-foreground text-sm">
                               <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
@@ -641,37 +641,37 @@ const TermsOfService = () => {
                     {
                       title: "Penyalahgunaan Face Recognition",
                       items: [
-                        "Menggunakan foto orang lain tanpa izin untuk mencari foto mereka",
-                        "Stalking atau surveillance terhadap individu lain",
-                        "Menggunakan layanan untuk tujuan yang melanggar privasi"
+ "Menggunakan foto orang lain tanpa izin untuk mencari foto mereka",
+ "Stalking atau surveillance terhadap individu lain",
+ "Menggunakan layanan untuk tujuan yang melanggar privasi"
                       ]
                     },
                     {
                       title: "Aktivitas Ilegal",
                       items: [
-                        "Menggunakan platform untuk tujuan penipuan atau kejahatan",
-                        "Upload konten yang melanggar hukum (pornografi, kekerasan, dll)",
-                        "Melakukan money laundering melalui platform kami"
+ "Menggunakan platform untuk tujuan penipuan atau kejahatan",
+ "Upload konten yang melanggar hukum (pornografi, kekerasan, dll)",
+ "Melakukan money laundering melalui platform kami"
                       ]
                     },
                     {
                       title: "Gangguan Sistem",
                       items: [
-                        "Mencoba hack, DDoS, atau merusak sistem kami",
-                        "Menggunakan bot atau automated tools tanpa izin",
-                        "Mencoba mengakses data pengguna lain"
+ "Mencoba hack, DDoS, atau merusak sistem kami",
+ "Menggunakan bot atau automated tools tanpa izin",
+ "Mencoba mengakses data pengguna lain"
                       ]
                     },
                     {
                       title: "Pelanggaran Hak Cipta",
                       items: [
-                        "Upload foto yang bukan milik Anda",
-                        "Distribusi ilegal foto yang dibeli",
-                        "Penghapusan watermark tanpa izin"
+ "Upload foto yang bukan milik Anda",
+ "Distribusi ilegal foto yang dibeli",
+ "Penghapusan watermark tanpa izin"
                       ]
                     }
                   ].map((category, i) => (
-                    <Card key={i} className="hover:shadow-md transition-shadow">
+                    <Card key={i} className="hover:border-slate-300 transition-shadow">
                       <CardContent className="pt-5">
                         <h3 className="font-semibold mb-3 flex items-center gap-2">
                           <XCircle className="h-5 w-5 text-red-500" />
@@ -701,7 +701,7 @@ const TermsOfService = () => {
                 }`}
               >
                 <div className="mb-6 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-500">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-500">
                     <Scale className="h-5 w-5" />
                   </div>
                   <h2 className="text-2xl font-bold">7. Batasan Tanggung Jawab</h2>
@@ -716,10 +716,10 @@ const TermsOfService = () => {
                       </p>
                       <ul className="space-y-2 ml-6 mt-3">
                         {[
-                          "Ketersediaan foto dari semua event",
-                          "Akurasi 100% dari teknologi face recognition (dapat bervariasi tergantung kualitas foto)",
-                          "Layanan akan selalu tersedia tanpa gangguan",
-                          "Platform bebas dari bug atau error"
+ "Ketersediaan foto dari semua event",
+ "Akurasi 100% dari teknologi face recognition (dapat bervariasi tergantung kualitas foto)",
+ "Layanan akan selalu tersedia tanpa gangguan",
+ "Platform bebas dari bug atau error"
                         ].map((item, i) => (
                           <li key={i} className="flex items-start gap-2 text-muted-foreground text-sm">
                             <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
@@ -738,10 +738,10 @@ const TermsOfService = () => {
                       </p>
                       <ul className="space-y-2 ml-6">
                         {[
-                          "Kerugian tidak langsung, insidental, atau konsekuensial",
-                          "Kehilangan data atau profit akibat penggunaan layanan",
-                          "Konten yang di-upload oleh fotografer atau pengguna lain",
-                          "Sengketa antara pengguna dengan fotografer atau event organizer"
+ "Kerugian tidak langsung, insidental, atau konsekuensial",
+ "Kehilangan data atau profit akibat penggunaan layanan",
+ "Konten yang di-upload oleh fotografer atau pengguna lain",
+ "Sengketa antara pengguna dengan fotografer atau event organizer"
                         ].map((item, i) => (
                           <li key={i} className="flex items-start gap-2 text-muted-foreground text-sm">
                             <AlertCircle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
@@ -845,9 +845,9 @@ const TermsOfService = () => {
                         </p>
                         <ul className="space-y-2 ml-6">
                           {[
-                            "Komunikasi langsung dengan tim support kami",
-                            "Mediasi oleh pihak ketiga yang disepakati bersama",
-                            "Jika tidak tercapai kesepakatan, dapat dilanjutkan ke jalur hukum"
+ "Komunikasi langsung dengan tim support kami",
+ "Mediasi oleh pihak ketiga yang disepakati bersama",
+ "Jika tidak tercapai kesepakatan, dapat dilanjutkan ke jalur hukum"
                           ].map((item, i) => (
                             <li key={i} className="flex items-start gap-2 text-muted-foreground text-sm">
                               <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
@@ -882,7 +882,7 @@ const TermsOfService = () => {
                 </p>
 
                 <div className="grid gap-6 md:grid-cols-2">
-                  <Card className="hover:shadow-lg transition-shadow">
+                  <Card className="hover:border-slate-300 transition-shadow">
                     <CardContent className="pt-6">
                       <div className="flex items-start gap-4">
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -901,7 +901,7 @@ const TermsOfService = () => {
                     </CardContent>
                   </Card>
 
-                  <Card className="hover:shadow-lg transition-shadow">
+                  <Card className="hover:border-slate-300 transition-shadow">
                     <CardContent className="pt-6">
                       <div className="flex items-start gap-4">
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">

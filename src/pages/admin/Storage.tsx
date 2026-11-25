@@ -57,7 +57,7 @@ const AdminStorage = () => {
       <div className="container mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold">Storage & Photos</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">Storage & Photos</h1>
             <p className="text-muted-foreground">Monitor penyimpanan dan sinkronisasi foto</p>
           </div>
           <Button onClick={fetchStorage} variant="outline" size="sm">
@@ -72,12 +72,12 @@ const AdminStorage = () => {
             <CardTitle className="flex items-center gap-2">
               {data?.sync_status?.in_sync ? (
                 <>
-                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  <CheckCircle className="w-5 h-5 text-emerald-500" />
                   Synchronized
                 </>
               ) : (
                 <>
-                  <AlertCircle className="w-5 h-5 text-yellow-500" />
+                  <AlertCircle className="w-5 h-5 text-amber-500" />
                   Out of Sync
                 </>
               )}

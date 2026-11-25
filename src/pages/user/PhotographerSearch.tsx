@@ -70,7 +70,7 @@ const PhotographerSearch = () => {
   const clearFilters = () => { setSearchQuery(""); setLocationFilter(""); setSpecialtyFilter(""); };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-background to-muted/20">
+    <div className="min-h-screen flex flex-col bg-white">
       <Header />
       <main className="flex-1 container max-w-4xl mx-auto px-4 py-8">
         <div className="flex items-center gap-4 mb-6">
@@ -116,17 +116,17 @@ const PhotographerSearch = () => {
             <div className="col-span-full"><Card className="border-border/50"><CardContent className="p-12 text-center"><Camera className="h-16 w-16 mx-auto text-muted-foreground mb-4" /><h3 className="font-semibold text-lg mb-2">No photographers found</h3><p className="text-muted-foreground mb-4">Try adjusting your search or filters</p><Button variant="outline" onClick={clearFilters}>Clear All Filters</Button></CardContent></Card></div>
           ) : (
             filteredPhotographers.map((photographer) => (
-              <Card key={photographer.id} className="border-border/50 hover:border-primary/30 transition-all hover:shadow-lg group">
+              <Card key={photographer.id} className="border-border/50 hover:border-primary/30 transition-all hover:border-slate-300 group">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <Avatar className="h-16 w-16 ring-2 ring-background shadow-md">
+                    <Avatar className="h-16 w-16 ring-2 ring-background shadow-sm">
                       <AvatarImage src={photographer.avatar_url} />
                       <AvatarFallback className="bg-primary/10 text-primary text-xl">{photographer.business_name?.charAt(0) || photographer.full_name?.charAt(0) || '?'}</AvatarFallback>
                     </Avatar>
                     <div className="flex-1 min-w-0">
                       <h3 className="font-semibold text-lg truncate group-hover:text-primary transition-colors">{photographer.business_name || photographer.full_name}</h3>
                       {photographer.location && <div className="flex items-center gap-1 text-sm text-muted-foreground mb-2"><MapPin className="h-3 w-3" /><span>{photographer.location}</span></div>}
-                      {photographer.rating && <div className="flex items-center gap-1 mb-2"><Star className="h-4 w-4 fill-yellow-400 text-yellow-400" /><span className="text-sm font-medium">{photographer.rating.toFixed(1)}</span></div>}
+                      {photographer.rating && <div className="flex items-center gap-1 mb-2"><Star className="h-4 w-4 fill-amber-400 text-amber-400" /><span className="text-sm font-medium">{photographer.rating.toFixed(1)}</span></div>}
                       {photographer.bio && <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{photographer.bio}</p>}
                       <div className="flex items-center gap-4 text-xs text-muted-foreground mb-4">
                         {photographer.total_events !== undefined && <div className="flex items-center gap-1"><Camera className="h-3 w-3" /><span>{photographer.total_events} events</span></div>}

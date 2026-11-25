@@ -108,12 +108,12 @@ const ConfirmDeliveryModal = ({ open, onClose, purchase, onSuccess }: ConfirmDel
           <RadioGroup value={decision || ''} onValueChange={(v) => setDecision(v as 'YES' | 'NO')}>
             <div className="space-y-3">
               {/* YES Option */}
-              <div className="flex items-start space-x-3 p-3 border rounded-lg hover:bg-green-50 transition-colors cursor-pointer">
+              <div className="flex items-start space-x-3 p-3 border rounded-lg hover:bg-emerald-50 transition-colors cursor-pointer">
                 <RadioGroupItem value="YES" id="yes" />
                 <Label htmlFor="yes" className="flex-1 cursor-pointer">
                   <div className="flex items-center gap-2 mb-1">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="font-semibold text-green-700">Terima Foto</span>
+                    <CheckCircle className="h-4 w-4 text-emerald-600" />
+                    <span className="font-semibold text-emerald-700">Terima Foto</span>
                   </div>
                   <p className="text-sm text-muted-foreground">
                     Kualitas foto sudah baik. Kirim pembayaran ke fotografer.
@@ -172,9 +172,9 @@ const ConfirmDeliveryModal = ({ open, onClose, purchase, onSuccess }: ConfirmDel
 
           {/* Warning Alert */}
           {decision === 'YES' && (
-            <Alert className="border-green-500 bg-green-50">
-              <CheckCircle className="h-4 w-4 text-green-600" />
-              <AlertDescription className="text-green-800">
+            <Alert className="border-emerald-500 bg-emerald-50">
+              <CheckCircle className="h-4 w-4 text-emerald-600" />
+              <AlertDescription className="text-emerald-800">
                 <strong>Konfirmasi bersifat final.</strong> Pembayaran akan langsung dikirim ke fotografer.
               </AlertDescription>
             </Alert>

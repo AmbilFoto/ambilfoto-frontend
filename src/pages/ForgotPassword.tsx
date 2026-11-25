@@ -77,11 +77,11 @@ const ForgotPassword = () => {
 
   if (sent) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-secondary/5 to-background p-4">
+      <div className="min-h-screen flex items-center justify-center bg-white p-4">
         <Card className="w-full max-w-md shadow-strong">
           <CardHeader className="text-center">
-            <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-green-100 flex items-center justify-center">
-              <CheckCircle className="h-8 w-8 text-green-600" />
+            <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-emerald-100 flex items-center justify-center">
+              <CheckCircle className="h-8 w-8 text-emerald-600" />
             </div>
             <CardTitle className="text-2xl">Email Terkirim!</CardTitle>
             <CardDescription className="text-base">
@@ -130,7 +130,7 @@ const ForgotPassword = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-secondary/5 to-background p-4">
+    <div className="min-h-screen flex items-center justify-center bg-white p-4">
       <div className="w-full max-w-md">
         <Link 
           to="/login" 
@@ -188,7 +188,7 @@ const ForgotPassword = () => {
                     Mengirim...
                   </>
                 ) : (
-                  "Kirim Link Reset Password"
+ "Kirim Link Reset Password"
                 )}
               </Button>
             </form>

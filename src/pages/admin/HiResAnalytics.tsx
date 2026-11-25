@@ -55,8 +55,8 @@ const AdminHiResAnalytics = () => {
   };
 
   const getSLAComplianceColor = (pct: number) => {
-    if (pct >= 90) return 'text-green-600';
-    if (pct >= 70) return 'text-yellow-600';
+    if (pct >= 90) return 'text-emerald-600';
+    if (pct >= 70) return 'text-amber-600';
     return 'text-destructive';
   };
 
@@ -89,7 +89,7 @@ const AdminHiResAnalytics = () => {
               </Button>
             </Link>
             <div>
-              <h1 className="text-3xl font-bold flex items-center gap-2">
+              <h1 className="text-2xl font-semibold tracking-tight flex items-center gap-2">
                 <BarChart3 className="h-8 w-8 text-primary" />
                 Hi-Res Analytics
               </h1>
@@ -135,8 +135,8 @@ const AdminHiResAnalytics = () => {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-green-500/20">
-                  <CheckCircle className="h-5 w-5 text-green-600" />
+                <div className="p-2 rounded-lg bg-emerald-500/20">
+                  <CheckCircle className="h-5 w-5 text-emerald-600" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{formatNumber(analytics?.stats.delivered || 0)}</p>
@@ -189,7 +189,7 @@ const AdminHiResAnalytics = () => {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-muted-foreground">Within SLA</span>
-                  <span className="font-bold text-green-600">{formatNumber(analytics?.stats.within_sla || 0)}</span>
+                  <span className="font-bold text-emerald-600">{formatNumber(analytics?.stats.within_sla || 0)}</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-muted-foreground">Missed SLA</span>
@@ -224,7 +224,7 @@ const AdminHiResAnalytics = () => {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-yellow-500" />
+                    <div className="w-3 h-3 rounded-full bg-amber-500" />
                     <span>Pending</span>
                   </div>
                   <span className="font-bold">{formatNumber(analytics?.stats.pending || 0)}</span>
@@ -238,7 +238,7 @@ const AdminHiResAnalytics = () => {
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-green-500" />
+                    <div className="w-3 h-3 rounded-full bg-emerald-500" />
                     <span>Delivered</span>
                   </div>
                   <span className="font-bold">{formatNumber(analytics?.stats.delivered || 0)}</span>
@@ -287,7 +287,7 @@ const AdminHiResAnalytics = () => {
                         {photographer.overdue > 0 ? (
                           <Badge variant="destructive">{photographer.overdue}</Badge>
                         ) : (
-                          <span className="text-green-600">0</span>
+                          <span className="text-emerald-600">0</span>
                         )}
                       </TableCell>
                       <TableCell className="text-center">
@@ -334,7 +334,7 @@ const AdminHiResAnalytics = () => {
                     </div>
                     <div className="flex items-center gap-4 text-sm">
                       <span className="text-muted-foreground">Total: {day.total}</span>
-                      <span className="text-green-600">✓ {day.delivered}</span>
+                      <span className="text-emerald-600">✓ {day.delivered}</span>
                       {day.overdue > 0 && (
                         <span className="text-destructive">⚠ {day.overdue}</span>
                       )}

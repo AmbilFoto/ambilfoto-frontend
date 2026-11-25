@@ -171,9 +171,9 @@ const PhotographerPendingOrders = () => {
     const config = {
       overdue: { color: 'bg-red-500', icon: AlertTriangle, label: 'TERLAMBAT' },
       urgent: { color: 'bg-orange-500', icon: Clock, label: 'MENDESAK' },
-      warning: { color: 'bg-yellow-500', icon: Clock, label: 'PERINGATAN' },
+      warning: { color: 'bg-amber-500', icon: Clock, label: 'PERINGATAN' },
       normal: { color: 'bg-blue-500', icon: Clock, label: 'NORMAL' },
-      waiting: { color: 'bg-gray-500', icon: Clock, label: 'MENUNGGU' },
+      waiting: { color: 'bg-slate-500', icon: Clock, label: 'MENUNGGU' },
     };
 
     const { color, icon: Icon, label } = config[urgency as keyof typeof config] || config.normal;
@@ -221,7 +221,7 @@ const PhotographerPendingOrders = () => {
               </Button>
             </Link>
             <div>
-              <h1 className="text-3xl font-bold flex items-center gap-2">
+              <h1 className="text-2xl font-semibold tracking-tight flex items-center gap-2">
                 <Package className="h-8 w-8 text-primary" />
                 Unggah Hires
               </h1>
@@ -281,28 +281,28 @@ const PhotographerPendingOrders = () => {
             </CardContent>
           </Card>
 
-          <Card className={stats?.total_revisions ? 'border-yellow-500/50' : ''}>
+          <Card className={stats?.total_revisions ? 'border-amber-500/50' : ''}>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-yellow-500/20">
-                  <RotateCcw className="h-5 w-5 text-yellow-600" />
+                <div className="p-2 rounded-lg bg-amber-500/20">
+                  <RotateCcw className="h-5 w-5 text-amber-600" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-yellow-600">{stats?.total_revisions || 0}</p>
+                  <p className="text-2xl font-bold text-amber-600">{stats?.total_revisions || 0}</p>
                   <p className="text-sm text-muted-foreground">Revisi</p>
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="border-green-500/50">
+          <Card className="border-emerald-500/50">
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-green-500/20">
-                  <DollarSign className="h-5 w-5 text-green-600" />
+                <div className="p-2 rounded-lg bg-blue-50">
+                  <DollarSign className="h-5 w-5 text-emerald-600" />
                 </div>
                 <div>
-                  <p className="text-lg font-bold text-green-600">
+                  <p className="text-lg font-bold text-emerald-600">
                     {formatCurrency(stats?.total_earning_pending || 0)}
                   </p>
                   <p className="text-sm text-muted-foreground">Penghasilan Tertunda</p>
@@ -362,7 +362,7 @@ const PhotographerPendingOrders = () => {
             ) : filteredOrders.length === 0 ? (
               <Card>
                 <CardContent className="py-12 text-center">
-                  <CheckCircle className="h-12 w-12 mx-auto text-green-500 mb-4" />
+                  <CheckCircle className="h-12 w-12 mx-auto text-emerald-500 mb-4" />
                   <h3 className="text-lg font-semibold">Tidak ada pesanan tertunda</h3>
                   <p className="text-muted-foreground">
                     {activeTab === 'all' 
@@ -405,7 +405,7 @@ const PhotographerPendingOrders = () => {
                             </div>
                             <div className="text-right space-y-2">
                               {getUrgencyBadge(order.status.urgency)}
-                              <p className="text-lg font-bold text-green-600">
+                              <p className="text-lg font-bold text-emerald-600">
                                 {order.payment.your_earning_formatted}
                               </p>
                             </div>
@@ -526,7 +526,7 @@ const PhotographerPendingOrders = () => {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">Penghasilan Anda:</span>
-                  <span className="font-bold text-green-600">
+                  <span className="font-bold text-emerald-600">
                     {selectedOrder?.payment.your_earning_formatted}
                   </span>
                 </div>
@@ -559,7 +559,7 @@ const PhotographerPendingOrders = () => {
             <div 
               onClick={() => !isUploading && fileInputRef.current?.click()}
               className={`
-                border-2 border-dashed rounded-lg p-6 text-center transition-colors
+                border border-dashed rounded-lg p-6 text-center transition-colors
                 ${isUploading ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
                 ${uploadFile ? 'border-primary bg-primary/5' : 'border-muted-foreground/30 hover:border-primary'}
               `}

@@ -116,7 +116,7 @@ const PhotographerProfilePage = () => {
       <PhotographerHeader />
       
       <main className="container mx-auto px-4 py-8 max-w-2xl">
-        <h1 className="text-3xl font-bold mb-6">Profil Bisnis</h1>
+        <h1 className="text-2xl font-semibold tracking-tight mb-6">Profil Bisnis</h1>
 
         {/* Kartu Informasi Pengguna */}
         <Card className="mb-6">
@@ -226,7 +226,7 @@ const PhotographerProfilePage = () => {
                     Menyimpan...
                   </>
                 ) : (
-                  'Simpan Perubahan'
+ 'Simpan Perubahan'
                 )}
               </Button>
             </form>

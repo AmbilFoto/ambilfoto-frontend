@@ -138,7 +138,7 @@ export const PhotoLightbox = ({
           src={aiService.getPreviewUrl(photo.photo_id)}
           alt={photo.filename}
           loading="eager"
-          className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+          className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-sm"
         />
         
         {/* Photo info overlay at bottom */}

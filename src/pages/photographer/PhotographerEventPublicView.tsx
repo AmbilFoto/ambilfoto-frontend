@@ -29,13 +29,13 @@ const PhotoCard = ({
 
   return (
     <div
-      className="group relative overflow-hidden rounded-2xl bg-gray-900 cursor-pointer"
+      className="group relative overflow-hidden rounded-xl bg-slate-900 cursor-pointer"
       onClick={onClick}
     >
       <div className="relative overflow-hidden aspect-[3/4]">
         {/* Skeleton */}
         {!imgLoaded && (
-          <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-900 animate-pulse" />
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900 animate-pulse" />
         )}
 
         <AuthenticatedImage
@@ -54,7 +54,7 @@ const PhotoCard = ({
         {/* Top badges */}
         <div className="absolute top-3 left-3 right-3 flex justify-between items-start">
           {photo.has_location && (
-            <span className="bg-green-500/90 text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1">
+            <span className="bg-emerald-500/90 text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1">
               <MapPin className="h-2.5 w-2.5" />GPS
             </span>
           )}
@@ -73,7 +73,7 @@ const PhotoCard = ({
           <div className="flex gap-2" onClick={e => e.stopPropagation()}>
             <button
               onClick={onClick}
-              className="flex-1 bg-white hover:bg-gray-100 text-gray-900 text-xs font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-colors"
+              className="flex-1 bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-colors"
             >
               <ZoomIn className="h-3.5 w-3.5" />
               Lihat Detail
@@ -168,14 +168,14 @@ const PhotoModal = ({
         {/* Image with ambient shadow */}
         <div className="relative">
           {/* Ambient glow */}
-          <div className="absolute inset-0 scale-95 blur-2xl opacity-30 rounded-2xl overflow-hidden">
+          <div className="absolute inset-0 scale-95 blur-2xl opacity-30 rounded-xl overflow-hidden">
             <AuthenticatedImage src={photo.preview_url} alt="" className="w-full h-full object-cover" />
           </div>
 
           <AuthenticatedImage
             src={photo.preview_url}
             alt={photo.filename}
-            className="relative z-10 max-h-[80vh] max-w-full object-contain rounded-2xl shadow-2xl"
+            className="relative z-10 max-h-[80vh] max-w-full object-contain rounded-xl shadow-sm"
             style={{ boxShadow: '0 0 60px rgba(0,0,0,0.8)' }}
           />
         </div>
@@ -194,7 +194,7 @@ const PhotoModal = ({
           {photo.has_location && (
             <>
               <span className="text-white/20">·</span>
-              <span className="flex items-center gap-1 text-green-400/70 text-xs">
+              <span className="flex items-center gap-1 text-emerald-400/70 text-xs">
                 <MapPin className="h-3 w-3" />GPS
               </span>
             </>
@@ -211,9 +211,9 @@ export default function PhotographerEventPublicView() {
   const { eventSlug } = useParams<{ eventSlug: string }>();
   const navigate = useNavigate();
 
-  const [event, setEvent]               = useState<EventDetail | null>(null);
-  const [photos, setPhotos]             = useState<PublicEventPhoto[]>([]);
-  const [isLoading, setIsLoading]       = useState(true);
+  const [event, setEvent] = useState<EventDetail | null>(null);
+  const [photos, setPhotos] = useState<PublicEventPhoto[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [selectedPhoto, setSelectedPhoto] = useState<PublicEventPhoto | null>(null);
 
   const isPhotog = (() => {
@@ -265,16 +265,16 @@ export default function PhotographerEventPublicView() {
   // ── Loading ──
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-950 flex items-center justify-center">
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
         <div className="text-center space-y-6">
           <div className="relative w-20 h-20 mx-auto">
             <div className="absolute inset-0 rounded-full border-4 border-blue-500 border-t-transparent animate-spin" />
             <Camera className="absolute inset-0 m-auto h-8 w-8 text-blue-400" />
           </div>
-          <p className="text-gray-400 text-sm tracking-widest uppercase">Memuat event...</p>
+          <p className="text-slate-400 text-sm tracking-widest uppercase">Memuat event...</p>
           <div className="grid grid-cols-3 gap-3 max-w-xs mx-auto">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="aspect-[3/4] rounded-xl bg-gray-800 animate-pulse" style={{ animationDelay: `${i * 80}ms` }} />
+              <div key={i} className="aspect-[3/4] rounded-xl bg-slate-800 animate-pulse" style={{ animationDelay: `${i * 80}ms` }} />
             ))}
           </div>
         </div>
@@ -285,16 +285,16 @@ export default function PhotographerEventPublicView() {
   // ── Not found ──
   if (!event) {
     return (
-      <div className="min-h-screen bg-gray-950 flex items-center justify-center text-white text-center px-4">
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center text-white text-center px-4">
         <div>
-          <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gray-900 flex items-center justify-center">
-            <ImageIcon className="h-10 w-10 text-gray-700" />
+          <div className="w-20 h-20 mx-auto mb-6 rounded-xl bg-slate-900 flex items-center justify-center">
+            <ImageIcon className="h-10 w-10 text-slate-700" />
           </div>
-          <h1 className="text-3xl font-black mb-2">Event Tidak Ditemukan</h1>
-          <p className="text-gray-500 mb-8">Event yang Anda cari tidak tersedia</p>
+          <h1 className="text-3xl font-semibold mb-2">Event Tidak Ditemukan</h1>
+          <p className="text-slate-500 mb-8">Event yang Anda cari tidak tersedia</p>
           <button
             onClick={() => navigate('/')}
-            className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3 rounded-2xl transition-colors"
+            className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3 rounded-xl transition-colors"
           >
             Kembali ke Beranda
           </button>
@@ -305,13 +305,13 @@ export default function PhotographerEventPublicView() {
 
   // ── Main render ──
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
+    <div className="min-h-screen bg-slate-950 text-white">
 
       {/* ── Hero section ── */}
       <div className="relative overflow-hidden border-b border-white/5">
         {/* Background mosaic dari foto event */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-gray-950/20 via-gray-950/55 to-gray-950 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-slate-950/55 to-slate-950 z-10" />
           {photos.slice(0, 5).map((p, i) => (
             <div
               key={p.id}
@@ -328,7 +328,7 @@ export default function PhotographerEventPublicView() {
           <div className="container max-w-7xl py-5 flex items-center justify-between">
             <button
               onClick={() => navigate(-1)}
-              className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors group"
+              className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors group"
             >
               <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
               Kembali
@@ -374,12 +374,12 @@ export default function PhotographerEventPublicView() {
               </span>
             </div>
 
-            <h1 className="text-4xl md:text-6xl font-black mb-4 leading-none tracking-tight">
+            <h1 className="text-4xl md:text-6xl font-semibold mb-4 leading-none tracking-tight">
               {event.event_name}
             </h1>
 
             {event.description && (
-              <p className="text-gray-400 text-base mb-6 max-w-lg">{event.description}</p>
+              <p className="text-slate-400 text-base mb-6 max-w-lg">{event.description}</p>
             )}
 
             {/* Meta pills */}
@@ -387,17 +387,17 @@ export default function PhotographerEventPublicView() {
               {event.location && (
                 <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm">
                   <MapPin className="h-4 w-4 text-blue-400" />
-                  <span className="text-gray-300">{event.location}</span>
+                  <span className="text-slate-300">{event.location}</span>
                 </div>
               )}
               <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm">
                 <Calendar className="h-4 w-4 text-blue-400" />
-                <span className="text-gray-300">{formatDate(event.event_date)}</span>
+                <span className="text-slate-300">{formatDate(event.event_date)}</span>
               </div>
               {event.photographer && (
                 <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm">
                   <Camera className="h-4 w-4 text-blue-400" />
-                  <span className="text-gray-300">{event.photographer.name}</span>
+                  <span className="text-slate-300">{event.photographer.name}</span>
                 </div>
               )}
             </div>
@@ -407,12 +407,12 @@ export default function PhotographerEventPublicView() {
               <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm">
                 <ImageIcon className="h-4 w-4 text-blue-400" />
                 <span className="text-white font-semibold">{photos.length}</span>
-                <span className="text-gray-400">foto tersedia</span>
+                <span className="text-slate-400">foto tersedia</span>
               </div>
               {event.geo_enabled_photos > 0 && (
-                <div className="flex items-center gap-2 bg-green-500/10 border border-green-500/20 rounded-full px-4 py-2 text-sm">
-                  <MapPin className="h-4 w-4 text-green-400" />
-                  <span className="text-green-400 font-semibold">{event.geo_enabled_photos} foto GPS</span>
+                <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-2 text-sm">
+                  <MapPin className="h-4 w-4 text-emerald-400" />
+                  <span className="text-emerald-400 font-semibold">{event.geo_enabled_photos} foto GPS</span>
                 </div>
               )}
             </div>
@@ -421,10 +421,10 @@ export default function PhotographerEventPublicView() {
       </div>
 
       {/* ── Controls bar ── */}
-      <div className="sticky top-0 z-30 bg-gray-950/95 backdrop-blur-xl border-b border-white/5">
+      <div className="sticky top-0 z-30 bg-slate-950/95 backdrop-blur-xl border-b border-white/5">
         <div className="container max-w-7xl py-4">
           <div className="flex items-center justify-between">
-            <p className="text-gray-500 text-sm">
+            <p className="text-slate-500 text-sm">
               <span className="text-white font-semibold">{photos.length}</span> foto
             </p>
             {isPhotog && event.geo_enabled_photos > 0 && (
@@ -445,15 +445,15 @@ export default function PhotographerEventPublicView() {
         {/* Empty state */}
         {photos.length === 0 && (
           <div className="py-24 text-center">
-            <div className="w-20 h-20 rounded-full bg-gray-900 flex items-center justify-center mx-auto mb-6">
-              <ImageIcon className="h-10 w-10 text-gray-700" />
+            <div className="w-20 h-20 rounded-full bg-slate-900 flex items-center justify-center mx-auto mb-6">
+              <ImageIcon className="h-10 w-10 text-slate-700" />
             </div>
-            <h3 className="text-xl font-bold text-gray-300 mb-2">Belum ada foto</h3>
-            <p className="text-gray-600 mb-6">Event ini belum memiliki foto yang tersedia</p>
+            <h3 className="text-xl font-bold text-slate-300 mb-2">Belum ada foto</h3>
+            <p className="text-slate-600 mb-6">Event ini belum memiliki foto yang tersedia</p>
             {isPhotog && (
               <button
                 onClick={() => navigate(`/photographer/events/${event.id}`)}
-                className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3 rounded-2xl transition-colors"
+                className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3 rounded-xl transition-colors"
               >
                 <Camera className="h-4 w-4 inline mr-2" />
                 Upload Foto
@@ -479,19 +479,19 @@ export default function PhotographerEventPublicView() {
 
         {/* CTA fotografer */}
         {!isPhotog && photos.length > 0 && (
-          <div className="mt-20 rounded-3xl border border-white/5 bg-gradient-to-br from-blue-950/50 to-gray-950 p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-blue-600/20 border border-blue-500/20">
+          <div className="mt-20 rounded-xl border border-white/5 bg-gradient-to-br from-blue-950/50 to-slate-950 p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-blue-600/20 border border-blue-500/20">
               <Camera className="h-8 w-8 text-blue-400" />
             </div>
             <div className="flex-1 text-center md:text-left">
               <h3 className="text-2xl font-bold mb-2">Kamu ada di event ini?</h3>
-              <p className="text-gray-400">
+              <p className="text-slate-400">
                 Pindai wajah Anda untuk menemukan foto-foto yang menampilkan Anda secara otomatis.
               </p>
             </div>
             <button
               onClick={() => navigate('/user/scan-face')}
-              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3.5 rounded-2xl transition-colors whitespace-nowrap"
+              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3.5 rounded-xl transition-colors whitespace-nowrap"
             >
               <Camera className="h-4 w-4" />
               Pindai Wajah Saya

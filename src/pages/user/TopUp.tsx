@@ -107,10 +107,10 @@ const TopUpPage = () => {
 
   const getPackageStyle = (index: number) => {
     const styles = [
-      'border-border',
-      'border-primary/50 bg-primary/5',
-      'border-yellow-500/50 bg-yellow-500/5 ring-2 ring-yellow-500/20',
-      'border-purple-500/50 bg-purple-500/5'
+ 'border-border',
+ 'border-primary/50 bg-primary/5',
+ 'border-amber-500/50 bg-amber-500/5 ring-2 ring-amber-500/20',
+ 'border-blue-500/50 bg-blue-500/5'
     ];
     return styles[index] || styles[0];
   };
@@ -126,7 +126,7 @@ const TopUpPage = () => {
             <ArrowLeft className="h-4 w-4" />
             Kembali
           </Button>
-          <h1 className="text-3xl font-bold flex items-center gap-2">
+          <h1 className="text-2xl font-semibold tracking-tight flex items-center gap-2">
             <Star className="h-8 w-8 text-primary" />
             Isi FOTOPOIN
           </h1>
@@ -136,7 +136,7 @@ const TopUpPage = () => {
         </div>
 
         {/* Info Banner */}
-        <Card className="mb-8 bg-gradient-to-r from-primary/10 to-secondary/10 border-primary/20">
+        <Card className="mb-8 bg-white border-slate-200">
           <CardContent className="py-4">
             <div className="flex items-center gap-3">
               <Sparkles className="h-6 w-6 text-primary" />
@@ -176,7 +176,7 @@ const TopUpPage = () => {
               >
                 {index === 2 && (
                   <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                    <Badge className="bg-yellow-500 text-black">
+                    <Badge className="bg-amber-500 text-black">
                       <Sparkles className="h-3 w-3 mr-1" />
                       Populer
                     </Badge>
@@ -189,12 +189,12 @@ const TopUpPage = () => {
                 <CardContent>
                   <div className="flex items-baseline gap-1 mb-4">
                     <Star className="h-5 w-5 text-primary" />
-                    <span className="text-3xl font-bold">{pkg.points_amount}</span>
+                    <span className="text-2xl font-semibold tracking-tight">{pkg.points_amount}</span>
                     <span className="text-muted-foreground">FOTOPOIN</span>
                   </div>
                   
                   {pkg.bonus_points > 0 && (
-                    <div className="flex items-center gap-2 mb-4 text-green-600">
+                    <div className="flex items-center gap-2 mb-4 text-emerald-600">
                       <Gift className="h-4 w-4" />
                       <span className="text-sm font-medium">+{pkg.bonus_points} Bonus FOTOPOIN!</span>
                     </div>
@@ -242,7 +242,7 @@ const TopUpPage = () => {
                         <span className="font-medium">{selected.points_amount} FOTOPOIN</span>
                       </div>
                       {selected.bonus_points > 0 && (
-                        <div className="flex justify-between items-center p-3 bg-green-500/10 rounded-lg text-green-600">
+                        <div className="flex justify-between items-center p-3 bg-emerald-500/10 rounded-lg text-emerald-600">
                           <span>Bonus</span>
                           <span className="font-medium">+{selected.bonus_points} FOTOPOIN</span>
                         </div>

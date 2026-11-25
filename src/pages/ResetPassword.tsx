@@ -90,11 +90,11 @@ const ResetPassword = () => {
 
   if (success) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-secondary/5 to-background p-4">
+      <div className="min-h-screen flex items-center justify-center bg-white p-4">
         <Card className="w-full max-w-md shadow-strong">
           <CardHeader className="text-center">
-            <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-green-100 flex items-center justify-center">
-              <CheckCircle className="h-8 w-8 text-green-600" />
+            <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-emerald-100 flex items-center justify-center">
+              <CheckCircle className="h-8 w-8 text-emerald-600" />
             </div>
             <CardTitle className="text-2xl">Password Berhasil Direset!</CardTitle>
             <CardDescription className="text-base">
@@ -112,7 +112,7 @@ const ResetPassword = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-secondary/5 to-background p-4">
+    <div className="min-h-screen flex items-center justify-center bg-white p-4">
       <div className="w-full max-w-md">
         <Card className="shadow-strong">
           <CardHeader>
@@ -154,13 +154,13 @@ const ResetPassword = () => {
                 </div>
                 {password && (
                   <div className="space-y-1">
-                    <p className={`text-xs ${password.length >= 8 ? "text-green-600" : "text-muted-foreground"}`}>
+                    <p className={`text-xs ${password.length >= 8 ? "text-emerald-600" : "text-muted-foreground"}`}>
                       {password.length >= 8 ? "✓" : "○"} Minimal 8 karakter
                     </p>
-                    <p className={`text-xs ${/[A-Z]/.test(password) && /[a-z]/.test(password) ? "text-green-600" : "text-muted-foreground"}`}>
+                    <p className={`text-xs ${/[A-Z]/.test(password) && /[a-z]/.test(password) ? "text-emerald-600" : "text-muted-foreground"}`}>
                       {/[A-Z]/.test(password) && /[a-z]/.test(password) ? "✓" : "○"} Huruf besar & kecil
                     </p>
-                    <p className={`text-xs ${/\d/.test(password) ? "text-green-600" : "text-muted-foreground"}`}>
+                    <p className={`text-xs ${/\d/.test(password) ? "text-emerald-600" : "text-muted-foreground"}`}>
                       {/\d/.test(password) ? "✓" : "○"} Angka
                     </p>
                   </div>
@@ -194,7 +194,7 @@ const ResetPassword = () => {
                   </button>
                 </div>
                 {confirmPassword && (
-                  <p className={`text-xs ${password === confirmPassword ? "text-green-600" : "text-red-600"}`}>
+                  <p className={`text-xs ${password === confirmPassword ? "text-emerald-600" : "text-red-600"}`}>
                     {password === confirmPassword ? "✓ Password cocok" : "✗ Password tidak cocok"}
                   </p>
                 )}
@@ -216,7 +216,7 @@ const ResetPassword = () => {
                     Mereset Password...
                   </>
                 ) : (
-                  "Reset Password"
+ "Reset Password"
                 )}
               </Button>
             </form>

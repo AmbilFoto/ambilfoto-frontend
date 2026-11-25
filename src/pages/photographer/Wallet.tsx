@@ -165,11 +165,11 @@ const PhotographerWalletPage = () => {
 
   const getStatusBadge = (status: string) => {
     switch (status) {
-      case 'paid':     return <Badge className="bg-emerald-500 text-white"><CheckCircle2 className="h-3 w-3 mr-1" />Dibayar</Badge>;
+      case 'paid': return <Badge className="bg-emerald-500 text-white"><CheckCircle2 className="h-3 w-3 mr-1" />Dibayar</Badge>;
       case 'approved': return <Badge className="bg-sky-500 text-white"><CheckCircle2 className="h-3 w-3 mr-1" />Disetujui</Badge>;
-      case 'pending':  return <Badge variant="secondary"><Clock className="h-3 w-3 mr-1" />Menunggu</Badge>;
+      case 'pending': return <Badge variant="secondary"><Clock className="h-3 w-3 mr-1" />Menunggu</Badge>;
       case 'rejected': return <Badge variant="destructive"><Ban className="h-3 w-3 mr-1" />Ditolak</Badge>;
-      default:         return <Badge variant="outline">{status}</Badge>;
+      default: return <Badge variant="outline">{status}</Badge>;
     }
   };
 
@@ -186,7 +186,7 @@ const PhotographerWalletPage = () => {
         {/* Page Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-bold flex items-center gap-2">
+            <h1 className="text-2xl font-semibold tracking-tight flex items-center gap-2">
               <Wallet className="h-8 w-8" />
               Pendapatan Saya
             </h1>
@@ -209,11 +209,11 @@ const PhotographerWalletPage = () => {
                 <DialogDescription>Transfer saldo ke rekening bank Anda. Minimum Rp 100.000.</DialogDescription>
               </DialogHeader>
               <div className="space-y-4 py-4">
-                <div className="p-4 bg-gradient-to-br from-emerald-500/10 to-emerald-500/5 border border-emerald-500/20 rounded-lg">
+                <div className="p-4 bg-white border border-slate-200 rounded-lg">
                   <p className="text-sm text-muted-foreground flex items-center gap-2">
                     <Wallet className="h-4 w-4" /> Saldo Tersedia
                   </p>
-                  <p className="text-3xl font-bold mt-1">{formatCurrency(availableBalance)}</p>
+                  <p className="text-2xl font-semibold tracking-tight mt-1">{formatCurrency(availableBalance)}</p>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="amount" className="flex items-center gap-2">
@@ -290,7 +290,7 @@ const PhotographerWalletPage = () => {
             ))
           ) : (
             <>
-              <Card className="bg-gradient-to-br from-emerald-500/10 to-emerald-500/5 border-emerald-500/20">
+              <Card className="bg-white">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-3">
                     <div className="p-2 rounded-lg bg-emerald-500/20">

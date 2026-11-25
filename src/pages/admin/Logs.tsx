@@ -58,7 +58,7 @@ const AdminLogs = () => {
     } else if (action.includes('UPLOAD')) {
       return <Badge className="bg-blue-500">Upload</Badge>;
     } else if (action.includes('DOWNLOAD')) {
-      return <Badge className="bg-green-500">Download</Badge>;
+      return <Badge className="bg-emerald-500">Download</Badge>;
     } else if (action.includes('DELETE')) {
       return <Badge variant="destructive">Delete</Badge>;
     } else if (action.includes('ADMIN')) {
@@ -81,7 +81,7 @@ const AdminLogs = () => {
       <Header />
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold">Activity Logs</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Activity Logs</h1>
           <p className="text-muted-foreground">Monitor semua aktivitas sistem</p>
         </div>
 

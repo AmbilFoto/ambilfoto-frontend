@@ -39,8 +39,9 @@ import AdminStorage from "./pages/admin/Storage";
 import AdminRoute from "./components/AdminRoute";
 import AdminWithdrawals from "./pages/admin/Withdrawals";
 import AdminSettings from "./pages/admin/Settings";
-import UserWallet from "./pages/user/Walllet";
-import UserTopUp from "./pages/user/TopUp";
+// HIDDEN: FotoPoin wallet & top-up pages
+// import UserWallet from "./pages/user/Walllet";
+// import UserTopUp from "./pages/user/TopUp";
 import PhotographerWallet from "./pages/photographer/Wallet";
 import PaymentSuccess from "./pages/payment/PaymentSuccess";
 import PaymentPending from "./pages/payment/PaymentPending";
@@ -241,6 +242,7 @@ const App = () => (
                 </ProtectedRoute>
               } 
             />
+            {/* HIDDEN: FotoPoin wallet page
             <Route 
               path="/user/wallet" 
               element={
@@ -249,6 +251,8 @@ const App = () => (
                 </ProtectedRoute>
               } 
             />
+            */}
+            {/* HIDDEN: FotoPoin top-up page
             <Route 
               path="/user/topup" 
               element={
@@ -257,6 +261,7 @@ const App = () => (
                 </ProtectedRoute>
               } 
             />
+            */}
             
             {/* ✅ NEW ESCROW ROUTE */}
             <Route 

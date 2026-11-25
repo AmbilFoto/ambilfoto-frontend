@@ -106,7 +106,7 @@ const DeveloperKeys = () => {
         </div>
 
         {/* Info banner */}
-        <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 flex gap-3 text-sm">
+        <div className="rounded-xl border border-slate-200 bg-primary/5 p-4 flex gap-3 text-sm">
           <AlertTriangle className="h-4 w-4 text-primary shrink-0 mt-0.5" />
           <div>
             <p className="font-medium text-primary">Security Notice</p>

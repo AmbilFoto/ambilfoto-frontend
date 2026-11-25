@@ -62,17 +62,18 @@ export const PhotoCard = ({
     photo.price_display ||
     (photo.price_cash && photo.price_cash > 0
       ? `Rp ${photo.price_cash.toLocaleString("id-ID")}`
-      : photo.price_points && photo.price_points > 0
-      ? `${photo.price_points} FotoPoin`
-      : "GRATIS");
+      // HIDDEN: FotoPoin price display
+      // : photo.price_points && photo.price_points > 0
+      // ? `${photo.price_points} FotoPoin`
+      : "Beli");
 
   return (
     <Card
-      className="group overflow-hidden border-2 border-gray-200 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer bg-white"
+      className="group cursor-pointer overflow-hidden border border-slate-200 bg-white transition-colors hover:border-slate-300"
       onClick={onClick}
     >
       {/* Image Container */}
-      <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 relative overflow-hidden">
+      <div className="relative aspect-square overflow-hidden bg-slate-100">
         {authenticatedPreview ? (
           <AuthenticatedImage
             src={photo.preview_url || aiService.getPreviewUrl(photo.photo_id)}
@@ -96,13 +97,13 @@ export const PhotoCard = ({
         <div className="absolute top-2 left-2 right-2 flex items-start justify-between gap-2">
           <div className="flex flex-col gap-1">
             {photo.similarity && photo.similarity > 0 && (
-              <Badge className="bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold shadow-lg">
+              <Badge className="border-emerald-200 bg-emerald-50 text-emerald-700">
                 {Math.round((photo.similarity || 0) * 100)}% Match
               </Badge>
             )}
             {/* ✅ NEW: standalone badge so user knows this isn't an event photo */}
             {isStandalone && (
-              <Badge className="bg-blue-500/90 text-white font-medium shadow-sm text-xs">
+              <Badge className="border-blue-200 bg-blue-50 text-blue-700">
                 <MapPin className="h-3 w-3 mr-1" />
                 Standalone
               </Badge>
@@ -115,15 +116,15 @@ export const PhotoCard = ({
               size="sm"
               onClick={handleFavoriteToggle}
               className={cn(
-                "h-8 w-8 p-0 rounded-full shadow-lg backdrop-blur-sm transition-all duration-300",
+ "h-8 w-8 p-0 rounded-full shadow-sm backdrop-blur-sm transition-all duration-300",
                 photo.is_favorited
                   ? "bg-red-500 hover:bg-red-600 text-white"
-                  : "bg-white/90 hover:bg-white text-gray-700"
+                  : "bg-white/95 text-slate-700 hover:bg-white"
               )}
             >
               <Heart
                 className={cn(
-                  "h-4 w-4 transition-all",
+ "h-4 w-4 transition-all",
                   photo.is_favorited && "fill-current"
                 )}
               />
@@ -134,7 +135,7 @@ export const PhotoCard = ({
         {/* Purchase Status Badge */}
         {isPurchased && (
           <div className="absolute top-2 left-2">
-            <Badge className="bg-gradient-to-r from-blue-500 to-blue-600 text-white font-bold shadow-lg">
+            <Badge className="border-blue-200 bg-blue-50 text-blue-700">
               <Download className="h-3 w-3 mr-1" />
               Dimiliki
             </Badge>
@@ -184,21 +185,19 @@ export const PhotoCard = ({
       </div>
 
       {/* Action Section */}
-      <div className="p-3 bg-white border-t-2 border-gray-100">
+      <div className="border-t border-slate-100 bg-white p-3">
         <Button
           onClick={handleAction}
           disabled={isDownloading}
           className={cn(
-            "w-full font-bold shadow-md hover:shadow-lg transition-all",
-            cta === "BUY" &&
-              "bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600",
-            (cta === "DOWNLOAD" || cta === "FREE_DOWNLOAD") &&
-              "bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700"
+ "w-full font-medium transition-colors",
+            cta === "BUY" && "bg-amber-400 text-amber-950 hover:bg-amber-300",
+            (cta === "DOWNLOAD" || cta === "FREE_DOWNLOAD") && "bg-blue-600 hover:bg-blue-700"
           )}
         >
           {isDownloading ? (
             <span className="flex items-center gap-2">
-              <div className="h-4 w-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <div className="h-4 w-4 border border-white/30 border-t-white rounded-full animate-spin" />
               Mengunduh...
             </span>
           ) : (

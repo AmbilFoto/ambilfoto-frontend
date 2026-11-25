@@ -87,7 +87,7 @@ const METHOD_STYLES: Record<HttpMethod, { bg: string; text: string; border: stri
   GET:    { bg: "bg-emerald-500/10", text: "text-emerald-500", border: "border-emerald-500/30" },
   POST:   { bg: "bg-blue-500/10",    text: "text-blue-500",    border: "border-blue-500/30"    },
   PUT:    { bg: "bg-amber-500/10",   text: "text-amber-500",   border: "border-amber-500/30"   },
-  PATCH:  { bg: "bg-violet-500/10",  text: "text-violet-500",  border: "border-violet-500/30"  },
+  PATCH:  { bg: "bg-blue-500/10",  text: "text-blue-500",  border: "border-blue-500/30"  },
   DELETE: { bg: "bg-red-500/10",     text: "text-red-500",     border: "border-red-500/30"     },
 };
 
@@ -156,7 +156,7 @@ const syntaxHighlight = (json: string) =>
         let cls = "text-amber-300";
         if (/^"/.test(match)) {
           cls = /:$/.test(match) ? "text-sky-300" : "text-emerald-300";
-        } else if (/true|false/.test(match)) cls = "text-purple-300";
+        } else if (/true|false/.test(match)) cls = "text-blue-300";
         else if (/null/.test(match)) cls = "text-rose-400";
         return `<span class="${cls}">${match}</span>`;
       }
@@ -834,7 +834,7 @@ const DeveloperPlayground = () => {
                       <Textarea
                         value={body}
                         onChange={(e) => setBody(e.target.value)}
-                        placeholder={'{\n  "key": "value"\n}'}
+                        placeholder={'{\n "key": "value"\n}'}
                         className="font-mono text-xs min-h-48 resize-y leading-relaxed"
                         spellCheck={false}
                       />
@@ -904,7 +904,7 @@ const DeveloperPlayground = () => {
                 {/* Empty state */}
                 {!loading && !response && (
                   <div className="flex flex-col items-center justify-center py-16 sm:py-24 gap-3 text-muted-foreground">
-                    <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-muted/50 flex items-center justify-center">
+                    <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-xl bg-muted/50 flex items-center justify-center">
                       <Terminal className="h-7 w-7 sm:h-8 sm:w-8 opacity-30" />
                     </div>
                     <p className="text-sm font-medium">Respons akan muncul di sini</p>
@@ -1007,16 +1007,16 @@ const DeveloperPlayground = () => {
                   <pre className="p-3 sm:p-4 text-[10px] sm:text-[11px] font-mono text-zinc-300 overflow-auto whitespace-pre-wrap break-all leading-relaxed max-h-48">
                     <span className="text-emerald-400">curl</span>{" "}
                     <span className="text-sky-300">-X {method}</span>{" \\\n"}
-                    {"  "}<span className="text-amber-300">"{buildUrl()}"</span>{" \\\n"}
-                    {"  "}<span className="text-zinc-400">-H</span>{" "}
+                    {" "}<span className="text-amber-300">"{buildUrl()}"</span>{" \\\n"}
+                    {" "}<span className="text-zinc-400">-H</span>{" "}
                     <span className="text-emerald-300">"X-API-Key: {rawKey.trim() ? (rawKeyVisible ? rawKey.trim() : rawKey.trim().slice(0, 12) + "••••••••") : "YOUR_API_KEY"}"</span>
                     {headers.filter((h) => h.enabled && h.key.trim() && h.key !== "Content-Type").map((h) => (
-                      <span key={h.id}>{" \\\n  "}<span className="text-zinc-400">-H</span>{" "}<span className="text-emerald-300">"{h.key}: {h.value}"</span></span>
+                      <span key={h.id}>{" \\\n "}<span className="text-zinc-400">-H</span>{" "}<span className="text-emerald-300">"{h.key}: {h.value}"</span></span>
                     ))}
                     {isMultipart
-                      ? <span>{" \\\n  "}<span className="text-zinc-400">-F</span>{" "}<span className="text-purple-300">"file=@/path/to/photo.jpg"</span>{" \\\n  "}<span className="text-zinc-400">-F</span>{" "}<span className="text-purple-300">"title=My Photo"</span></span>
+                      ? <span>{" \\\n "}<span className="text-zinc-400">-F</span>{" "}<span className="text-blue-300">"file=@/path/to/photo.jpg"</span>{" \\\n "}<span className="text-zinc-400">-F</span>{" "}<span className="text-blue-300">"title=My Photo"</span></span>
                       : ["POST", "PUT", "PATCH"].includes(method) && body.trim()
-                        ? <span>{" \\\n  "}<span className="text-zinc-400">-H</span>{" "}<span className="text-emerald-300">"Content-Type: application/json"</span>{" \\\n  "}<span className="text-zinc-400">-d</span>{" "}<span className="text-purple-300">'{body.replace(/\n/g, " ").replace(/'/g, "\\'")}'</span></span>
+                        ? <span>{" \\\n "}<span className="text-zinc-400">-H</span>{" "}<span className="text-emerald-300">"Content-Type: application/json"</span>{" \\\n "}<span className="text-zinc-400">-d</span>{" "}<span className="text-blue-300">'{body.replace(/\n/g, " ").replace(/'/g, "\\'")}'</span></span>
                         : null
                     }
                   </pre>

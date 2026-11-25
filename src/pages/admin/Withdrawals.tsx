@@ -57,7 +57,7 @@ const DeadlineAlertIcon = ({ state }: { state: AlertState }) => {
     : 'animate-pulse-fast';
 
   const colorClass = state === 'warning'
-    ? 'text-yellow-500'
+    ? 'text-amber-500'
     : 'text-red-500';
 
   const sizeClass = state === 'warning' ? 'h-5 w-5' : 'h-6 w-6';
@@ -200,14 +200,14 @@ const AdminWithdrawals = () => {
 
   const getStatusBadge = (status: string) => {
     const statusConfig = {
-      paid: { className: "bg-green-500 hover:bg-green-600 text-white", label: "Sudah Dibayar" },
+      paid: { className: "bg-emerald-500 hover:bg-emerald-600 text-white", label: "Sudah Dibayar" },
       approved: { className: "bg-blue-500 hover:bg-blue-600 text-white", label: "Disetujui" },
-      pending: { className: "bg-yellow-500 hover:bg-yellow-600 text-white", label: "Menunggu" },
+      pending: { className: "bg-amber-500 hover:bg-amber-600 text-white", label: "Menunggu" },
       rejected: { className: "bg-red-500 hover:bg-red-600 text-white", label: "Ditolak" },
     };
 
     const config = statusConfig[status as keyof typeof statusConfig] || {
-      className: "bg-gray-500 text-white",
+      className: "bg-slate-500 text-white",
       label: status
     };
 
@@ -216,11 +216,11 @@ const AdminWithdrawals = () => {
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'paid': return <CheckCircle2 className="h-5 w-5 text-green-500" />;
+      case 'paid': return <CheckCircle2 className="h-5 w-5 text-emerald-500" />;
       case 'approved': return <FileCheck className="h-5 w-5 text-blue-500" />;
-      case 'pending': return <Clock className="h-5 w-5 text-yellow-500" />;
+      case 'pending': return <Clock className="h-5 w-5 text-amber-500" />;
       case 'rejected': return <Ban className="h-5 w-5 text-red-500" />;
-      default: return <AlertCircle className="h-5 w-5 text-gray-500" />;
+      default: return <AlertCircle className="h-5 w-5 text-slate-500" />;
     }
   };
 
@@ -264,7 +264,7 @@ const AdminWithdrawals = () => {
       <main className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2 flex items-center gap-3">
+          <h1 className="text-2xl font-semibold tracking-tight mb-2 flex items-center gap-3">
             <div className="p-2 bg-primary/10 rounded-lg">
               <Send className="h-7 w-7 text-primary" />
             </div>
@@ -281,7 +281,7 @@ const AdminWithdrawals = () => {
             <AlertTriangle className="h-5 w-5 text-red-500" />
             <AlertDescription className="ml-2">
               <span className="font-bold text-red-700 dark:text-red-400">
-                ⚠️ {deadlineStats.criticalCount} withdrawal request{deadlineStats.criticalCount > 1 ? 's are' : ' is'} at or past deadline (≥7 days)
+                ⚠ {deadlineStats.criticalCount} withdrawal request{deadlineStats.criticalCount > 1 ? 's are' : ' is'} at or past deadline (≥7 days)
               </span>
               <p className="text-sm text-red-600 dark:text-red-500 mt-1">
                 Segera proses untuk menghindari keterlambatan payout
@@ -292,10 +292,10 @@ const AdminWithdrawals = () => {
 
         {/* Warning Banner */}
         {deadlineStats.warningCount > 0 && deadlineStats.criticalCount === 0 && (
-          <Alert className="mb-6 border-yellow-500 bg-yellow-50 dark:bg-yellow-950/20">
-            <AlertTriangle className="h-5 w-5 text-yellow-500" />
+          <Alert className="mb-6 border-amber-500 bg-amber-50 dark:bg-amber-950/20">
+            <AlertTriangle className="h-5 w-5 text-amber-500" />
             <AlertDescription className="ml-2">
-              <span className="font-bold text-yellow-700 dark:text-yellow-400">
+              <span className="font-bold text-amber-700 dark:text-amber-400">
                 {deadlineStats.warningCount} withdrawal request{deadlineStats.warningCount > 1 ? 's are' : ' is'} approaching deadline (5-7 days)
               </span>
             </AlertDescription>
@@ -305,24 +305,24 @@ const AdminWithdrawals = () => {
         {/* Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
           {/* Total Requests */}
-          <Card className="hover:shadow-md transition-shadow border-l-4 border-l-primary">
+          <Card className="hover:border-slate-300 transition-shadow border-l-4 border-l-primary">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between mb-3">
                 <div className="p-2 bg-primary/10 rounded-lg">
                   <TrendingUp className="h-5 w-5 text-primary" />
                 </div>
               </div>
-              <p className="text-3xl font-bold mb-1">{displaySummary.total_requests}</p>
+              <p className="text-2xl font-semibold tracking-tight mb-1">{displaySummary.total_requests}</p>
               <p className="text-sm text-muted-foreground">Total Permintaan</p>
             </CardContent>
           </Card>
 
           {/* Pending */}
-          <Card className="hover:shadow-md transition-shadow border-l-4 border-l-yellow-500">
+          <Card className="hover:border-slate-300 transition-shadow border-l-4 border-l-yellow-500">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between mb-3">
-                <div className="p-2 bg-yellow-100 dark:bg-yellow-900/20 rounded-lg">
-                  <Clock className="h-5 w-5 text-yellow-600" />
+                <div className="p-2 bg-amber-100 dark:bg-amber-900/20 rounded-lg">
+                  <Clock className="h-5 w-5 text-amber-600" />
                 </div>
                 {deadlineStats.totalAlerts > 0 && (
                   <Badge className="bg-red-500 text-white animate-pulse-fast">
@@ -330,29 +330,29 @@ const AdminWithdrawals = () => {
                   </Badge>
                 )}
               </div>
-              <p className="text-3xl font-bold text-yellow-600 mb-1">
+              <p className="text-2xl font-semibold tracking-tight text-amber-600 mb-1">
                 {displaySummary.pending_count}
               </p>
               <p className="text-sm text-muted-foreground mb-2">Menunggu Persetujuan</p>
-              <p className="text-sm font-semibold text-yellow-600">
+              <p className="text-sm font-semibold text-amber-600">
                 {formatCurrency(displaySummary.pending_amount)}
               </p>
             </CardContent>
           </Card>
 
           {/* Paid */}
-          <Card className="hover:shadow-md transition-shadow border-l-4 border-l-green-500">
+          <Card className="hover:border-slate-300 transition-shadow border-l-4 border-l-green-500">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between mb-3">
-                <div className="p-2 bg-green-100 dark:bg-green-900/20 rounded-lg">
-                  <CheckCircle2 className="h-5 w-5 text-green-600" />
+                <div className="p-2 bg-emerald-100 dark:bg-emerald-900/20 rounded-lg">
+                  <CheckCircle2 className="h-5 w-5 text-emerald-600" />
                 </div>
               </div>
-              <p className="text-3xl font-bold text-green-600 mb-1">
+              <p className="text-2xl font-semibold tracking-tight text-emerald-600 mb-1">
                 {displaySummary.paid_count}
               </p>
               <p className="text-sm text-muted-foreground mb-2">Sudah Dibayar</p>
-              <p className="text-sm font-semibold text-green-600">
+              <p className="text-sm font-semibold text-emerald-600">
                 {formatCurrency(displaySummary.paid_amount)}
               </p>
             </CardContent>
@@ -405,9 +405,9 @@ const AdminWithdrawals = () => {
                   return (
                     <div 
                       key={wd.id} 
-                      className={`p-5 rounded-lg border hover:border-primary/50 transition-all hover:shadow-md ${
+                      className={`p-5 rounded-lg border hover:border-primary/50 transition-all hover:border-slate-300 ${
                         alertInfo?.state === 'critical' ? 'border-red-300 bg-red-50/30 dark:bg-red-950/10' :
-                        alertInfo?.state === 'warning' ? 'border-yellow-300 bg-yellow-50/30 dark:bg-yellow-950/10' : ''
+                        alertInfo?.state === 'warning' ? 'border-amber-300 bg-white dark:bg-amber-950/10' : ''
                       }`}
                     >
                       <div className="flex justify-between items-start mb-4">
@@ -432,7 +432,7 @@ const AdminWithdrawals = () => {
                                 className={`text-xs ${
                                   alertInfo.state === 'critical' 
                                     ? 'border-red-500 text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-950/20' 
-                                    : 'border-yellow-500 text-yellow-700 dark:text-yellow-400 bg-yellow-50 dark:bg-yellow-950/20'
+                                    : 'border-amber-500 text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/20'
                                 }`}
                               >
                                 {alertInfo.state === 'critical' 
@@ -487,7 +487,7 @@ const AdminWithdrawals = () => {
                           <>
                             <Button 
                               size="sm" 
-                              className="bg-green-600 hover:bg-green-700"
+                              className="bg-emerald-600 hover:bg-emerald-700"
                               onClick={() => {
                                 setSelectedRequest(wd);
                                 setActionType('approve');
@@ -587,9 +587,9 @@ const AdminWithdrawals = () => {
                 onClick={handleProcess}
                 disabled={isProcessing || (actionType === 'reject' && !adminNote.trim())}
                 className={
-                  actionType === 'approve' ? 'bg-green-600 hover:bg-green-700' :
+                  actionType === 'approve' ? 'bg-emerald-600 hover:bg-emerald-700' :
                   actionType === 'reject' ? 'bg-red-600 hover:bg-red-700' :
-                  'bg-blue-600 hover:bg-blue-700'
+ 'bg-blue-600 hover:bg-blue-700'
                 }
               >
                 {isProcessing ? (
@@ -598,7 +598,7 @@ const AdminWithdrawals = () => {
                     Memproses...
                   </>
                 ) : (
-                  'Konfirmasi'
+ 'Konfirmasi'
                 )}
               </Button>
             </DialogFooter>

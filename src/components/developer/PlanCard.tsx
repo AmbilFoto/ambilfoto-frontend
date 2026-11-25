@@ -35,7 +35,7 @@ const SUPPORT_ICON: Record<string, typeof Mail> = {
   email: Mail,
   whatsapp_email: MessageCircle,
   email_wa: MessageCircle,
-  "24_7_call": Phone,
+ "24_7_call": Phone,
   call_center: Phone,
   none: Ban,
 };
@@ -44,7 +44,7 @@ const SUPPORT_LABEL: Record<string, string> = {
   email: "Email Support",
   whatsapp_email: "Email & WhatsApp",
   email_wa: "Email & WhatsApp",
-  "24_7_call": "24/7 Call Center",
+ "24_7_call": "24/7 Call Center",
   call_center: "24/7 Call Center",
   none: "Tidak Ada",
 };
@@ -142,7 +142,7 @@ export const PlanCard = ({
 
   return (
     <div
-      className={`relative flex flex-col h-full rounded-2xl border bg-white shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 overflow-hidden ${
+      className={`relative flex flex-col h-full rounded-xl border bg-white shadow-sm transition-all duration-200 hover:border-slate-300 hover:-translate-y-0.5 overflow-hidden ${
         isPopular ? "border-blue-400 ring-2 ring-blue-100" : "border-slate-200"
       }`}
     >
@@ -236,7 +236,7 @@ export const PlanCard = ({
             isCustom
               ? "bg-slate-800 hover:bg-slate-900 text-white"
               : isPopular
-                ? "bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-200"
+                ? "bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-200"
                 : "bg-slate-100 hover:bg-slate-200 text-slate-800"
           }`}
         >

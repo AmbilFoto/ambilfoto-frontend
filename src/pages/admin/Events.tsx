@@ -96,7 +96,7 @@ const AdminEvents = () => {
       <Header />
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold">Event Management</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Event Management</h1>
           <p className="text-muted-foreground">Kelola semua event fotografer</p>
         </div>
 

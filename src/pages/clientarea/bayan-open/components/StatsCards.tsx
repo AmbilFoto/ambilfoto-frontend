@@ -63,8 +63,8 @@ export function StatsCards({ data, isLoading, error, onRetry }: StatsCardsProps)
       todayLabel: 'faces hari ini',
       todayValue: data.today.faces_added,
       icon: ScanFace,
-      iconBg: 'bg-violet-50',
-      iconColor: 'text-violet-600',
+      iconBg: 'bg-blue-50',
+      iconColor: 'text-blue-600',
     },
     {
       label: 'Total foto di Galeri',

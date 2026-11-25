@@ -244,7 +244,7 @@ const ContactUs = () => {
       {/* ══ HERO ══════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-white border-b border-slate-100 pt-16 pb-12 md:pt-28 md:pb-20">
         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
-        <div className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-blue-50/50 blur-3xl pointer-events-none" />
+        <div className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-white blur-3xl pointer-events-none" />
         <div className="absolute -bottom-20 -right-20 w-[400px] h-[400px] rounded-full bg-amber-50/40 blur-3xl pointer-events-none" />
 
         <div className="container max-w-2xl mx-auto px-4 sm:px-6 text-center relative">
@@ -273,7 +273,7 @@ const ContactUs = () => {
                 <div key={i} className={`cinfo-card contact-card ${c.accent}`} onClick={() => window.open(c.action,"_blank")}>
                   {/* Mobile: horizontal layout */}
                   <div className="flex sm:flex-col items-center sm:items-center gap-4 sm:gap-0 text-left sm:text-center">
-                    <div className={`w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-2xl ${c.iconBg} flex items-center justify-center sm:mx-auto sm:mb-4`}>
+                    <div className={`w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl ${c.iconBg} flex items-center justify-center sm:mx-auto sm:mb-4`}>
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <div>
@@ -295,7 +295,7 @@ const ContactUs = () => {
           <div className="form-sidebar-grid grid lg:grid-cols-[1fr_340px] gap-6 md:gap-8 items-start">
 
             {/* Form */}
-            <div className="form-wrap bg-white border border-slate-100 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-sm">
+            <div className="form-wrap bg-white border border-slate-100 rounded-xl sm:rounded-xl p-5 sm:p-8 shadow-sm">
               <div className="mb-6 sm:mb-8">
                 <div className="section-pill bg-blue-50 text-blue-700 border border-blue-100 mb-3">✉️ Kirim Pesan</div>
                 <h2 className="heading text-xl sm:text-2xl text-slate-900 mb-1">Isi Form Berikut</h2>
@@ -418,7 +418,7 @@ const ContactUs = () => {
             <h2 className="heading text-2xl sm:text-3xl text-slate-900 mb-2">Kantor Pusat</h2>
             <p className="text-slate-500 text-sm">Mampir langsung? Kabarin dulu biar kita siapin kopi! ☕</p>
           </div>
-          <div className="map-wrap bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-100 shadow-xl shadow-slate-100">
+          <div className="map-wrap bg-white rounded-xl sm:rounded-xl overflow-hidden border border-slate-100 shadow-sm shadow-slate-100">
             <div className="relative" style={{ paddingBottom: "min(56.25%, 280px)" }}>
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126920.23949154248!2d106.68942984335937!3d-6.229386799999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x5371bf0fdad786a2!2sJakarta%2C%20Indonesia!5e0!3m2!1sen!2sid"
@@ -450,7 +450,7 @@ const ContactUs = () => {
       {/* ══ CTA ═══════════════════════════════════════════════ */}
       <section className="cta-wrap py-10 md:py-20 bg-white">
         <div className="container max-w-2xl mx-auto px-4 sm:px-6">
-          <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-8 sm:p-12 shadow-2xl shadow-blue-100"
+          <div className="relative overflow-hidden rounded-xl sm:rounded-xl p-8 sm:p-12 shadow-sm shadow-blue-100"
             style={{ background:"linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%)" }}>
             <div className="absolute inset-0 opacity-10 pointer-events-none"
               style={{ backgroundImage:"radial-gradient(circle, white 1px, transparent 1px)", backgroundSize:"32px 32px" }} />
@@ -467,7 +467,7 @@ const ContactUs = () => {
               <div className="cta-buttons cta-el flex flex-col sm:flex-row gap-3 justify-center">
                 <button
                   onClick={() => window.open("https://wa.me/628219822233","_blank")}
-                  className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-xl bg-white text-blue-700 font-bold text-sm hover:bg-blue-50 active:bg-blue-100 shadow-lg transition-all hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-xl bg-white text-blue-700 font-bold text-sm hover:bg-blue-50 active:bg-blue-100 shadow-sm transition-all hover:-translate-y-0.5"
                 >
                   <MessageSquare className="w-4 h-4" /> Chat Sekarang
                 </button>

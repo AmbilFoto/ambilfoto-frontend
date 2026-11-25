@@ -79,7 +79,7 @@ const AdminDownloads = () => {
       <Header />
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold">Download & Transaksi</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Download & Transaksi</h1>
           <p className="text-muted-foreground">Monitor semua transaksi download foto</p>
         </div>
 

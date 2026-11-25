@@ -259,7 +259,7 @@ const Profile = () => {
                       {user?.role || 'pengguna'}
                     </Badge>
                     {user?.is_verified ? (
-                      <Badge variant="default" className="bg-green-500">
+                      <Badge variant="default" className="bg-emerald-500">
                         <CheckCircle className="h-3 w-3 mr-1" />
                         Terverifikasi
                       </Badge>
@@ -300,7 +300,7 @@ const Profile = () => {
               <TabsTrigger value="profile">Profil</TabsTrigger>
               <TabsTrigger value="password">Password</TabsTrigger>
               <TabsTrigger value="face">Face ID</TabsTrigger>
-             {/*  <TabsTrigger value="danger">Akun</TabsTrigger>*/}
+             {/* <TabsTrigger value="danger">Akun</TabsTrigger>*/}
             </TabsList>
             
             {/* Tab Profil */}
@@ -550,7 +550,7 @@ const Profile = () => {
                             {isDeletingAccount ? (
                               <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Menghapus...</>
                             ) : (
-                              'Hapus Akun'
+ 'Hapus Akun'
                             )}
                           </AlertDialogAction>
                         </AlertDialogFooter>

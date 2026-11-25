@@ -226,12 +226,12 @@ const About = () => {
   ];
 
   const achievements = [
-    "Teknologi Face Recognition Akurasi 95%+",
-    "Partnership dengan 500+ Event Organizer Terkemuka",
-    "Pemrosesan Foto Real-time dalam Hitungan Detik",
-    "Keamanan Data Berstandar Internasional AES-256",
-    "Customer Support Responsif 7 Hari Seminggu",
-    "Interface User-Friendly di Semua Device",
+ "Teknologi Face Recognition Akurasi 95%+",
+ "Partnership dengan 500+ Event Organizer Terkemuka",
+ "Pemrosesan Foto Real-time dalam Hitungan Detik",
+ "Keamanan Data Berstandar Internasional AES-256",
+ "Customer Support Responsif 7 Hari Seminggu",
+ "Interface User-Friendly di Semua Device",
   ];
 
   const tech = [
@@ -317,9 +317,9 @@ const About = () => {
 
             <div className="rv rv-r flex justify-center">
               <div className="relative">
-                <div className="absolute -inset-3 rounded-3xl pointer-events-none"
+                <div className="absolute -inset-3 rounded-xl pointer-events-none"
                   style={{ background: "radial-gradient(ellipse, rgba(219,234,254,0.6) 0%, rgba(254,243,199,0.4) 100%)", filter: "blur(24px)" }} />
-                <div className="relative rounded-3xl overflow-hidden shadow-xl shadow-slate-200/60 border-4 border-white flt">
+                <div className="relative rounded-xl overflow-hidden shadow-sm shadow-slate-200/60 border-4 border-white flt">
                   <img src="https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg"
                     alt="Team" className="w-full max-w-sm aspect-square object-cover" />
                 </div>
@@ -390,12 +390,12 @@ const About = () => {
 
             <div className="rv rv-s">
               <div className="relative">
-                <div className="absolute -inset-3 rounded-3xl pointer-events-none"
+                <div className="absolute -inset-3 rounded-xl pointer-events-none"
                   style={{ background: "radial-gradient(ellipse, rgba(254,243,199,0.5) 0%, rgba(219,234,254,0.4) 100%)", filter: "blur(24px)" }} />
-                <div className="relative rounded-3xl overflow-hidden shadow-xl shadow-slate-200/60 border-4 border-white">
+                <div className="relative rounded-xl overflow-hidden shadow-sm shadow-slate-200/60 border-4 border-white">
                   <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg"
                     alt="Technology" className="w-full aspect-square object-cover" />
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur rounded-xl px-3 py-2 shadow-lg">
+                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur rounded-xl px-3 py-2 shadow-sm">
                     <p className="text-xs text-slate-500 font-medium">Pengguna puas</p>
                     <p className="text-2xl font-black text-amber-500">98%</p>
                   </div>
@@ -448,7 +448,7 @@ const About = () => {
       {/* ══ CTA ═════════════════════════════════════════════ */}
       <section className="py-20 bg-white border-t border-slate-100">
         <div className="container max-w-2xl mx-auto px-6 text-center">
-          <div className="rv rv-s relative overflow-hidden rounded-3xl p-12 md:p-16 shadow-2xl shadow-blue-100"
+          <div className="rv rv-s relative overflow-hidden rounded-xl p-12 md:p-16 shadow-sm shadow-blue-100"
             style={{ background: "linear-gradient(135deg,#1d4ed8 0%,#1e40af 100%)" }}>
             <div className="absolute inset-0 opacity-10 pointer-events-none"
               style={{ backgroundImage: "radial-gradient(circle,white 1px,transparent 1px)", backgroundSize: "28px 28px" }} />
@@ -462,7 +462,7 @@ const About = () => {
               </p>
               <div className="flex gap-3 justify-center flex-wrap">
                 {/*<Link to="/register">
-                  <button className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-blue-700 font-bold text-sm hover:bg-blue-50 shadow-lg transition-all hover:-translate-y-0.5">
+                  <button className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-blue-700 font-bold text-sm hover:bg-blue-50 shadow-sm transition-all hover:-translate-y-0.5">
                     <Camera className="w-4 h-4" /> Mulai Sekarang
                   </button>
                 </Link>*/}

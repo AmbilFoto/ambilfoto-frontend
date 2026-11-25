@@ -17,36 +17,45 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    /* Blue primary for tech/trust */
-    --primary: 217 91% 60%;
+    /* Blue carries actions; yellow is a sparing accent; everything else is neutral */
+    --primary: 221 83% 53%;
     --primary-foreground: 0 0% 100%;
-    --primary-dark: 221 83% 53%;
-    --primary-light: 213 97% 87%;
+    --primary-dark: 224 76% 48%;
+    --primary-light: 214 95% 93%;
 
-    /* Green secondary for success */
-    --secondary: 142 71% 45%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 210 40% 97%;
+    --muted-foreground: 215 16% 45%;
 
-    --accent: 142 71% 45%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 217 91% 60%;
+    --ring: 221 83% 53%;
 
-    --radius: 0.75rem;
+    --radius: 0.625rem;
 
     /* Custom design tokens */
     --hero-gradient: linear-gradient(135deg, hsl(217, 91%, 60%), hsl(142, 71%, 45%));
     --shadow-soft: 0 4px 20px -4px hsl(217 91% 60% / 0.15);
     --shadow-strong: 0 10px 40px -10px hsl(217 91% 60% / 0.3);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Dashboard palette: white canvas, blue for action, yellow as a single accent */
+    --brand-blue: 217 91% 60%;
+    --brand-blue-ink: 221 83% 45%;
+    --brand-yellow: 43 96% 56%;
+    --brand-yellow-soft: 48 100% 96%;
+    --dash-canvas: 0 0% 100%;
+    --dash-ink: 222 47% 11%;
+    --dash-muted: 215 16% 47%;
+    --dash-line: 214 32% 91%;
   }
 
   .dark {
@@ -59,26 +68,26 @@ All colors MUST be HSL.
     --popover: 217 33% 17%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 217 91% 60%;
+    --primary: 221 83% 53%;
     --primary-foreground: 0 0% 100%;
-    --primary-dark: 221 83% 53%;
-    --primary-light: 213 97% 87%;
+    --primary-dark: 224 76% 48%;
+    --primary-light: 214 95% 93%;
 
-    --secondary: 142 71% 45%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 217 33% 22%;
+    --secondary-foreground: 210 40% 98%;
 
     --muted: 217 33% 17%;
     --muted-foreground: 215 20% 65%;
 
-    --accent: 142 71% 45%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 217 33% 22%;
+    --accent-foreground: 210 40% 98%;
 
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 217 33% 17%;
     --input: 217 33% 17%;
-    --ring: 217 91% 60%;
+    --ring: 221 83% 53%;
 
     --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
     --shadow-strong: 0 10px 40px -10px hsl(0 0% 0% / 0.5);
@@ -94,12 +103,53 @@ All colors MUST be HSL.
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
+
+  h1, h2, h3 {
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  /* Shared dashboard primitives — quiet borders, no gradients, no heavy shadows */
+  .dash-card {
+    @apply rounded-xl border border-slate-200 bg-white;
+  }
+
+  .dash-card-pad {
+    @apply rounded-xl border border-slate-200 bg-white p-5 md:p-6;
+  }
+
+  .dash-label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500;
+  }
+
+  .dash-metric {
+    @apply text-[26px] font-semibold leading-none tracking-tight text-slate-900;
+  }
+
+  .dash-section-title {
+    @apply text-base font-semibold tracking-tight text-slate-900;
+  }
+
+  .dash-muted {
+    @apply text-[13px] text-slate-500;
+  }
+
+  .dash-row-link {
+    @apply flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900;
+  }
 }
 
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent;
     background-image: var(--hero-gradient);
+  }
+
+  .accent-underline {
+    background-image: linear-gradient(transparent 62%, hsl(var(--brand-yellow) / 0.55) 62%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
   }
   
   .shadow-soft {

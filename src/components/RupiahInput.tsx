@@ -91,7 +91,7 @@ const RupiahInput = ({
           placeholder={isFocused ? placeholder : `Rp ${parseInt(placeholder || "0").toLocaleString("id-ID")}`}
           disabled={disabled}
           className={cn(
-            "transition-all",
+ "transition-all",
             isFocused && value > 0 && "pl-9"
           )}
         />
@@ -109,7 +109,7 @@ const RupiahInput = ({
 
       {/* Label gratis */}
       {!isFocused && value === 0 && (
-        <p className="text-xs text-green-600 font-medium">✓ Gratis (download bebas)</p>
+        <p className="text-xs text-emerald-600 font-medium">✓ Gratis (download bebas)</p>
       )}
     </div>
   );

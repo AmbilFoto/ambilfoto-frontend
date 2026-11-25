@@ -128,7 +128,7 @@ const AdminChatRoom = () => {
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
         <div className="container max-w-3xl mx-auto px-4 py-3">
           <div className="flex items-center gap-3">
-            {/* ✅ Back ke admin chat management, bukan /user/chat */}
+            {/* Back ke admin chat management, bukan /user/chat */}
             <Button
               variant="ghost"
               size="icon"
@@ -246,12 +246,12 @@ const AdminChatRoom = () => {
                 <span
                   key={p.user_id}
                   className={cn(
-                    "inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium",
+ "inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium",
                     p.role === "admin"
                       ? "bg-destructive/10 text-destructive"
                       : p.role === "photographer"
                       ? "bg-blue-100 text-blue-700"
-                      : "bg-gray-100 text-gray-700"
+                      : "bg-slate-100 text-slate-700"
                   )}
                 >
                   {p.full_name}
@@ -276,7 +276,7 @@ const AdminChatRoom = () => {
                 >
                   <Skeleton
                     className={cn(
-                      "h-12 rounded-2xl",
+ "h-12 rounded-xl",
                       i % 2 === 0 ? "w-48" : "w-32"
                     )}
                   />
@@ -318,7 +318,7 @@ const AdminChatRoom = () => {
                   <div
                     key={msg.id}
                     className={cn(
-                      "flex items-end gap-2",
+ "flex items-end gap-2",
                       isOwn ? "justify-end" : "justify-start"
                     )}
                   >
@@ -330,7 +330,7 @@ const AdminChatRoom = () => {
                             <AvatarImage src={msg.sender_photo} />
                             <AvatarFallback
                               className={cn(
-                                "text-xs",
+ "text-xs",
                                 isAdmin
                                   ? "bg-destructive/10 text-destructive"
                                   : "bg-primary/10 text-primary"
@@ -348,7 +348,7 @@ const AdminChatRoom = () => {
                       {showAvatar && !isOwn && (
                         <p
                           className={cn(
-                            "text-[10px] font-medium mb-0.5 ml-1",
+ "text-[10px] font-medium mb-0.5 ml-1",
                             isAdmin ? "text-destructive" : "text-muted-foreground"
                           )}
                         >
@@ -361,7 +361,7 @@ const AdminChatRoom = () => {
                       {/* Bubble */}
                       <div
                         className={cn(
-                          "px-4 py-2 rounded-2xl",
+ "px-4 py-2 rounded-xl",
                           isOwn
                             ? "bg-destructive text-destructive-foreground rounded-br-md"
                             : isAdmin
@@ -374,7 +374,7 @@ const AdminChatRoom = () => {
                         </p>
                         <p
                           className={cn(
-                            "text-[10px] mt-1",
+ "text-[10px] mt-1",
                             isOwn
                               ? "text-destructive-foreground/70"
                               : "text-muted-foreground"

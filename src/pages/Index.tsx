@@ -49,10 +49,10 @@ function EventCard({
 }) {
   const content = (
     <div
-      className={`group relative rounded-3xl overflow-hidden border transition-all duration-300 ${
+      className={`group relative rounded-xl overflow-hidden border transition-all duration-300 ${
         disabled
           ? "border-slate-100 bg-slate-50 cursor-not-allowed"
-          : "border-slate-100 bg-white hover:border-blue-200 hover:shadow-xl cursor-pointer"
+          : "border-slate-100 bg-white hover:border-blue-200 hover:shadow-sm cursor-pointer"
       }`}
     >
       <div
@@ -91,19 +91,19 @@ function EventCard({
 }
 
 /* ────────────────────────── PHOTOGRAPHER CARD ──────────────── */
-const PGR_GRADS = ["from-blue-500 to-blue-700", "from-violet-500 to-purple-700", "from-rose-500 to-pink-700", "from-emerald-500 to-teal-700"];
+const PGR_GRADS = ["from-blue-500 to-blue-700", "from-blue-500 to-blue-700", "from-rose-500 to-pink-700", "from-emerald-500 to-teal-700"];
 const PGR_INIT  = ["BS", "SW", "AP", "RM"];
 
 function PhotographerCard({ name, specialty, photos, sales, rating, idx }: {
   name: string; specialty: string; photos: number; sales: string; rating: number; idx: number;
 }) {
   return (
-    <div className="rounded-2xl overflow-hidden border border-slate-100 hover:border-slate-200 hover:shadow-lg transition-all duration-300 bg-white cursor-pointer">
+    <div className="rounded-xl overflow-hidden border border-slate-100 hover:border-slate-200 hover:border-slate-300 transition-all duration-300 bg-white cursor-pointer">
       <div className={`relative bg-gradient-to-br ${PGR_GRADS[idx % PGR_GRADS.length]} flex items-center justify-center`} style={{ aspectRatio: "3/2" }}>
         <div className="absolute inset-0 opacity-20" style={{
           backgroundImage: "radial-gradient(circle at 30% 20%,white 0%,transparent 50%),radial-gradient(circle at 80% 80%,white 0%,transparent 40%)"
         }} />
-        <div className="w-14 h-14 rounded-full bg-white/20 border-2 border-white/40 flex items-center justify-center text-white text-lg font-black">
+        <div className="w-14 h-14 rounded-full bg-white/20 border border-white/40 flex items-center justify-center text-white text-lg font-black">
           {PGR_INIT[idx % PGR_INIT.length]}
         </div>
         <div className="absolute top-3 right-3 flex items-center gap-1 bg-amber-400 text-amber-900 rounded-full px-2 py-0.5 text-xs font-bold shadow">
@@ -129,7 +129,7 @@ function PhotographerCard({ name, specialty, photos, sales, rating, idx }: {
 function HeroVisual() {
   return (
     <div className="relative select-none">
-      <div className="relative z-10 rounded-3xl bg-white border border-slate-200 shadow-2xl shadow-blue-100 overflow-hidden p-5">
+      <div className="relative z-10 rounded-xl bg-white border border-slate-200 shadow-sm shadow-blue-100 overflow-hidden p-5">
         {/* Browser bar */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-1.5">
@@ -143,7 +143,7 @@ function HeroVisual() {
         </div>
 
         {/* AI result banner */}
-        <div className="bg-blue-50 rounded-2xl p-4 mb-3 border border-blue-100">
+        <div className="bg-blue-50 rounded-xl p-4 mb-3 border border-blue-100">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
               <Scan className="w-4 h-4 text-white" />
@@ -162,17 +162,17 @@ function HeroVisual() {
         {/* Mini photo grid */}
         <div className="grid grid-cols-3 gap-2 mb-3">
           {[
-            { g: "from-blue-400 to-indigo-500", I: GraduationCap, mark: true },
-            { g: "from-violet-400 to-purple-500", I: Music },
+            { g: "from-blue-400 to-blue-500", I: GraduationCap, mark: true },
+            { g: "from-blue-400 to-blue-500", I: Music },
             { g: "from-rose-400 to-pink-500", I: Mic2 },
             { g: "from-amber-400 to-orange-500", I: Building2 },
             { g: "from-teal-400 to-cyan-500", I: Mountain },
-            { g: "from-emerald-400 to-green-500", I: Camera },
+            { g: "from-emerald-400 to-emerald-500", I: Camera },
           ].map((item, i) => (
             <div key={i} className={`bg-gradient-to-br ${item.g} rounded-xl flex items-center justify-center relative overflow-hidden`} style={{ aspectRatio: "1" }}>
               <item.I className="w-5 h-5 text-white/40" />
               {item.mark && <>
-                <div className="absolute inset-0 border-2 border-white/70 rounded-xl" />
+                <div className="absolute inset-0 border border-white/70 rounded-xl" />
                 <div className="absolute -top-0.5 -right-0.5 w-3 h-3 bg-blue-500 rounded-full border border-white flex items-center justify-center">
                   <Check className="w-1.5 h-1.5 text-white" />
                 </div>
@@ -187,7 +187,7 @@ function HeroVisual() {
       </div>
 
       {/* Float badges */}
-      <div className="float-3 absolute -bottom-4 -left-6 bg-white rounded-2xl px-4 py-3 shadow-xl border border-slate-100 z-20 flex items-center gap-3 w-48">
+      <div className="float-3 absolute -bottom-4 -left-6 bg-white rounded-xl px-4 py-3 shadow-sm border border-slate-100 z-20 flex items-center gap-3 w-48">
         <div className="w-9 h-9 rounded-xl bg-emerald-100 flex items-center justify-center shrink-0">
           <TrendingUp className="w-4 h-4 text-emerald-600" />
         </div>
@@ -197,7 +197,7 @@ function HeroVisual() {
         </div>
       </div>
 
-      <div className="float-1 absolute -top-4 -right-5 bg-white rounded-xl px-3 py-2.5 shadow-lg border border-slate-100 z-20">
+      <div className="float-1 absolute -top-4 -right-5 bg-white rounded-xl px-3 py-2.5 shadow-sm border border-slate-100 z-20">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-amber-100 flex items-center justify-center">
             <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
@@ -209,10 +209,10 @@ function HeroVisual() {
         </div>
       </div>
 
-      <div className="float-2 absolute top-1/2 -right-8 bg-white rounded-xl px-3 py-2 shadow-lg border border-slate-100 z-20">
+      <div className="float-2 absolute top-1/2 -right-8 bg-white rounded-xl px-3 py-2 shadow-sm border border-slate-100 z-20">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-lg bg-violet-100 flex items-center justify-center">
-            <GraduationCap className="w-3 h-3 text-violet-600" />
+          <div className="w-6 h-6 rounded-lg bg-blue-100 flex items-center justify-center">
+            <GraduationCap className="w-3 h-3 text-blue-600" />
           </div>
           <div>
             <p className="text-xs font-bold text-slate-700">Wisuda ITB</p>
@@ -381,7 +381,7 @@ function PricingSection() {
               return (
                 <div
                   key={plan.id}
-                  className={`relative bg-white rounded-3xl border-2 p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col ${
+                  className={`relative bg-white rounded-xl border p-8 shadow-sm hover:border-slate-300 transition-shadow flex flex-col ${
                     isPopular ? "ring-2" : ""
                   }`}
                   style={{
@@ -524,13 +524,13 @@ const Index = () => {
         gsap.to(".float-2", { y: 10, duration:4.2, repeat:-1, yoyo:true, ease:"sine.inOut", delay:0.7 });
         gsap.to(".float-3", { y:-10, duration:3.8, repeat:-1, yoyo:true, ease:"sine.inOut", delay:1.4 });
 
-        scrollReveal(".stat-card",        ".stats-row",             { y:30, scale:0.94 });
-        scrollReveal(".step-item",        ".how-section",           { y:50 });
-        scrollReveal(".event-card-anim",  ".events-section",        { y:40 });
-        scrollReveal(".pgr-card",         ".photographers-section", { y:50, scale:0.95 });
-        scrollReveal(".ai-item",          ".ai-section",            { x:-40 });
-        scrollReveal(".api-el",           ".api-section",           { y:40 });
-        scrollReveal(".cta-el",           ".cta-section",           { y:40 });
+        scrollReveal(".stat-card", ".stats-row",             { y:30, scale:0.94 });
+        scrollReveal(".step-item", ".how-section",           { y:50 });
+        scrollReveal(".event-card-anim", ".events-section",        { y:40 });
+        scrollReveal(".pgr-card", ".photographers-section", { y:50, scale:0.95 });
+        scrollReveal(".ai-item", ".ai-section",            { x:-40 });
+        scrollReveal(".api-el", ".api-section",           { y:40 });
+        scrollReveal(".cta-el", ".cta-section",           { y:40 });
       });
       return () => ctx.revert();
     }, 120);
@@ -657,8 +657,8 @@ const Index = () => {
             <div className="event-card-anim">
               <EventCard
                 logos={[
-                  "https://res.cloudinary.com/viecqvpk/image/upload/q_auto/f_auto/v1786581021/bayanopen-logo_mfcb55_rk41oh.webp",
-                  "https://res.cloudinary.com/viecqvpk/image/upload/v1789114756/LOGO_EVENT_Bayan_2026_jolyfx.png",
+ "https://res.cloudinary.com/viecqvpk/image/upload/q_auto/f_auto/v1786581021/bayanopen-logo_mfcb55_rk41oh.webp",
+ "https://res.cloudinary.com/viecqvpk/image/upload/v1789114756/LOGO_EVENT_Bayan_2026_jolyfx.png",
                 ]}
                 title="Bayan Open & Craft Art Festival 2026"
                 subtitle="Turnamen Olahraga & Festival Seni · Balikpapan"
@@ -692,7 +692,7 @@ const Index = () => {
 
           <div className="grid md:grid-cols-2 gap-8">
             {/* Path A — User */}
-            <div className="rounded-3xl border border-blue-100 bg-white p-8 shadow-sm hover:shadow-md transition-shadow">
+            <div className="rounded-xl border border-blue-100 bg-white p-8 shadow-sm hover:border-slate-300 transition-shadow">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center">
                   <Users className="w-5 h-5 text-white" />
@@ -708,7 +708,7 @@ const Index = () => {
                   { step: "02", icon: Scan, title: "AI Mencarikan Fotomu", desc: "Kami scan ribuan foto event dalam detik dengan akurasi 95%+." },
                   { step: "03", icon: ShoppingBag, title: "Beli & Download", desc: "Bayar hanya foto yang kamu mau. Harga terjangkau, kualitas HD." },
                 ].map(s => (
-                  <div key={s.step} className="step-item flex items-start gap-4 p-4 rounded-xl hover:bg-blue-50/50 transition-colors">
+                  <div key={s.step} className="step-item flex items-start gap-4 p-4 rounded-xl hover:bg-white transition-colors">
                     <div className="shrink-0 w-9 h-9 rounded-xl bg-blue-100 flex items-center justify-center">
                       <s.icon className="w-4 h-4 text-blue-600" />
                     </div>
@@ -723,7 +723,7 @@ const Index = () => {
             </div>
 
             {/* Path B — Photographer */}
-            <div className="rounded-3xl border border-orange-100 bg-white p-8 shadow-sm hover:shadow-md transition-shadow">
+            <div className="rounded-xl border border-orange-100 bg-white p-8 shadow-sm hover:border-slate-300 transition-shadow">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center">
                   <Award className="w-5 h-5 text-white" />
@@ -784,7 +784,7 @@ const Index = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left — AI UI demo */}
             <div className="relative">
-              <div className="rounded-3xl border border-slate-200 bg-white shadow-xl overflow-hidden p-6">
+              <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden p-6">
                 <div className="flex items-center gap-2 mb-5">
                   <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center">
                     <Cpu className="w-4 h-4 text-white" />
@@ -798,7 +798,7 @@ const Index = () => {
                   </div>
                 </div>
 
-                <div className="bg-slate-900 rounded-2xl p-4 mb-4 relative overflow-hidden" style={{ minHeight:180 }}>
+                <div className="bg-slate-900 rounded-xl p-4 mb-4 relative overflow-hidden" style={{ minHeight:180 }}>
                   <div className="absolute inset-0 opacity-10" style={{
                     backgroundImage:"linear-gradient(rgba(59,130,246,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.4) 1px,transparent 1px)",
                     backgroundSize:"20px 20px"
@@ -809,7 +809,7 @@ const Index = () => {
                       { label:"ID:247", bc:"border-emerald-400", tc:"text-emerald-400", bg:"bg-emerald-500/10", conf:"94%" },
                       { label:"ID:891", bc:"border-amber-400", tc:"text-amber-400", bg:"bg-amber-500/10", conf:"91%" },
                     ].map((b,i) => (
-                      <div key={i} className={`relative w-16 h-20 border-2 ${b.bc} ${b.bg} rounded-lg flex flex-col items-center justify-center`}>
+                      <div key={i} className={`relative w-16 h-20 border ${b.bc} ${b.bg} rounded-lg flex flex-col items-center justify-center`}>
                         <div className={`w-8 h-8 rounded-full border ${b.bc} flex items-center justify-center mb-1`}>
                           <Users className={`w-4 h-4 ${b.tc}`} />
                         </div>
@@ -835,7 +835,7 @@ const Index = () => {
                 </div>
               </div>
 
-              <div className="absolute -bottom-5 -right-4 bg-white rounded-2xl px-4 py-3 shadow-xl border border-slate-100 z-10 flex items-center gap-3 w-40">
+              <div className="absolute -bottom-5 -right-4 bg-white rounded-xl px-4 py-3 shadow-sm border border-slate-100 z-10 flex items-center gap-3 w-40">
                 <div className="w-9 h-9 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                   <Zap className="w-4 h-4 text-blue-600" />
                 </div>
@@ -859,7 +859,7 @@ const Index = () => {
                   { icon:Zap,    title:"Kecepatan Kilat",  desc:"Scan foto dalam beberapa detik dengan AI.",          color:"bg-amber-50 text-amber-600" },
                   { icon:Shield, title:"Privacy-First",    desc:"Face embeddings dienkripsi. Kami tidak simpan foto wajahmu.",   color:"bg-emerald-50 text-emerald-600" },
                   { icon:Eye,    title:"95%+ Akurasi",     desc:"Model terlatih pada foto event Indonesia.",                        color:"bg-blue-50 text-blue-600" },
-                  { icon:Layers, title:"Multi-Event",      desc:"Satu akun untuk semua event. Wisuda, konser, konferensi terkumpul.",  color:"bg-violet-50 text-violet-600" },
+                  { icon:Layers, title:"Multi-Event",      desc:"Satu akun untuk semua event. Wisuda, konser, konferensi terkumpul.",  color:"bg-blue-50 text-blue-600" },
                 ].map((b,i) => (
                   <div key={i} className="ai-item flex items-start gap-4">
                     <div className={`shrink-0 w-11 h-11 rounded-xl ${b.color} flex items-center justify-center`}>
@@ -893,7 +893,7 @@ const Index = () => {
               </div>
               <h2 className="api-el playfair text-4xl md:text-5xl font-black mb-4 leading-tight">
                 Build Apps with<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-amber-400">Face Recognition API</span>
+                <span className=" ">Face Recognition API</span>
               </h2>
               <p className="api-el text-slate-400 text-sm leading-relaxed mb-8 max-w-lg">
                 Integrasikan AI face recognition ke dalam aplikasimu. REST API andal, uptime 99.9%, dokumentasi lengkap.
@@ -917,7 +917,7 @@ const Index = () => {
             </div>
 
             <div className="api-el">
-              <div className="rounded-2xl overflow-hidden border border-white/10" style={{ background:"rgba(15,23,42,0.8)", backdropFilter:"blur(20px)" }}>
+              <div className="rounded-xl overflow-hidden border border-white/10" style={{ background:"rgba(15,23,42,0.8)", backdropFilter:"blur(20px)" }}>
                 <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10">
                   <div className="w-3 h-3 rounded-full bg-red-400" />
                   <div className="w-3 h-3 rounded-full bg-amber-400" />
@@ -930,7 +930,7 @@ const Index = () => {
                   <div className="pl-4"><span className="text-amber-300">version</span><span className="text-white">:</span> <span className="text-emerald-300">'v2'</span></div>
                   <div><span className="text-white">{"});"}</span></div>
                   <div className="mt-4"><span className="text-blue-400">const</span> <span className="text-blue-300">result</span> <span className="text-white">= await client.</span></div>
-                  <div className="pl-4"><span className="text-yellow-300">faceSearch</span><span className="text-white">{"({"}</span></div>
+                  <div className="pl-4"><span className="text-amber-300">faceSearch</span><span className="text-white">{"({"}</span></div>
                   <div className="pl-8"><span className="text-amber-300">image</span><span className="text-white">: </span><span className="text-blue-300">faceBuffer</span><span className="text-white">,</span></div>
                   <div className="pl-8"><span className="text-amber-300">eventId</span><span className="text-white">: </span><span className="text-emerald-300">'wisuda-ui-2025'</span><span className="text-white">,</span></div>
                   <div className="pl-8"><span className="text-amber-300">limit</span><span className="text-white">: </span><span className="text-amber-300">50</span></div>
@@ -946,7 +946,7 @@ const Index = () => {
       {/* ═══ CTA ════════════════════════════════════════════════ */}
       <section className="cta-section py-20 bg-white border-t border-slate-100">
         <div className="container max-w-2xl mx-auto px-6 text-center">
-          <div className="relative overflow-hidden rounded-3xl p-12 md:p-16 shadow-2xl shadow-blue-100"
+          <div className="relative overflow-hidden rounded-xl p-12 md:p-16 shadow-sm shadow-blue-100"
             style={{ background: "linear-gradient(135deg,#1d4ed8 0%,#1e40af 100%)" }}>
             <div className="absolute inset-0 opacity-10 pointer-events-none"
               style={{ backgroundImage: "radial-gradient(circle,white 1px,transparent 1px)", backgroundSize: "28px 28px" }} />
@@ -960,7 +960,7 @@ const Index = () => {
               </p>
               <div className="cta-el flex gap-3 justify-center flex-wrap">
               {/*  <Link to="/register">
-                  <button className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-blue-700 font-bold text-sm hover:bg-blue-50 shadow-lg transition-all hover:-translate-y-0.5">
+                  <button className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-blue-700 font-bold text-sm hover:bg-blue-50 shadow-sm transition-all hover:-translate-y-0.5">
                     <Camera className="w-4 h-4" /> Mulai Sekarang
                   </button>*/}
                 <Link to="/contact">

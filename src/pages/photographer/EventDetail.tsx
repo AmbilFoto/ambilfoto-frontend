@@ -340,10 +340,10 @@ const EventDetail = () => {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
               <div className="flex items-center gap-3">
-                <h1 className="text-3xl font-bold">{event.event_name}</h1>
+                <h1 className="text-2xl font-semibold tracking-tight">{event.event_name}</h1>
                 <Badge className={
                   event.status === 'active' 
-                    ? 'bg-green-500/10 text-green-600' 
+                    ? 'bg-emerald-500/10 text-emerald-600' 
                     : 'bg-muted text-muted-foreground'
                 }>
                   {event.status === 'active' ? 'Aktif' : 'Tidak Aktif'}
@@ -433,7 +433,7 @@ const EventDetail = () => {
             {/* Drop Zone */}
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-8 text-center cursor-pointer hover:border-primary/50 transition-colors"
+              className="border border-dashed border-muted-foreground/25 rounded-lg p-8 text-center cursor-pointer hover:border-primary/50 transition-colors"
             >
               <Upload className="h-10 w-10 mx-auto text-muted-foreground mb-3" />
               <p className="font-medium">Klik untuk unggah foto</p>
@@ -498,7 +498,7 @@ const EventDetail = () => {
                             </div>
                           )}
                           {photo.status === 'success' && (
-                            <div className="text-center text-green-600">
+                            <div className="text-center text-emerald-600">
                               <CheckCircle className="h-6 w-6 mx-auto mb-1" />
                               <span className="text-xs">{photo.facesDetected} wajah</span>
                             </div>
@@ -609,7 +609,7 @@ const EventDetail = () => {
                           ) : (
                             <div className="flex items-center justify-between">
                               <div className="flex items-center gap-1.5">
-                                <Coins className="h-4 w-4 text-yellow-500" />
+                                <Coins className="h-4 w-4 text-amber-500" />
                                 <span className="text-sm font-semibold">
                                   {photoPrice > 0 ? formatCurrency(photoPrice) : 'Gratis'}
                                 </span>

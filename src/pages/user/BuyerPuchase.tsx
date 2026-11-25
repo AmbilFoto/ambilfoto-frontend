@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { AuthenticatedImage } from '@/components/AuthenticatedImage';
-import { Link, useNavigate } from 'react-router-dom'; // ✅ tambah useNavigate
+import { Link, useNavigate } from 'react-router-dom'; // tambah useNavigate
 import { buyerEscrowService, BuyerPurchase, buyerEscrowHelpers } from '@/services/api/buyer.escrow.service';
-import { chatService } from '@/services/api/chat.service'; // ✅ tambah import
+import { chatService } from '@/services/api/chat.service'; // tambah import
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Card, CardContent } from '@/components/ui/card';
@@ -15,7 +15,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { 
   Download, Clock, CheckCircle, AlertTriangle, RefreshCw,
-  ArrowLeft, Package, Eye, RotateCcw, MessageCircle // ✅ tambah MessageCircle
+  ArrowLeft, Package, Eye, RotateCcw, MessageCircle // tambah MessageCircle
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
@@ -24,7 +24,7 @@ import PurchaseDetailModal from '@/components/PurchaseDetailModal';
 import ConfirmDeliveryModal from '@/components/ConfilmDeliveryModal';
 
 const BuyerPurchases = () => {
-  const navigate = useNavigate(); // ✅ tambah
+  const navigate = useNavigate(); // tambah
   const [purchases, setPurchases] = useState<BuyerPurchase[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('all');
@@ -32,7 +32,7 @@ const BuyerPurchases = () => {
   const [detailModalOpen, setDetailModalOpen] = useState(false);
   const [confirmModalOpen, setConfirmModalOpen] = useState(false);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
-  const [chattingId, setChattingId] = useState<string | null>(null); // ✅ loading state chat
+  const [chattingId, setChattingId] = useState<string | null>(null); // loading state chat
   
   useEffect(() => {
     fetchPurchases();
@@ -77,7 +77,7 @@ const BuyerPurchases = () => {
     }
   };
 
-  // ✅ FUNGSI BARU: buat/ambil chat room lalu redirect ke sana
+  // FUNGSI BARU: buat/ambil chat room lalu redirect ke sana
   const handleChatWithPhotographer = async (purchase: BuyerPurchase) => {
     try {
       setChattingId(purchase.transaction_id);
@@ -86,9 +86,9 @@ const BuyerPurchases = () => {
       // atau membuat chat baru jika belum ada
       const chat = await chatService.createOrGetDirectChat(
         purchase.photographer.id, // photographer profile id
-        purchase.photo.id         // photo id sebagai konteks
+        purchase.photo.id // photo id sebagai konteks
         // ❌ jangan kirim order_id — FK di tabel chats merujuk ke
-        //    payment_transactions.id, bukan order_id string
+        // payment_transactions.id, bukan order_id string
       );
 
       // Redirect ke /user/chat/:chatId
@@ -119,28 +119,27 @@ const BuyerPurchases = () => {
   
   const getStatusBadge = (status: string) => {
     const color = buyerEscrowHelpers.getStatusColor(status);
-    const emoji = buyerEscrowHelpers.getStatusEmoji(status);
     
     const colorClasses = {
-      blue: 'bg-blue-500',
-      yellow: 'bg-yellow-500',
-      orange: 'bg-orange-500',
-      green: 'bg-green-500',
-      gray: 'bg-gray-500',
+      blue: 'border-blue-200 bg-blue-50 text-blue-700',
+      yellow: 'border-amber-200 bg-amber-50 text-amber-800',
+      orange: 'border-amber-200 bg-amber-50 text-amber-800',
+      green: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+      gray: 'border-slate-200 bg-slate-100 text-slate-600',
     };
 
     const statusLabels: Record<string, string> = {
-      'HELD': 'Menunggu Upload',
-      'WAITING_CONFIRMATION': 'Siap Dikonfirmasi',
-      'REVISION_REQUESTED': 'Revisi Diminta',
-      'RELEASED': 'Selesai',
-      'REFUNDED': 'Dikembalikan',
-      'NOT_APPLICABLE': 'Diproses',
+ 'HELD': 'Menunggu Upload',
+ 'WAITING_CONFIRMATION': 'Siap Dikonfirmasi',
+ 'REVISION_REQUESTED': 'Revisi Diminta',
+ 'RELEASED': 'Selesai',
+ 'REFUNDED': 'Dikembalikan',
+ 'NOT_APPLICABLE': 'Diproses',
     };
     
     return (
-      <Badge className={`${colorClasses[color as keyof typeof colorClasses]} text-white`}>
-        {emoji} {statusLabels[status] || status}
+      <Badge variant="outline" className={colorClasses[color as keyof typeof colorClasses]}>
+        {statusLabels[status] || status}
       </Badge>
     );
   };
@@ -209,7 +208,7 @@ const BuyerPurchases = () => {
               </Button>
             </Link>
             <div>
-              <h1 className="text-3xl font-bold flex items-center gap-2">
+              <h1 className="text-2xl font-semibold tracking-tight flex items-center gap-2">
                 <Download className="h-8 w-8 text-primary" />
                 Download Hi-Res
               </h1>
@@ -255,11 +254,11 @@ const BuyerPurchases = () => {
             </CardContent>
           </Card>
 
-          <Card className={countByStatus.waiting > 0 ? 'border-yellow-500/50' : ''}>
+          <Card className={countByStatus.waiting > 0 ? 'border-amber-500/50' : ''}>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-yellow-500/20">
-                  <AlertTriangle className="h-5 w-5 text-yellow-600" />
+                <div className="p-2 rounded-lg bg-amber-500/20">
+                  <AlertTriangle className="h-5 w-5 text-amber-600" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{countByStatus.waiting}</p>
@@ -269,11 +268,11 @@ const BuyerPurchases = () => {
             </CardContent>
           </Card>
 
-          <Card className={countByStatus.released > 0 ? 'border-green-500/50' : ''}>
+          <Card className={countByStatus.released > 0 ? 'border-emerald-500/50' : ''}>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-green-500/20">
-                  <CheckCircle className="h-5 w-5 text-green-600" />
+                <div className="p-2 rounded-lg bg-blue-50">
+                  <CheckCircle className="h-5 w-5 text-emerald-600" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{countByStatus.released}</p>
@@ -416,7 +415,7 @@ const BuyerPurchases = () => {
                               Lihat Detail
                             </Button>
 
-                            {/* ✅ TOMBOL CHAT FOTOGRAFER */}
+                            {/* TOMBOL CHAT FOTOGRAFER */}
                             <Button
                               variant="outline"
                               size="sm"
@@ -442,7 +441,7 @@ const BuyerPurchases = () => {
                               <Button 
                                 size="sm"
                                 onClick={() => handleOpenConfirm(purchase)}
-                                className="bg-green-600 hover:bg-green-700"
+                                className="bg-emerald-600 hover:bg-emerald-700"
                               >
                                 <CheckCircle className="mr-2 h-4 w-4" />
                                 Konfirmasi Kualitas

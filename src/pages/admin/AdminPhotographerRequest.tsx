@@ -217,9 +217,9 @@ const AdminPhotographerRequests = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'pending':
-        return <Badge className="bg-yellow-500"><Clock className="h-3 w-3 mr-1" /> Pending</Badge>;
+        return <Badge className="bg-amber-500"><Clock className="h-3 w-3 mr-1" /> Pending</Badge>;
       case 'approved':
-        return <Badge className="bg-green-500"><CheckCircle className="h-3 w-3 mr-1" /> Approved</Badge>;
+        return <Badge className="bg-emerald-500"><CheckCircle className="h-3 w-3 mr-1" /> Approved</Badge>;
       case 'rejected':
         return <Badge variant="destructive"><XCircle className="h-3 w-3 mr-1" /> Rejected</Badge>;
       default:
@@ -234,7 +234,7 @@ const AdminPhotographerRequests = () => {
       <main className="container mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-3xl font-bold mb-2">Photographer Upgrade Requests</h1>
+            <h1 className="text-2xl font-semibold tracking-tight mb-2">Photographer Upgrade Requests</h1>
             <p className="text-muted-foreground">
               Review dan kelola permintaan upgrade photographer
             </p>
@@ -251,7 +251,7 @@ const AdminPhotographerRequests = () => {
             <Card>
               <CardContent className="pt-6">
                 <div className="text-center">
-                  <p className="text-3xl font-bold text-primary">{statistics.total_requests}</p>
+                  <p className="text-2xl font-semibold tracking-tight text-primary">{statistics.total_requests}</p>
                   <p className="text-sm text-muted-foreground">Total</p>
                 </div>
               </CardContent>
@@ -259,7 +259,7 @@ const AdminPhotographerRequests = () => {
             <Card>
               <CardContent className="pt-6">
                 <div className="text-center">
-                  <p className="text-3xl font-bold text-yellow-600">{statistics.pending_count}</p>
+                  <p className="text-2xl font-semibold tracking-tight text-amber-600">{statistics.pending_count}</p>
                   <p className="text-sm text-muted-foreground">Pending</p>
                 </div>
               </CardContent>
@@ -267,7 +267,7 @@ const AdminPhotographerRequests = () => {
             <Card>
               <CardContent className="pt-6">
                 <div className="text-center">
-                  <p className="text-3xl font-bold text-green-600">{statistics.approved_count}</p>
+                  <p className="text-2xl font-semibold tracking-tight text-emerald-600">{statistics.approved_count}</p>
                   <p className="text-sm text-muted-foreground">Approved</p>
                 </div>
               </CardContent>
@@ -275,7 +275,7 @@ const AdminPhotographerRequests = () => {
             <Card>
               <CardContent className="pt-6">
                 <div className="text-center">
-                  <p className="text-3xl font-bold text-red-600">{statistics.rejected_count}</p>
+                  <p className="text-2xl font-semibold tracking-tight text-red-600">{statistics.rejected_count}</p>
                   <p className="text-sm text-muted-foreground">Rejected</p>
                 </div>
               </CardContent>
@@ -283,7 +283,7 @@ const AdminPhotographerRequests = () => {
             <Card>
               <CardContent className="pt-6">
                 <div className="text-center">
-                  <p className="text-3xl font-bold">{statistics.approval_rate.toFixed(1)}%</p>
+                  <p className="text-2xl font-semibold tracking-tight">{statistics.approval_rate.toFixed(1)}%</p>
                   <p className="text-sm text-muted-foreground">Approval Rate</p>
                 </div>
               </CardContent>
@@ -345,7 +345,7 @@ const AdminPhotographerRequests = () => {
         ) : (
           <div className="space-y-4">
             {filteredRequests.map((request) => (
-              <Card key={request.id} className="hover:shadow-md transition-shadow">
+              <Card key={request.id} className="hover:border-slate-300 transition-shadow">
                 <CardContent className="pt-6">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
@@ -588,7 +588,7 @@ const AdminPhotographerRequests = () => {
                         <Card>
                           <CardContent className="pt-4">
                             <p className="text-sm text-muted-foreground mb-2">Face Matching</p>
-                            <p className="text-2xl font-bold text-green-600">
+                            <p className="text-2xl font-bold text-emerald-600">
                               {Math.round((requestDetails.verification_details.face_matching.similarity || 0) * 100)}%
                             </p>
                             <p className="text-xs text-muted-foreground mt-1">
@@ -618,7 +618,7 @@ const AdminPhotographerRequests = () => {
                         className="w-full mt-2"
                         onClick={() => downloadPhoto(
                           getPhotoSource(requestDetails.ktp_photo_url, requestDetails.ktp_photo_base64),
-                          "ktp.jpg",
+ "ktp.jpg",
                         )}
                       >
                         <Download className="h-4 w-4 mr-2" />
@@ -638,7 +638,7 @@ const AdminPhotographerRequests = () => {
                         className="w-full mt-2"
                         onClick={() => downloadPhoto(
                           getPhotoSource(requestDetails.face_photo_url, requestDetails.face_photo_base64),
-                          "selfie.jpg",
+ "selfie.jpg",
                         )}
                       >
                         <Download className="h-4 w-4 mr-2" />
@@ -674,7 +674,7 @@ const AdminPhotographerRequests = () => {
                   <div className="flex gap-2 pt-4 border-t">
                     <Button
                       variant="outline"
-                      className="flex-1 border-green-500 text-green-600 hover:bg-green-50"
+                      className="flex-1 border-emerald-500 text-emerald-600 hover:bg-emerald-50"
                       onClick={() => {
                         setReviewAction('approve');
                         setShowReviewDialog(true);

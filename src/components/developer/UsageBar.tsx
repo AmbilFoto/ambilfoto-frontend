@@ -10,7 +10,7 @@ interface UsageBarProps {
 
 export const UsageBar = ({ label, used, limit, unit = "", pct }: UsageBarProps) => {
   const color =
-    pct >= 90 ? "bg-destructive" : pct >= 70 ? "bg-yellow-500" : "bg-primary";
+    pct >= 90 ? "bg-destructive" : pct >= 70 ? "bg-amber-500" : "bg-primary";
 
   return (
     <div className="space-y-1.5">

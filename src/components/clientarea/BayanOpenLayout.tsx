@@ -6,9 +6,9 @@ import { cn } from '@/lib/utils';
 import { LayoutDashboard, BarChart3, Images, LogOut, Menu, X } from 'lucide-react';
 
 const BAYAN_OPEN_LOGO =
-  'https://res.cloudinary.com/viecqvpk/image/upload/q_auto/f_auto/v1786581021/bayanopen-logo_mfcb55_rk41oh.webp';
+ 'https://res.cloudinary.com/viecqvpk/image/upload/q_auto/f_auto/v1786581021/bayanopen-logo_mfcb55_rk41oh.webp';
 const AMBILFOTO_LOGO =
-  'https://res.cloudinary.com/dwyi4d3rq/image/upload/v1765171746/ambilfoto-logo_hvn8s2.png';
+ 'https://res.cloudinary.com/dwyi4d3rq/image/upload/v1765171746/ambilfoto-logo_hvn8s2.png';
 
 const NAV_ITEMS = [
   { label: 'Statistik', href: '/clientarea/bayan-open', icon: LayoutDashboard, end: true },
@@ -30,7 +30,7 @@ export function BayanOpenLayout() {
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
-      'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-smooth',
+ 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-smooth',
       isActive
         ? 'bg-primary text-primary-foreground shadow-soft'
         : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -93,7 +93,7 @@ export function BayanOpenLayout() {
       {/* ── Mobile Drawer ── */}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 w-72 bg-card border-r border-border flex flex-col transition-transform duration-300 ease-in-out lg:hidden',
+ 'fixed inset-y-0 left-0 z-50 w-72 bg-card border-r border-border flex flex-col transition-transform duration-300 ease-in-out lg:hidden',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >

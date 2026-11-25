@@ -57,31 +57,31 @@ const CONFIG = {
   success: {
     icon: CheckCircle2,
     iconColor: "text-emerald-500",
-    iconBg:    "bg-emerald-50",
+    iconBg: "bg-emerald-50",
     ringColor: "ring-emerald-200",
-    title:     "Pembayaran Berhasil! 🎉",
-    subtitle:  "Subscription kamu sudah aktif. API Keys dikirim ke email.",
-    badgeBg:   "bg-emerald-50 border-emerald-200 text-emerald-700",
+    title: "Pembayaran Berhasil! 🎉",
+    subtitle: "Subscription kamu sudah aktif. API Keys dikirim ke email.",
+    badgeBg: "bg-emerald-50 border-emerald-200 text-emerald-700",
     badgeText: "Pembayaran Dikonfirmasi",
   },
   pending: {
     icon: Clock,
     iconColor: "text-amber-500",
-    iconBg:    "bg-amber-50",
+    iconBg: "bg-amber-50",
     ringColor: "ring-amber-200",
-    title:     "Menunggu Konfirmasi Pembayaran",
-    subtitle:  "Pembayaranmu sedang diproses. Subscription akan aktif otomatis setelah dikonfirmasi.",
-    badgeBg:   "bg-amber-50 border-amber-200 text-amber-700",
+    title: "Menunggu Konfirmasi Pembayaran",
+    subtitle: "Pembayaranmu sedang diproses. Subscription akan aktif otomatis setelah dikonfirmasi.",
+    badgeBg: "bg-amber-50 border-amber-200 text-amber-700",
     badgeText: "Menunggu Konfirmasi",
   },
   error: {
     icon: XCircle,
     iconColor: "text-red-500",
-    iconBg:    "bg-red-50",
+    iconBg: "bg-red-50",
     ringColor: "ring-red-200",
-    title:     "Pembayaran Gagal",
-    subtitle:  "Transaksi tidak dapat diproses. Kamu bisa coba lagi kapan saja.",
-    badgeBg:   "bg-red-50 border-red-200 text-red-700",
+    title: "Pembayaran Gagal",
+    subtitle: "Transaksi tidak dapat diproses. Kamu bisa coba lagi kapan saja.",
+    badgeBg: "bg-red-50 border-red-200 text-red-700",
     badgeText: "Pembayaran Gagal",
   },
 };
@@ -198,10 +198,10 @@ const PaymentResult = ({ status: initialStatus }: { status: ResultStatus }) => {
           {/* ── Invoice detail card ── */}
           {loading ? (
             <div className="space-y-3">
-              <Skeleton className="h-40 rounded-2xl" />
+              <Skeleton className="h-40 rounded-xl" />
             </div>
           ) : invoice ? (
-            <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+            <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
               {/* Header */}
               <div className="px-6 py-4 bg-slate-50 border-b border-slate-100">
                 <div className="flex items-center justify-between">
@@ -285,7 +285,7 @@ const PaymentResult = ({ status: initialStatus }: { status: ResultStatus }) => {
 
           {/* ── Status-specific info box ── */}
           {status === "success" && (
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 space-y-2">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-4 space-y-2">
               <p className="text-xs font-bold text-emerald-700 flex items-center gap-1.5">
                 <Mail className="w-3.5 h-3.5" />
                 Cek email kamu sekarang
@@ -299,7 +299,7 @@ const PaymentResult = ({ status: initialStatus }: { status: ResultStatus }) => {
           )}
 
           {status === "pending" && (
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 space-y-2">
+            <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 space-y-2">
               <div className="flex items-center gap-2">
                 <RefreshCw className="w-3.5 h-3.5 text-amber-600 animate-spin" />
                 <p className="text-xs font-bold text-amber-700">
@@ -315,7 +315,7 @@ const PaymentResult = ({ status: initialStatus }: { status: ResultStatus }) => {
           )}
 
           {status === "error" && (
-            <div className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4">
+            <div className="rounded-xl border border-red-200 bg-red-50 px-5 py-4">
               <p className="text-xs text-red-700 leading-relaxed">
                 Pembayaran tidak berhasil diproses. Tidak ada dana yang ditarik.
                 Kamu bisa memilih paket kembali dan mencoba dengan metode
@@ -328,8 +328,8 @@ const PaymentResult = ({ status: initialStatus }: { status: ResultStatus }) => {
           <div className="space-y-2.5">
             {status === "success" && (invoice?.developer_id || developerId) && (
               <Button
-                className="w-full h-12 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600
-                  hover:from-blue-700 hover:to-indigo-700 text-white font-bold shadow-lg shadow-blue-200"
+                className="w-full h-12 rounded-xl bg-gradient-to-r from-blue-600 to-blue-600
+                  hover:from-blue-700 hover:to-blue-700 text-white font-bold shadow-sm shadow-blue-200"
                 onClick={() =>
                   navigate(
                     `/developer/${invoice?.developer_id ?? developerId}`
@@ -361,7 +361,7 @@ const PaymentResult = ({ status: initialStatus }: { status: ResultStatus }) => {
                 variant={status === "error" ? "default" : "outline"}
                 className={`w-full h-12 rounded-xl font-bold ${
                   status === "error"
-                    ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-200"
+                    ? "bg-gradient-to-r from-blue-600 to-blue-600 text-white shadow-sm shadow-blue-200"
                     : "border-slate-200"
                 }`}
                 onClick={() => navigate("/developer/pricing")}

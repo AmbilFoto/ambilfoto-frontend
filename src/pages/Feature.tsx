@@ -373,7 +373,7 @@ const Features = () => {
             {howItWorks.map(({ step, Icon, title, desc }, i) => (
               <div key={i} className="rv rv-u relative text-center" data-i={i}>
                 <div className="relative inline-flex mb-5">
-                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto shadow-lg"
+                  <div className="w-14 h-14 rounded-xl flex items-center justify-center mx-auto shadow-sm"
                     style={{ background: "linear-gradient(135deg,#1d4ed8,#2563eb)" }}>
                     <Icon className="w-6 h-6 text-white" />
                   </div>
@@ -461,7 +461,7 @@ const Features = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {benefits.map(({ Icon, stat, title, desc }, i) => (
               <div key={i} className="rv rv-u af-card text-center" data-i={i}>
-                <div className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4 hover:scale-110 transition-transform duration-300">
+                <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mx-auto mb-4 hover:scale-110 transition-transform duration-300">
                   <Icon className="w-6 h-6 text-blue-600" />
                 </div>
                 <p className="text-2xl font-black mb-1"
@@ -479,7 +479,7 @@ const Features = () => {
       {/* ══ CTA ═══════════════════════════════════════════════ */}
       <section className="cta-wrap py-10 md:py-20 bg-white">
         <div className="container max-w-2xl mx-auto px-4 sm:px-6">
-          <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-8 sm:p-12 shadow-2xl shadow-blue-100"
+          <div className="relative overflow-hidden rounded-xl sm:rounded-xl p-8 sm:p-12 shadow-sm shadow-blue-100"
             style={{ background:"linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%)" }}>
             <div className="absolute inset-0 opacity-10 pointer-events-none"
               style={{ backgroundImage:"radial-gradient(circle, white 1px, transparent 1px)", backgroundSize:"32px 32px" }} />
@@ -496,7 +496,7 @@ const Features = () => {
               <div className="cta-buttons cta-el flex flex-col sm:flex-row gap-3 justify-center">
                 <button
                   onClick={() => window.open("https://wa.me/628219822233","_blank")}
-                  className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-xl bg-white text-blue-700 font-bold text-sm hover:bg-blue-50 active:bg-blue-100 shadow-lg transition-all hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-xl bg-white text-blue-700 font-bold text-sm hover:bg-blue-50 active:bg-blue-100 shadow-sm transition-all hover:-translate-y-0.5"
                 >
                   <MessageSquare className="w-4 h-4" /> Chat Sekarang
                 </button>

@@ -11,12 +11,12 @@ const CODE_EXAMPLES: Record<Endpoint, Record<Language, string>> = {
   -H "Content-Type: application/json" \\
   -d '{"image": "data:image/jpeg;base64,/9j/4AAQ..."}'`,
     JavaScript: `const response = await fetch(
-  "https://api.ambilfoto.id/api/v1/photo/analyze",
+ "https://api.ambilfoto.id/api/v1/photo/analyze",
   {
     method: "POST",
     headers: {
-      "X-Api-Key": "af_prod_xxx",
-      "Content-Type": "application/json",
+ "X-Api-Key": "af_prod_xxx",
+ "Content-Type": "application/json",
     },
     body: JSON.stringify({
       image: "data:image/jpeg;base64,/9j/4AAQ...",
@@ -37,12 +37,12 @@ const analyzePhoto = async (
   imageBase64: string
 ): Promise<AnalyzeResponse> => {
   const response = await fetch(
-    "https://api.ambilfoto.id/api/v1/photo/analyze",
+ "https://api.ambilfoto.id/api/v1/photo/analyze",
     {
       method: "POST",
       headers: {
-        "X-Api-Key": "af_prod_xxx",
-        "Content-Type": "application/json",
+ "X-Api-Key": "af_prod_xxx",
+ "Content-Type": "application/json",
       },
       body: JSON.stringify({ image: imageBase64 }),
     }
@@ -52,14 +52,14 @@ const analyzePhoto = async (
     PHP: `<?php
 $client = new \\GuzzleHttp\\Client();
 $response = $client->post(
-  "https://api.ambilfoto.id/api/v1/photo/analyze",
+ "https://api.ambilfoto.id/api/v1/photo/analyze",
   [
-    "headers" => [
-      "X-Api-Key"    => "af_prod_xxx",
-      "Content-Type" => "application/json",
+ "headers" => [
+ "X-Api-Key"    => "af_prod_xxx",
+ "Content-Type" => "application/json",
     ],
-    "json" => [
-      "image" => "data:image/jpeg;base64,/9j/4AAQ...",
+ "json" => [
+ "image" => "data:image/jpeg;base64,/9j/4AAQ...",
     ],
   ]
 );
@@ -68,18 +68,18 @@ print_r($data["embedding"]);`,
     Go: `package main
 
 import (
-  "bytes"
-  "encoding/json"
-  "net/http"
+ "bytes"
+ "encoding/json"
+ "net/http"
 )
 
 func analyzePhoto(imageBase64 string) (map[string]any, error) {
   body, _ := json.Marshal(map[string]string{
-    "image": imageBase64,
+ "image": imageBase64,
   })
   req, _ := http.NewRequest(
-    "POST",
-    "https://api.ambilfoto.id/api/v1/photo/analyze",
+ "POST",
+ "https://api.ambilfoto.id/api/v1/photo/analyze",
     bytes.NewBuffer(body),
   )
   req.Header.Set("X-Api-Key", "af_prod_xxx")
@@ -128,14 +128,14 @@ import java.net.URI;
 
 public class AmbilFotoClient {
   private static final String BASE =
-    "https://api.ambilfoto.id/api/v1";
+ "https://api.ambilfoto.id/api/v1";
   private final HttpClient http = HttpClient.newHttpClient();
 
   public String analyzePhoto(String imageBase64)
       throws Exception {
     var body = """
       {"image": "%s"}
-      """.formatted(imageBase64);
+ """.formatted(imageBase64);
     var req = HttpRequest.newBuilder()
       .uri(URI.create(BASE + "/photo/analyze"))
       .header("X-Api-Key", "af_prod_xxx")
@@ -150,7 +150,7 @@ public class AmbilFotoClient {
 
 def analyze_photo(image_base64: str) -> dict:
     response = httpx.post(
-        "https://api.ambilfoto.id/api/v1/photo/analyze",
+ "https://api.ambilfoto.id/api/v1/photo/analyze",
         headers={"X-Api-Key": "af_prod_xxx"},
         json={"image": image_base64},
     )
@@ -165,20 +165,20 @@ print(data["embedding"])`,
   -H "X-Api-Key: af_prod_xxx" \\
   -H "Content-Type: application/json" \\
   -d '{
-    "image": "data:image/jpeg;base64,/9j/4AAQ...",
-    "filename": "graduation-2025.jpg",
-    "metadata": {
-      "event_name": "Wisuda 2025",
-      "taken_at": "2025-01-18T10:00:00Z"
+ "image": "data:image/jpeg;base64,/9j/4AAQ...",
+ "filename": "graduation-2025.jpg",
+ "metadata": {
+ "event_name": "Wisuda 2025",
+ "taken_at": "2025-01-18T10:00:00Z"
     }
   }'`,
     JavaScript: `const response = await fetch(
-  "https://api.ambilfoto.id/api/v1/photo/upload",
+ "https://api.ambilfoto.id/api/v1/photo/upload",
   {
     method: "POST",
     headers: {
-      "X-Api-Key": "af_prod_xxx",
-      "Content-Type": "application/json",
+ "X-Api-Key": "af_prod_xxx",
+ "Content-Type": "application/json",
     },
     body: JSON.stringify({
       image: "data:image/jpeg;base64,/9j/4AAQ...",
@@ -213,12 +213,12 @@ const uploadPhoto = async (
   payload: UploadRequest
 ): Promise<UploadResponse> => {
   const response = await fetch(
-    "https://api.ambilfoto.id/api/v1/photo/upload",
+ "https://api.ambilfoto.id/api/v1/photo/upload",
     {
       method: "POST",
       headers: {
-        "X-Api-Key": "af_prod_xxx",
-        "Content-Type": "application/json",
+ "X-Api-Key": "af_prod_xxx",
+ "Content-Type": "application/json",
       },
       body: JSON.stringify(payload),
     }
@@ -228,18 +228,18 @@ const uploadPhoto = async (
     PHP: `<?php
 $client = new \\GuzzleHttp\\Client();
 $response = $client->post(
-  "https://api.ambilfoto.id/api/v1/photo/upload",
+ "https://api.ambilfoto.id/api/v1/photo/upload",
   [
-    "headers" => [
-      "X-Api-Key"    => "af_prod_xxx",
-      "Content-Type" => "application/json",
+ "headers" => [
+ "X-Api-Key"    => "af_prod_xxx",
+ "Content-Type" => "application/json",
     ],
-    "json" => [
-      "image"    => "data:image/jpeg;base64,/9j/4AAQ...",
-      "filename" => "graduation-2025.jpg",
-      "metadata" => [
-        "event_name" => "Wisuda 2025",
-        "taken_at"   => "2025-01-18T10:00:00Z",
+ "json" => [
+ "image"    => "data:image/jpeg;base64,/9j/4AAQ...",
+ "filename" => "graduation-2025.jpg",
+ "metadata" => [
+ "event_name" => "Wisuda 2025",
+ "taken_at"   => "2025-01-18T10:00:00Z",
       ],
     ],
   ]
@@ -247,15 +247,15 @@ $response = $client->post(
 $data = json_decode($response->getBody(), true);
 echo "Photo ID: " . $data["photo_id"];`,
     Go: `body, _ := json.Marshal(map[string]any{
-  "image":    imageBase64,
-  "filename": "graduation-2025.jpg",
-  "metadata": map[string]string{
-    "event_name": "Wisuda 2025",
-    "taken_at":   "2025-01-18T10:00:00Z",
+ "image":    imageBase64,
+ "filename": "graduation-2025.jpg",
+ "metadata": map[string]string{
+ "event_name": "Wisuda 2025",
+ "taken_at": "2025-01-18T10:00:00Z",
   },
 })
 req, _ := http.NewRequest("POST",
-  "https://api.ambilfoto.id/api/v1/photo/upload",
+ "https://api.ambilfoto.id/api/v1/photo/upload",
   bytes.NewBuffer(body),
 )
 req.Header.Set("X-Api-Key", "af_prod_xxx")
@@ -282,11 +282,11 @@ let resp = client
   .send().await?;`,
     Java: `String body = """
   {
-    "image": "%s",
-    "filename": "graduation-2025.jpg",
-    "metadata": {
-      "event_name": "Wisuda 2025",
-      "taken_at": "2025-01-18T10:00:00Z"
+ "image": "%s",
+ "filename": "graduation-2025.jpg",
+ "metadata": {
+ "event_name": "Wisuda 2025",
+ "taken_at": "2025-01-18T10:00:00Z"
     }
   }""".formatted(imageBase64);
 
@@ -297,14 +297,14 @@ var req = HttpRequest.newBuilder()
   .POST(HttpRequest.BodyPublishers.ofString(body))
   .build();`,
     Python: `response = httpx.post(
-    "https://api.ambilfoto.id/api/v1/photo/upload",
+ "https://api.ambilfoto.id/api/v1/photo/upload",
     headers={"X-Api-Key": "af_prod_xxx"},
     json={
-        "image": image_base64,
-        "filename": "graduation-2025.jpg",
-        "metadata": {
-            "event_name": "Wisuda 2025",
-            "taken_at": "2025-01-18T10:00:00Z",
+ "image": image_base64,
+ "filename": "graduation-2025.jpg",
+ "metadata": {
+ "event_name": "Wisuda 2025",
+ "taken_at": "2025-01-18T10:00:00Z",
         },
     },
 )
@@ -317,12 +317,12 @@ print(f"Photo ID: {data['photo_id']}")`,
   -H "Content-Type: application/json" \\
   -d '{"embedding": [0.123, -0.456, 0.789, ...]}'`,
     JavaScript: `const response = await fetch(
-  "https://api.ambilfoto.id/api/v1/photo/match",
+ "https://api.ambilfoto.id/api/v1/photo/match",
   {
     method: "POST",
     headers: {
-      "X-Api-Key": "af_prod_xxx",
-      "Content-Type": "application/json",
+ "X-Api-Key": "af_prod_xxx",
+ "Content-Type": "application/json",
     },
     body: JSON.stringify({ embedding }),
   }
@@ -343,12 +343,12 @@ const matchFace = async (
   embedding: number[]
 ): Promise<MatchResult[]> => {
   const res = await fetch(
-    "https://api.ambilfoto.id/api/v1/photo/match",
+ "https://api.ambilfoto.id/api/v1/photo/match",
     {
       method: "POST",
       headers: {
-        "X-Api-Key": "af_prod_xxx",
-        "Content-Type": "application/json",
+ "X-Api-Key": "af_prod_xxx",
+ "Content-Type": "application/json",
       },
       body: JSON.stringify({ embedding }),
     }
@@ -357,13 +357,13 @@ const matchFace = async (
   return data.photos;
 };`,
     PHP: `$response = $client->post(
-  "https://api.ambilfoto.id/api/v1/photo/match",
+ "https://api.ambilfoto.id/api/v1/photo/match",
   [
-    "headers" => [
-      "X-Api-Key"    => "af_prod_xxx",
-      "Content-Type" => "application/json",
+ "headers" => [
+ "X-Api-Key"    => "af_prod_xxx",
+ "Content-Type" => "application/json",
     ],
-    "json" => ["embedding" => $embedding],
+ "json" => ["embedding" => $embedding],
   ]
 );
 $photos = json_decode(
@@ -373,7 +373,7 @@ $photos = json_decode(
   map[string]any{"embedding": embedding},
 )
 req, _ := http.NewRequest("POST",
-  "https://api.ambilfoto.id/api/v1/photo/match",
+ "https://api.ambilfoto.id/api/v1/photo/match",
   bytes.NewBuffer(body),
 )
 req.Header.Set("X-Api-Key", "af_prod_xxx")
@@ -394,7 +394,7 @@ var req = HttpRequest.newBuilder()
   .POST(HttpRequest.BodyPublishers.ofString(body))
   .build();`,
     Python: `response = httpx.post(
-    "https://api.ambilfoto.id/api/v1/photo/match",
+ "https://api.ambilfoto.id/api/v1/photo/match",
     headers={"X-Api-Key": "af_prod_xxx"},
     json={"embedding": embedding},
 )
@@ -406,7 +406,7 @@ for p in photos:
     cURL: `curl https://api.ambilfoto.id/api/v1/usage \\
   -H "X-Api-Key: af_prod_xxx"`,
     JavaScript: `const response = await fetch(
-  "https://api.ambilfoto.id/api/v1/usage",
+ "https://api.ambilfoto.id/api/v1/usage",
   { headers: { "X-Api-Key": "af_prod_xxx" } }
 );
 const { data } = await response.json();
@@ -423,19 +423,19 @@ console.log(\`\${data.api_hits.remaining} hits remaining\`);`,
 }
 
 const res = await fetch(
-  "https://api.ambilfoto.id/api/v1/usage",
+ "https://api.ambilfoto.id/api/v1/usage",
   { headers: { "X-Api-Key": "af_prod_xxx" } }
 );
 const { data }: { data: UsageData } = await res.json();`,
     PHP: `$response = $client->get(
-  "https://api.ambilfoto.id/api/v1/usage",
+ "https://api.ambilfoto.id/api/v1/usage",
   ["headers" => ["X-Api-Key" => "af_prod_xxx"]]
 );
 $data = json_decode(
   $response->getBody(), true
 )["data"];`,
     Go: `req, _ := http.NewRequest("GET",
-  "https://api.ambilfoto.id/api/v1/usage", nil)
+ "https://api.ambilfoto.id/api/v1/usage", nil)
 req.Header.Set("X-Api-Key", "af_prod_xxx")
 resp, _ := client.Do(req)`,
     Rust: `let resp = client
@@ -450,7 +450,7 @@ resp, _ := client.Do(req)`,
 var resp = http.send(req,
   HttpResponse.BodyHandlers.ofString());`,
     Python: `response = httpx.get(
-    "https://api.ambilfoto.id/api/v1/usage",
+ "https://api.ambilfoto.id/api/v1/usage",
     headers={"X-Api-Key": "af_prod_xxx"},
 )
 data = response.json()["data"]`,
@@ -459,44 +459,44 @@ data = response.json()["data"]`,
 
 const RESPONSES: Record<Endpoint, string> = {
   analyze: `{
-  "success": true,
-  "face_detected": true,
-  "confidence": 0.98,
-  "embedding_size": 512,
-  "embedding": [0.123, -0.456, 0.789, "..."]
+ "success": true,
+ "face_detected": true,
+ "confidence": 0.98,
+ "embedding_size": 512,
+ "embedding": [0.123, -0.456, 0.789, "..."]
 }`,
   upload: `{
-  "success": true,
-  "photo_id": "e3f2a1b4-...",
-  "faces_detected": 3,
-  "quota": {
-    "used": 251,
-    "limit": 1000,
-    "remaining": 749
+ "success": true,
+ "photo_id": "e3f2a1b4-...",
+ "faces_detected": 3,
+ "quota": {
+ "used": 251,
+ "limit": 1000,
+ "remaining": 749
   }
 }`,
   match: `{
-  "success": true,
-  "matched": 5,
-  "photos": [{
-    "photo_id": "uuid",
-    "filename": "graduation.jpg",
-    "similarity": 0.97,
-    "url": "https://storage.ambilfoto.id/...",
-    "metadata": { "event_name": "Wisuda 2025" }
+ "success": true,
+ "matched": 5,
+ "photos": [{
+ "photo_id": "uuid",
+ "filename": "graduation.jpg",
+ "similarity": 0.97,
+ "url": "https://storage.ambilfoto.id/...",
+ "metadata": { "event_name": "Wisuda 2025" }
   }]
 }`,
   usage: `{
-  "success": true,
-  "data": {
-    "plan": { "name": "Super 1", "rate_limit_rpm": 60 },
-    "billing": { "cycle": "monthly", "price_month": 99000 },
-    "days_remaining": 12,
-    "api_hits": {
-      "used": 250,
-      "limit": 1000,
-      "remaining": 750,
-      "pct": 25
+ "success": true,
+ "data": {
+ "plan": { "name": "Super 1", "rate_limit_rpm": 60 },
+ "billing": { "cycle": "monthly", "price_month": 99000 },
+ "days_remaining": 12,
+ "api_hits": {
+ "used": 250,
+ "limit": 1000,
+ "remaining": 750,
+ "pct": 25
     }
   }
 }`,
@@ -504,9 +504,9 @@ const RESPONSES: Record<Endpoint, string> = {
 
 const LANG_STYLE: Record<Language, { pill: string; active: string; dot: string }> = {
   cURL:       { pill: "border-orange-200 text-orange-600 bg-orange-50",       active: "border-orange-400 bg-orange-100 text-orange-700 font-semibold",  dot: "bg-orange-400" },
-  JavaScript: { pill: "border-yellow-200 text-yellow-600 bg-yellow-50",       active: "border-yellow-400 bg-yellow-100 text-yellow-700 font-semibold",  dot: "bg-yellow-400" },
+  JavaScript: { pill: "border-amber-200 text-amber-600 bg-amber-50",       active: "border-amber-400 bg-amber-100 text-amber-700 font-semibold",  dot: "bg-amber-400" },
   TypeScript: { pill: "border-blue-200 text-blue-600 bg-blue-50",             active: "border-blue-500 bg-blue-100 text-blue-700 font-semibold",        dot: "bg-blue-500"   },
-  PHP:        { pill: "border-indigo-200 text-indigo-600 bg-indigo-50",       active: "border-indigo-400 bg-indigo-100 text-indigo-700 font-semibold",  dot: "bg-indigo-400" },
+  PHP:        { pill: "border-blue-200 text-blue-600 bg-blue-50",       active: "border-blue-400 bg-blue-100 text-blue-700 font-semibold",  dot: "bg-blue-400" },
   Go:         { pill: "border-cyan-200 text-cyan-600 bg-cyan-50",             active: "border-cyan-500 bg-cyan-100 text-cyan-700 font-semibold",        dot: "bg-cyan-500"   },
   Rust:       { pill: "border-red-200 text-red-600 bg-red-50",                active: "border-red-400 bg-red-100 text-red-700 font-semibold",           dot: "bg-red-500"    },
   Java:       { pill: "border-amber-200 text-amber-600 bg-amber-50",          active: "border-amber-400 bg-amber-100 text-amber-700 font-semibold",     dot: "bg-amber-500"  },
@@ -661,7 +661,7 @@ function MobileNav({ activeSection, onSelect }: { activeSection: string; onSelec
         <span className="ml-2 text-slate-400 flex-shrink-0">{open ? "▲" : "▼"}</span>
       </button>
       {open && (
-        <div className="border-t border-slate-100 bg-white shadow-lg">
+        <div className="border-t border-slate-100 bg-white shadow-sm">
           {SECTIONS.map(({ id, label }) => (
             <a
               key={id}
@@ -802,7 +802,7 @@ export default function DeveloperDocs() {
                 { n: "04", title: "Get your API keys",    desc: "Keys sent via email and available in dashboard" },
                 { n: "05", title: "Start integrating",    desc: "Use the examples below to make your first request" },
               ].map((s) => (
-                <div key={s.n} className="flex items-start gap-3 px-3 sm:px-4 py-3 sm:py-3.5 bg-slate-50 border border-slate-200 rounded-xl hover:border-blue-200 hover:bg-blue-50/30 transition-colors">
+                <div key={s.n} className="flex items-start gap-3 px-3 sm:px-4 py-3 sm:py-3.5 bg-slate-50 border border-slate-200 rounded-xl hover:border-blue-200 hover:bg-white transition-colors">
                   <span className="text-[11px] font-bold font-mono text-blue-600 bg-blue-100 px-2 py-0.5 rounded-md shrink-0 mt-0.5">
                     {s.n}
                   </span>
@@ -827,8 +827,8 @@ export default function DeveloperDocs() {
 
             {/* Stack on mobile, 2-col on md+ */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-              <div className="border border-violet-200 rounded-xl p-4 bg-violet-50/40">
-                <p className="text-xs font-bold text-violet-600 uppercase tracking-widest mb-2">
+              <div className="border border-blue-200 rounded-xl p-4 bg-blue-50/40">
+                <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-2">
                   🔐 JWT Bearer Token
                 </p>
                 <p className="text-xs text-slate-500 mb-3">
@@ -914,7 +914,7 @@ export default function DeveloperDocs() {
             ] as { id: Endpoint; method: "POST" | "GET"; path: string; description: string }[]
           ).map(({ id, method, path, description }) => (
             <section key={id} id={id} className="content-block mb-10 sm:mb-12 pb-10 sm:pb-12 border-b border-slate-100">
-              <div className="border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-200">
+              <div className="border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm hover:border-slate-300 hover:border-slate-300 transition-all duration-200">
                 <EndpointSection method={method} path={path} description={description} endpoint={id} />
               </div>
             </section>
@@ -922,7 +922,7 @@ export default function DeveloperDocs() {
 
           {/* Error Reference */}
           <section id="errors" className="content-block mb-10 sm:mb-12">
-            <div className="border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-200">
+            <div className="border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm hover:border-slate-300 hover:border-slate-300 transition-all duration-200">
               <div className="flex items-center gap-2.5 mb-2">
                 <span className="text-xl">📖</span>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Error Reference</h2>
@@ -930,11 +930,11 @@ export default function DeveloperDocs() {
               <p className="text-sm text-slate-500 mb-5">All errors return a consistent JSON envelope:</p>
 
               <CodeBlock lang="JSON" code={`{
-  "success": false,
-  "code": 429,
-  "error": "Rate limit exceeded. Slow down and retry.",
-  "retry_after": "60 seconds",
-  "limit_rpm": 60
+ "success": false,
+ "code": 429,
+ "error": "Rate limit exceeded. Slow down and retry.",
+ "retry_after": "60 seconds",
+ "limit_rpm": 60
 }`} />
 
               {/* Table: scrollable on mobile */}
@@ -951,18 +951,18 @@ export default function DeveloperDocs() {
                   </thead>
                   <tbody>
                     {[
-                      ["401", "API Key tidak ada atau format salah (bukan af_prod_/af_dev_)",     "Gunakan header X-Api-Key dengan format yang benar",                     "amber"],
-                      ["401", "Menggunakan Authorization: Bearer di /api/v1/*",                  "Ganti ke X-Api-Key header — Bearer hanya untuk /api/auth/* dan /api/developer/*", "amber"],
-                      ["401", "JWT token expired atau tidak valid",                              "Login ulang untuk mendapat token baru",                                "amber"],
-                      ["402", "Subscription tidak aktif atau expired",                          "Renew subscription di Developer Dashboard",                             "red"],
-                      ["429", "Rate limit exceeded (per menit per API key)",                    "Tunggu 60 detik, cek field retry_after di response",                    "violet"],
-                      ["507", "API hit limit bulan ini habis",                                  "Upgrade plan atau tunggu billing period berikutnya",                    "rose"],
+                      ["401", "API Key tidak ada atau format salah (bukan af_prod_/af_dev_)", "Gunakan header X-Api-Key dengan format yang benar", "amber"],
+                      ["401", "Menggunakan Authorization: Bearer di /api/v1/*", "Ganti ke X-Api-Key header — Bearer hanya untuk /api/auth/* dan /api/developer/*", "amber"],
+                      ["401", "JWT token expired atau tidak valid", "Login ulang untuk mendapat token baru", "amber"],
+                      ["402", "Subscription tidak aktif atau expired", "Renew subscription di Developer Dashboard", "red"],
+                      ["429", "Rate limit exceeded (per menit per API key)", "Tunggu 60 detik, cek field retry_after di response", "violet"],
+                      ["507", "API hit limit bulan ini habis", "Upgrade plan atau tunggu billing period berikutnya", "rose"],
                     ].map(([code, desc, fix, color]) => {
                       const codeCls: Record<string, string> = {
-                        amber:  "text-amber-700 bg-amber-50 border-amber-200",
-                        red:    "text-red-700 bg-red-50 border-red-200",
-                        violet: "text-violet-700 bg-violet-50 border-violet-200",
-                        rose:   "text-rose-700 bg-rose-50 border-rose-200",
+                        amber: "text-amber-700 bg-amber-50 border-amber-200",
+                        red: "text-red-700 bg-red-50 border-red-200",
+                        violet: "text-blue-700 bg-blue-50 border-blue-200",
+                        rose: "text-rose-700 bg-rose-50 border-rose-200",
                       };
                       return (
                         <tr key={desc} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
@@ -983,7 +983,7 @@ export default function DeveloperDocs() {
           </section>
 
           {/* CTA */}
-          <div className="content-block text-center px-4 sm:px-8 py-10 sm:py-12 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100">
+          <div className="content-block text-center px-4 sm:px-8 py-10 sm:py-12 rounded-xl bg-gradient-to-br from-blue-50 to-blue-50 border border-blue-100">
             <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Ready to integrate?</p>
             <p className="text-sm text-slate-500 mb-6 sm:mb-7">
               Choose a plan and get your API keys in minutes. Start with the development sandbox key.

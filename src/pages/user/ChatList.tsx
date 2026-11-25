@@ -66,7 +66,7 @@ const ChatList = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-background to-muted/20">
+    <div className="min-h-screen flex flex-col bg-white">
       <Header />
       <main className="flex-1 container max-w-2xl mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-6">
@@ -126,7 +126,7 @@ const ChatList = () => {
               return (
                 <Card
                   key={chat.id}
-                  className="border-border/50 hover:border-primary/30 cursor-pointer transition-all hover:shadow-md"
+                  className="border-border/50 hover:border-primary/30 cursor-pointer transition-all hover:border-slate-300"
                   onClick={() => handleChatClick(chat)}
                 >
                   <CardContent className="p-4">

@@ -55,29 +55,30 @@ const NewPhotosBanner = ({
   onReload: () => void;
   onDismiss: () => void;
 }) => (
-  <div className="mb-5 rounded-2xl border-2 border-emerald-300 bg-gradient-to-r from-emerald-50 via-teal-50 to-cyan-50 px-5 py-4 flex items-center gap-3 shadow-md animate-in slide-in-from-top-2 duration-300">
-    <div className="h-9 w-9 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
-      <Bell className="h-5 w-5 text-emerald-600 animate-bounce" />
+  <div className="mb-5 flex items-center gap-3 rounded-xl border border-slate-200 border-l-[3px] border-l-blue-600 bg-white px-4 py-3.5 animate-in slide-in-from-top-2 duration-300">
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50">
+      <Bell className="h-[18px] w-[18px] text-blue-600" />
     </div>
     <div className="flex-1">
-      <p className="font-semibold text-emerald-800 text-sm">
-        🎉 {count} foto baru ditemukan!
+      <p className="text-[13px] font-semibold text-slate-900">
+        {count} foto baru ditemukan
       </p>
-      <p className="text-xs text-emerald-600 mt-0.5">
-        AI kami baru saja mencocokkan wajah Anda dengan foto-foto terbaru
+      <p className="mt-0.5 text-xs text-slate-500">
+        AI baru saja mencocokkan wajah Anda dengan foto terbaru
       </p>
     </div>
     <Button
       size="sm"
       onClick={onReload}
-      className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs px-3 shrink-0"
+      className="shrink-0"
     >
       <RefreshCw className="h-3 w-3 mr-1.5" />
       Lihat sekarang
     </Button>
     <button
       onClick={onDismiss}
-      className="text-emerald-400 hover:text-emerald-600 transition-colors shrink-0"
+      className="shrink-0 text-slate-400 transition-colors hover:text-slate-700"
+      aria-label="Tutup"
     >
       <X className="h-4 w-4" />
     </button>
@@ -99,17 +100,17 @@ const AutoMatchBanner = ({
 
   if (state === "searching") {
     return (
-      <div className="mb-5 rounded-2xl border-2 border-blue-200 bg-gradient-to-r from-blue-50 to-sky-50 px-5 py-4 flex items-center gap-3">
-        <div className="h-9 w-9 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
-          <Loader2 className="h-5 w-5 text-blue-600 animate-spin" />
+      <div className="mb-5 flex items-center gap-3 rounded-xl border border-slate-200 border-l-[3px] border-l-blue-600 bg-white px-4 py-3.5">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50">
+          <Loader2 className="h-[18px] w-[18px] animate-spin text-blue-600" />
         </div>
         <div>
-          <p className="font-semibold text-blue-800 text-sm">
+          <p className="text-[13px] font-semibold text-slate-900">
             {source === "register"
               ? "Mencari semua foto Anda dari event yang tersedia..."
               : "AI sedang mencocokkan wajah Anda di background..."}
           </p>
-          <p className="text-xs text-blue-600 mt-0.5">
+          <p className="mt-0.5 text-xs text-slate-500">
             Foto yang sudah ada ditampilkan di bawah. Foto baru akan muncul otomatis.
           </p>
         </div>
@@ -119,33 +120,32 @@ const AutoMatchBanner = ({
 
   if (state === "found" && count > 0) {
     return (
-      <div className="mb-5 rounded-2xl border-2 border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 px-5 py-4 flex items-center gap-3">
-        <div className="h-9 w-9 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
-          <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+      <div className="mb-5 flex items-center gap-3 rounded-xl border border-slate-200 border-l-[3px] border-l-emerald-500 bg-white px-4 py-3.5">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50">
+          <CheckCircle2 className="h-[18px] w-[18px] text-emerald-600" />
         </div>
         <div className="flex-1">
-          <p className="font-semibold text-emerald-800 text-sm">
-            Ditemukan {count} foto yang cocok dengan wajah Anda! 🎉
+          <p className="text-[13px] font-semibold text-slate-900">
+            Ditemukan {count} foto yang cocok dengan wajah Anda
           </p>
-          <p className="text-xs text-emerald-600 mt-0.5">
+          <p className="mt-0.5 text-xs text-slate-500">
             Foto-foto ini diambil dari semua event yang ada di platform
           </p>
         </div>
-        <Sparkles className="h-5 w-5 text-emerald-400 shrink-0" />
       </div>
     );
   }
 
   return (
-    <div className="mb-5 rounded-2xl border-2 border-amber-200 bg-amber-50 px-5 py-4 flex items-center gap-3">
-      <div className="h-9 w-9 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
-        <Camera className="h-5 w-5 text-amber-600" />
+    <div className="mb-5 flex items-center gap-3 rounded-xl border border-slate-200 border-l-[3px] border-l-amber-400 bg-white px-4 py-3.5">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50">
+        <Camera className="h-[18px] w-[18px] text-amber-700" />
       </div>
       <div>
-        <p className="font-semibold text-amber-800 text-sm">
+        <p className="text-[13px] font-semibold text-slate-900">
           Belum ada foto yang cocok ditemukan
         </p>
-        <p className="text-xs text-amber-600 mt-0.5">
+        <p className="mt-0.5 text-xs text-slate-500">
           Foto Anda akan muncul di sini saat fotografer mengunggah foto dari event yang Anda hadiri
         </p>
       </div>
@@ -186,14 +186,14 @@ const PhotoGallery = () => {
 
   // ── Hook utama: cache-first + background match + polling ──────
   const {
-    photos,          // foto dari cache DB (langsung tampil)
-    loading,         // loading awal
-    reloading,       // sedang reload setelah banner diklik
-    matchState,      // "idle" | "searching" | "found" | "empty"
-    newPhotosCount,  // jumlah foto baru terdeteksi polling
-    showNewBanner,   // tampilkan banner "X foto baru"
-    reloadPhotos,    // reload daftar foto
-    dismissBanner,   // tutup banner tanpa reload
+    photos, // foto dari cache DB (langsung tampil)
+    loading, // loading awal
+    reloading, // sedang reload setelah banner diklik
+    matchState, // "idle" | "searching" | "found" | "empty"
+    newPhotosCount, // jumlah foto baru terdeteksi polling
+    showNewBanner, // tampilkan banner "X foto baru"
+    reloadPhotos, // reload daftar foto
+    dismissBanner, // tutup banner tanpa reload
   } = useMyPhotos(shouldAutoMatch);
 
   // ── Bersihkan sessionStorage setelah dipakai ──────────────────
@@ -259,10 +259,10 @@ const PhotoGallery = () => {
   // ── Derived data ──────────────────────────────────────────────
   const currentPhotos = useMemo(() => {
     switch (activeTab) {
-      case "temuan":   return photos.filter((p) => !p.is_purchased);
+      case "temuan": return photos.filter((p) => !p.is_purchased);
       case "favorite": return favoritePhotos;
-      case "koleksi":  return purchasedPhotos;
-      default:         return photos;
+      case "koleksi": return purchasedPhotos;
+      default: return photos;
     }
   }, [activeTab, photos, favoritePhotos, purchasedPhotos]);
 
@@ -409,7 +409,7 @@ const PhotoGallery = () => {
         link.click();
         document.body.removeChild(link);
         window.URL.revokeObjectURL(url);
-        toast({ title: "Download berhasil! 🎉", description: `${filename} telah diunduh` });
+        toast({ title: "Download berhasil! ", description: `${filename} telah diunduh` });
       } catch (downloadErr: any) {
         if (downloadErr.response?.status === 403) {
           toast({ title: "Foto belum dibeli", description: "Silakan beli foto terlebih dahulu.", variant: "destructive" });
@@ -429,7 +429,7 @@ const PhotoGallery = () => {
           link.click();
           document.body.removeChild(link);
           window.URL.revokeObjectURL(url);
-          toast({ title: "Download berhasil! 🎉", description: `${filename} telah diunduh` });
+          toast({ title: "Download berhasil! ", description: `${filename} telah diunduh` });
         } else {
           throw downloadErr;
         }
@@ -532,7 +532,7 @@ const PhotoGallery = () => {
   const tabs = [
     { id: "temuan" as TabType, label: "Temuan", icon: Eye, count: photos.filter((p) => !p.is_purchased).length, color: "from-blue-500 to-blue-600" },
     { id: "favorite" as TabType, label: "Favorit", icon: Heart, count: favoritePhotos.length, color: "from-pink-500 to-red-500" },
-    { id: "koleksi" as TabType, label: "Koleksi", icon: ShoppingBag, count: purchasedPhotos.length, color: "from-lime-400 to-green-500" },
+    { id: "koleksi" as TabType, label: "Koleksi", icon: ShoppingBag, count: purchasedPhotos.length, color: "from-lime-400 to-emerald-500" },
   ];
 
   const currentTabLoading =
@@ -542,7 +542,7 @@ const PhotoGallery = () => {
   // ── Loading awal ──────────────────────────────────────────────
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col bg-gradient-to-br from-slate-50 to-blue-50">
+      <div className="flex min-h-screen flex-col bg-white">
         <Header />
         <main className="flex-1 py-8">
           <div className="container max-w-7xl">
@@ -567,7 +567,7 @@ const PhotoGallery = () => {
   // ── Empty state ───────────────────────────────────────────────
   if (!loading && photos.length === 0 && favoritePhotos.length === 0 && purchasedPhotos.length === 0) {
     return (
-      <div className="flex min-h-screen flex-col bg-gradient-to-br from-slate-50 to-blue-50">
+      <div className="flex min-h-screen flex-col bg-white">
         <Header />
         <main className="flex-1 py-8">
           <div className="container max-w-7xl">
@@ -576,20 +576,20 @@ const PhotoGallery = () => {
               Kembali ke Dashboard
             </Link>
             <AutoMatchBanner state={matchState} count={0} source={matchSource} />
-            <Card className="border-2 border-blue-200 shadow-xl bg-white/80 backdrop-blur-sm">
-              <div className="p-12 text-center">
-                <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-blue-500 to-yellow-500 rounded-full flex items-center justify-center">
-                  <Camera className="h-10 w-10 text-white" />
+            <Card className="bg-white">
+              <div className="p-10 text-center md:p-14">
+                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-xl bg-blue-50">
+                  <Camera className="h-8 w-8 text-blue-600" />
                 </div>
-                <h2 className="text-3xl font-bold mb-3 bg-gradient-to-r from-blue-600 to-yellow-600 bg-clip-text text-transparent">
-                  {matchState === "empty" ? "Belum Ada Foto Ditemukan" : "Sedang Mencarikan Foto Anda..."}
+                <h2 className="mb-2 text-xl font-semibold tracking-tight text-slate-900">
+                  {matchState === "empty" ? "Belum ada foto ditemukan" : "Sedang mencarikan foto Anda"}
                 </h2>
-                <p className="text-muted-foreground mb-8 text-lg max-w-md mx-auto">
+                <p className="mx-auto mb-7 max-w-md text-sm leading-relaxed text-slate-500">
                   {matchState === "empty"
                     ? "Foto Anda akan otomatis muncul di sini ketika fotografer mengunggah dari event yang Anda hadiri."
                     : "AI kami sedang memindai semua foto dari event. Halaman ini akan otomatis memperbarui."}
                 </p>
-                <Button onClick={() => navigate("/user/scan-face")} size="lg" className="bg-gradient-to-r from-blue-600 to-yellow-600 hover:from-blue-700 hover:to-yellow-700 shadow-lg">
+                <Button onClick={() => navigate("/user/scan-face")} size="lg">
                   <Camera className="mr-2 h-5 w-5" />
                   Pindai Wajah Sekarang
                 </Button>
@@ -604,7 +604,7 @@ const PhotoGallery = () => {
 
   // ── Main render ───────────────────────────────────────────────
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-br from-slate-50 to-blue-50">
+    <div className="flex min-h-screen flex-col bg-white">
       <Header />
 
       <main className="flex-1 py-6">
@@ -612,17 +612,17 @@ const PhotoGallery = () => {
 
           {/* Header */}
           <div className="mb-6">
-            <Link to="/user/dashboard" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-3 transition-all group">
+            <Link to="/user/dashboard" className="mb-3 inline-flex items-center gap-2 text-[13px] text-slate-500 transition-colors hover:text-slate-900">
               <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
               Kembali ke Dashboard
             </Link>
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
               <div>
-                <h1 className="text-2xl md:text-4xl font-black mb-1 bg-blue-900 bg-clip-text text-transparent">
+                <h1 className="mb-1 text-2xl font-semibold tracking-tight text-slate-900">
                   Ambil Foto{" "}
                   {activeTab === "temuan" ? "Temuan" : activeTab === "favorite" ? "Favorit" : "Koleksi"}
                 </h1>
-                <p className="text-muted-foreground">
+                <p className="text-sm text-slate-500">
                   {reloading
                     ? "Memperbarui daftar foto..."
                     : filteredPhotos.length === 0
@@ -632,7 +632,7 @@ const PhotoGallery = () => {
               </div>
               <div className="flex flex-wrap gap-2 shrink-0">
                 <Link to="/user/scan-face">
-                  <Button variant="outline" size="sm" className="border-2 hover:border-blue-400 hover:bg-blue-50 rounded-xl">
+                  <Button variant="outline" size="sm">
                     <Camera className="mr-2 h-4 w-4" />
                     Pindai Lagi
                   </Button>
@@ -643,13 +643,12 @@ const PhotoGallery = () => {
                   size="sm"
                   onClick={reloadPhotos}
                   disabled={reloading}
-                  className="border-2 hover:border-blue-400 hover:bg-blue-50 rounded-xl"
                 >
                   <RefreshCw className={`mr-2 h-4 w-4 ${reloading ? "animate-spin" : ""}`} />
                   Refresh
                 </Button>
                 {filteredPhotos.length > 0 && activeTab === "koleksi" && (
-                  <Button onClick={handleDownloadAll} size="sm" className="bg-amber-500 hover:bg-amber-600 rounded-xl shadow-lg">
+                  <Button onClick={handleDownloadAll} size="sm" variant="accent">
                     <Download className="mr-2 h-4 w-4" />
                     Download ({filteredPhotos.length})
                   </Button>
@@ -677,20 +676,20 @@ const PhotoGallery = () => {
           )}
 
           {/* Tabs */}
-          <div className="mb-5">
-            <div className="inline-flex gap-1.5 p-1.5 bg-white/70 backdrop-blur-xl rounded-2xl border border-gray-200/50 shadow-lg">
+          <div className="mb-5 overflow-x-auto">
+            <div className="inline-flex gap-1 rounded-lg border border-slate-200 bg-white p-1">
               {tabs.map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
                 return (
-                  <button key={tab.id} onClick={() => handleTabChange(tab.id)} className={`relative group transition-all duration-200 ${isActive ? "" : "hover:scale-[1.02]"}`}>
-                    <div className={`relative px-4 py-2.5 rounded-xl transition-all duration-200 ${isActive ? `bg-gradient-to-br ${tab.color} shadow-md` : "bg-transparent hover:bg-gray-50"}`}>
+                  <button key={tab.id} onClick={() => handleTabChange(tab.id)} className="relative">
+                    <div className={`relative rounded-md px-3 py-2 transition-colors ${isActive ? "bg-blue-50" : "hover:bg-slate-50"}`}>
                       <div className="flex items-center gap-2">
-                        <div className={`p-1 rounded-lg ${isActive ? "bg-white/20" : "bg-gray-100"} transition-all`}>
-                          <Icon className={`h-3.5 w-3.5 ${isActive ? "text-white" : "text-gray-600"}`} />
+                        <div className={`rounded p-1 ${isActive ? "bg-blue-100 text-blue-700" : "bg-slate-100 text-slate-500"}`}>
+                          <Icon className={`h-3.5 w-3.5 ${isActive ? "text-blue-700" : "text-slate-500"}`} />
                         </div>
-                        <span className={`text-sm font-bold whitespace-nowrap ${isActive ? "text-white" : "text-gray-700"}`}>{tab.label}</span>
-                        <div className={`px-2 py-0.5 rounded-full text-xs font-bold min-w-[24px] text-center ${isActive ? "bg-white/30 text-white" : "bg-gray-200 text-gray-600"}`}>
+                        <span className={`whitespace-nowrap text-[13px] font-medium ${isActive ? "text-blue-700" : "text-slate-600"}`}>{tab.label}</span>
+                        <div className={`min-w-[22px] rounded px-1.5 py-0.5 text-center text-[11px] font-semibold ${isActive ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-500"}`}>
                           {tab.count}
                         </div>
                       </div>
@@ -703,15 +702,15 @@ const PhotoGallery = () => {
 
           {/* Filter & Controls */}
           {filteredPhotos.length > 0 && (
-            <Card className="mb-5 border-2 border-gray-100 shadow-md bg-white/70 backdrop-blur-sm rounded-2xl overflow-hidden">
+            <Card className="mb-5 border border-slate-100 shadow-sm bg-white rounded-xl overflow-hidden">
               <div className="p-3">
                 <div className="flex flex-col md:flex-row gap-2">
                   <div className="relative flex-1">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input placeholder="Cari foto, event, atau lokasi..." className="pl-9 border-2 focus:border-blue-400 rounded-xl bg-white" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
+                    <Input placeholder="Cari foto, event, atau lokasi..." className="pl-9 border focus:border-blue-400 rounded-xl bg-white" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
                   </div>
                   <Select value={selectedEvent} onValueChange={setSelectedEvent}>
-                    <SelectTrigger className="w-full md:w-[180px] border-2 rounded-xl bg-white">
+                    <SelectTrigger className="w-full md:w-[180px] border rounded-xl bg-white">
                       <Filter className="mr-2 h-4 w-4" />
                       <SelectValue placeholder="Acara" />
                     </SelectTrigger>
@@ -722,7 +721,7 @@ const PhotoGallery = () => {
                     </SelectContent>
                   </Select>
                   <Select value={sortBy} onValueChange={setSortBy}>
-                    <SelectTrigger className="w-full md:w-[160px] border-2 rounded-xl bg-white">
+                    <SelectTrigger className="w-full md:w-[160px] border rounded-xl bg-white">
                       <SelectValue placeholder="Urutkan" />
                     </SelectTrigger>
                     <SelectContent>
@@ -732,7 +731,7 @@ const PhotoGallery = () => {
                       <SelectItem value="event">Acara / Lokasi</SelectItem>
                     </SelectContent>
                   </Select>
-                  <div className="flex gap-1 border-2 border-gray-200 rounded-xl p-1 bg-white">
+                  <div className="flex gap-1 border border-slate-200 rounded-xl p-1 bg-white">
                     <Button variant={viewMode === "grid" ? "secondary" : "ghost"} size="sm" onClick={() => setViewMode("grid")} className="h-8 w-8 p-0 rounded-lg">
                       <Grid3x3 className="h-4 w-4" />
                     </Button>
@@ -757,23 +756,23 @@ const PhotoGallery = () => {
           {currentTabLoading ? (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
               {Array.from({ length: 8 }).map((_, i) => (
-                <Card key={i} className="overflow-hidden border-2 rounded-2xl">
+                <Card key={i} className="overflow-hidden border rounded-xl">
                   <Skeleton className="aspect-square w-full" />
                   <div className="p-3"><Skeleton className="h-8 w-full" /></div>
                 </Card>
               ))}
             </div>
           ) : filteredPhotos.length === 0 ? (
-            <Card className="border-2 border-gray-200 shadow-xl p-12 text-center bg-white/80 backdrop-blur-sm rounded-2xl">
+            <Card className="border border-slate-200 shadow-sm p-12 text-center bg-white rounded-xl">
               {activeTab === "temuan" && (
                 <>
                   <div className="relative w-20 h-20 mx-auto mb-4">
-                    <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-yellow-400 rounded-full animate-pulse" />
-                    <div className="absolute inset-2 bg-white rounded-full flex items-center justify-center">
+                    <div className="absolute inset-0 rounded-full bg-blue-50" />
+                    <div className="absolute inset-2 flex items-center justify-center rounded-full bg-white">
                       <Sparkles className="h-10 w-10 text-blue-500" />
                     </div>
                   </div>
-                  <h3 className="text-2xl font-black mb-2 bg-gradient-to-r from-blue-600 to-yellow-600 bg-clip-text text-transparent">
+                  <h3 className="mb-2 text-xl font-semibold tracking-tight text-slate-900">
                     Semua Foto Sudah Dibeli!
                   </h3>
                   <p className="text-muted-foreground mb-6">
@@ -784,18 +783,18 @@ const PhotoGallery = () => {
               {activeTab === "favorite" && (
                 <>
                   <Heart className="h-16 w-16 text-pink-400 mx-auto mb-4" />
-                  <h3 className="text-2xl font-black mb-2">Belum Ada Foto Favorit</h3>
-                  <p className="text-muted-foreground mb-6">Tandai foto favorit dengan tekan tombol hati ❤️</p>
+                  <h3 className="text-2xl font-semibold mb-2">Belum Ada Foto Favorit</h3>
+                  <p className="text-muted-foreground mb-6">Tandai foto favorit dengan menekan tombol hati.</p>
                 </>
               )}
               {activeTab === "koleksi" && (
                 <>
                   <ShoppingBag className="h-16 w-16 text-lime-400 mx-auto mb-4" />
-                  <h3 className="text-2xl font-black mb-2">Koleksi Masih Kosong</h3>
-                  <p className="text-muted-foreground mb-6">Mulai beli foto favorit untuk membangun koleksi! 🛍️</p>
+                  <h3 className="text-2xl font-semibold mb-2">Koleksi Masih Kosong</h3>
+                  <p className="text-muted-foreground mb-6">Mulai beli foto favorit untuk membangun koleksi.</p>
                 </>
               )}
-              <Button variant="outline" onClick={() => { setSelectedEvent("all"); setSearchQuery(""); if (activeTab !== "temuan") handleTabChange("temuan"); }} className="border-2 rounded-xl">
+              <Button variant="outline" onClick={() => { setSelectedEvent("all"); setSearchQuery(""); if (activeTab !== "temuan") handleTabChange("temuan"); }} className="border rounded-xl">
                 {activeTab === "temuan" ? "Hapus Filter" : "Lihat Temuan"}
               </Button>
             </Card>

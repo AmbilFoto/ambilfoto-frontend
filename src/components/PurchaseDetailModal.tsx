@@ -59,15 +59,15 @@ const PurchaseDetailModal = ({ open, onClose, transactionId, onUpdate }: Purchas
 
   const getEscrowStatusBadge = (status: string) => {
     const statusConfig: Record<string, { color: string; label: string }> = {
-      PENDING_PAYMENT: { color: 'bg-gray-500', label: 'Menunggu Pembayaran' },
+      PENDING_PAYMENT: { color: 'bg-slate-500', label: 'Menunggu Pembayaran' },
       HELD: { color: 'bg-blue-500', label: 'Dana Ditahan' },
       WAITING_CONFIRMATION: { color: 'bg-orange-500', label: 'Menunggu Konfirmasi' },
-      REVISION_REQUESTED: { color: 'bg-purple-500', label: 'Revisi Diminta' },
-      RELEASED: { color: 'bg-green-500', label: 'Selesai' },
+      REVISION_REQUESTED: { color: 'bg-blue-500', label: 'Revisi Diminta' },
+      RELEASED: { color: 'bg-emerald-500', label: 'Selesai' },
       REFUNDED: { color: 'bg-red-500', label: 'Dikembalikan' },
     };
     
-    const config = statusConfig[status] || { color: 'bg-gray-500', label: status };
+    const config = statusConfig[status] || { color: 'bg-slate-500', label: status };
     
     return (
       <Badge className={`${config.color} text-white`}>
@@ -78,9 +78,9 @@ const PurchaseDetailModal = ({ open, onClose, transactionId, onUpdate }: Purchas
 
   const getDeliveryStatusBadge = (status: string) => {
     const colors: Record<string, string> = {
-      PENDING: 'bg-gray-500',
+      PENDING: 'bg-slate-500',
       UPLOADED: 'bg-blue-500',
-      CONFIRMED: 'bg-green-500',
+      CONFIRMED: 'bg-emerald-500',
       REJECTED: 'bg-red-500',
     };
     
@@ -92,7 +92,7 @@ const PurchaseDetailModal = ({ open, onClose, transactionId, onUpdate }: Purchas
     };
     
     return (
-      <Badge className={`${colors[status] || 'bg-gray-500'} text-white`}>
+      <Badge className={`${colors[status] || 'bg-slate-500'} text-white`}>
         {labels[status] || status}
       </Badge>
     );
@@ -155,7 +155,7 @@ const PurchaseDetailModal = ({ open, onClose, transactionId, onUpdate }: Purchas
             </div>
           ) : !detail ? (
             <div className="py-12 text-center text-muted-foreground">
-              <AlertCircle className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+              <AlertCircle className="h-12 w-12 mx-auto mb-4 text-slate-400" />
               <p>Gagal memuat detail pembelian</p>
               <Button 
                 variant="outline" 
@@ -191,19 +191,19 @@ const PurchaseDetailModal = ({ open, onClose, transactionId, onUpdate }: Purchas
               )}
 
               {detail.escrow.status === 'RELEASED' && detail.photo.download_url && (
-                <div className="flex gap-3 p-4 bg-green-50 rounded-lg border border-green-200">
+                <div className="flex gap-3 p-4 bg-emerald-50 rounded-lg border border-emerald-200">
                   <div className="flex-1">
-                    <p className="font-semibold text-green-900 flex items-center gap-2">
+                    <p className="font-semibold text-emerald-900 flex items-center gap-2">
                       <CheckCircle className="h-5 w-5" />
                       Foto Siap Diunduh!
                     </p>
-                    <p className="text-sm text-green-700">
+                    <p className="text-sm text-emerald-700">
                       Pembayaran telah dikirim ke fotografer. Silakan unduh foto resolusi tinggi Anda.
                     </p>
                   </div>
                   <Button 
                     onClick={handleDownload}
-                    className="bg-green-600 hover:bg-green-700"
+                    className="bg-emerald-600 hover:bg-emerald-700"
                   >
                     <Download className="h-4 w-4 mr-2" />
                     Unduh Foto
@@ -376,12 +376,12 @@ const PurchaseDetailModal = ({ open, onClose, transactionId, onUpdate }: Purchas
                   </div>
 
                   {detail.escrow.released_at && (
-                    <div className="mt-4 p-3 bg-green-50 rounded-lg border border-green-200">
-                      <p className="text-sm text-green-800">
+                    <div className="mt-4 p-3 bg-emerald-50 rounded-lg border border-emerald-200">
+                      <p className="text-sm text-emerald-800">
                         <CheckCircle className="h-4 w-4 inline mr-2" />
                         <strong>Dana dirilis pada:</strong> {format(new Date(detail.escrow.released_at), 'dd MMM yyyy, HH:mm', { locale: id })}
                       </p>
-                      <p className="text-sm text-green-700 mt-1">
+                      <p className="text-sm text-emerald-700 mt-1">
                         Fotografer menerima: Rp {detail.payment.photographer_share.toLocaleString('id-ID')}
                       </p>
                     </div>
@@ -492,7 +492,7 @@ const PurchaseDetailModal = ({ open, onClose, transactionId, onUpdate }: Purchas
                           )}
 
                           {delivery.status === 'CONFIRMED' && delivery.confirmed_at && (
-                            <div className="mt-2 text-sm text-green-600 flex items-center gap-1">
+                            <div className="mt-2 text-sm text-emerald-600 flex items-center gap-1">
                               <CheckCircle className="h-3 w-3" />
                               Dikonfirmasi pada {format(new Date(delivery.confirmed_at), 'dd MMM HH:mm', { locale: id })}
                             </div>
