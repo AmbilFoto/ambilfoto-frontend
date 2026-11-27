@@ -253,24 +253,6 @@ export const photographerEscrowService = {
   },
 
   /**
-   * Upload hi-res photo (legacy method - accepts File)
-   * @deprecated Use uploadHiRes with FormData instead
-   */
-  async uploadHiResPhoto(
-    transactionId: string,
-    file: File,
-    photographerNotes?: string
-  ): Promise<UploadResponse> {
-    const formData = new FormData();
-    formData.append('file', file);
-    if (photographerNotes) {
-      formData.append('photographer_notes', photographerNotes);
-    }
-    
-    return this.uploadHiRes(transactionId, formData);
-  },
-
-  /**
    * Get upload statistics
    */
   async getUploadStats(): Promise<{

@@ -126,7 +126,7 @@ const ChatRoom = () => {
     <div className="min-h-screen flex flex-col bg-background">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-        <div className="container max-w-2xl mx-auto px-4 py-3">
+        <div className="mx-auto w-full max-w-lg px-4 py-3">
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="icon" onClick={() => navigate(backPath)} className="shrink-0">
               <ArrowLeft className="h-5 w-5" />
@@ -182,7 +182,7 @@ const ChatRoom = () => {
 
       {/* Messages */}
       <main className="flex-1 overflow-y-auto">
-        <div className="container max-w-2xl mx-auto px-4 py-4">
+        <div className="mx-auto w-full max-w-lg px-4 py-4">
           {isLoading ? (
             <div className="space-y-4">
               {Array.from({ length: 6 }).map((_, i) => (
@@ -256,7 +256,7 @@ const ChatRoom = () => {
 
       {/* Input */}
       <footer className="sticky bottom-0 bg-background border-t border-border">
-        <div className="container max-w-2xl mx-auto px-4 py-3">
+        <div className="mx-auto w-full max-w-lg px-4 py-3">
           {chatInfo?.is_locked ? (
             <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground py-2">
               <Lock className="h-4 w-4" />

@@ -3,8 +3,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import MobilePage from "@/components/layout/MobilePage";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -40,6 +39,7 @@ import { PhotoLightbox } from "@/components/PhotoLightbox";
 import { PhotoPurchaseModal } from "@/components/PhotoPurchaseModal";
 import { toast as sonnerToast } from "sonner";
 import { buyerEscrowService } from "@/services/api/buyer.escrow.service";
+import { hiresService } from "@/services/api/hires.service";
 import { useMyPhotos, MatchState } from "@/hooks/useMyPhotos";
 
 type TabType = "temuan" | "favorite" | "koleksi";
@@ -174,6 +174,8 @@ const PhotoGallery = () => {
   const [photoToPurchase, setPhotoToPurchase] = useState<UserPhoto | null>(null);
   const [userPointBalance, setUserPointBalance] = useState(0);
   const [matchSource, setMatchSource] = useState<string>("manual");
+  // photo_id → hi-res delivery status (waiting/uploaded/delivered) for free photos
+  const [hiresStatusByPhoto, setHiresStatusByPhoto] = useState<Record<string, string>>({});
 
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -205,6 +207,33 @@ const PhotoGallery = () => {
       sessionStorage.removeItem("auto_match_source");
     }
   }, []);
+
+  // ── Hi-res delivery status untuk foto gratis ─────────────────
+  useEffect(() => {
+    let cancelled = false;
+    hiresService
+      .getMyHiResPhotos()
+      .then((response) => {
+        if (cancelled || !response.success || !response.data) return;
+        const map: Record<string, string> = {};
+        response.data.forEach((item) => {
+          const status = item.hires_status || (item as any).status;
+          if (item.photo_id && status) map[item.photo_id] = status;
+        });
+        setHiresStatusByPhoto(map);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
+
+  // ── Free photo detection (Rp0 / not for sale) ─────────────────
+  const isFreePhoto = (photo: UserPhoto) => {
+    if (photo.is_for_sale === false) return true;
+    const price = photo.price_cash ?? photo.price;
+    const points = photo.price_points ?? photo.price_in_points ?? 0;
+    if (typeof price === "number") return price === 0 && points === 0;
+    return photo.cta === "FREE_DOWNLOAD";
+  };
 
   // ── Normalise helper ──────────────────────────────────────────
   const normalisePhoto = (photo: UserPhoto): UserPhoto => ({
@@ -380,9 +409,62 @@ const PhotoGallery = () => {
         return;
       }
 
-      const cta =
-        photo.cta ||
-        (photo.is_purchased ? "DOWNLOAD" : photo.is_for_sale === false ? "FREE_DOWNLOAD" : "BUY");
+      const resolvedId = photo.event_photo_id || photo.photo_id || photoId;
+
+      // Foto gratis (Rp0) tetap lewat prosedur hi-res: minta dulu ke fotografer,
+      // lalu unduh setelah fotografer mengirim versi HD-nya. Tidak ada
+      // pengarahan ke halaman pembayaran untuk foto gratis.
+      if (isFreePhoto(photo)) {
+        let status = hiresStatusByPhoto[resolvedId] || hiresStatusByPhoto[photo.photo_id] || "";
+        if (status !== "delivered") {
+          // Refresh dulu: fotografer mungkin baru saja mengirim versi HD-nya.
+          try {
+            const fresh = await hiresService.getMyHiResPhotos();
+            const match = fresh.success
+              ? fresh.data?.find((item) => item.photo_id === resolvedId)
+              : undefined;
+            const latest = match ? (match.hires_status || (match as any).status) : undefined;
+            if (latest) {
+              status = latest;
+              setHiresStatusByPhoto((prev) => ({ ...prev, [resolvedId]: latest }));
+            }
+          } catch {
+            // ignore, fall back to cached status
+          }
+        }
+        if (status !== "delivered") {
+          if (status) {
+            toast({
+              title: "Versi HD belum siap",
+              description: "Fotografer sedang menyiapkan versi HD foto ini. Coba lagi setelah fotografer mengirimnya.",
+            });
+            return;
+          }
+          setDownloadingIds((prev) => new Set(prev).add(photoId));
+          try {
+            const response = await userService.requestFreeHires(
+              resolvedId,
+              photo.type === "standalone" ? "standalone" : "event"
+            );
+            if (response.success) {
+              setHiresStatusByPhoto((prev) => ({ ...prev, [resolvedId]: "waiting" }));
+              toast({
+                title: "Permintaan download gratis dikirim",
+                description: "Fotografer akan mengirim versi HD foto ini. Setelah dikirim, foto HD bisa Anda download.",
+              });
+            } else {
+              toast({ title: "Permintaan gagal", description: response.error || "Gagal mengirim permintaan download gratis.", variant: "destructive" });
+            }
+          } catch (err: any) {
+            toast({ title: "Permintaan gagal", description: err.response?.data?.error || "Gagal mengirim permintaan download gratis.", variant: "destructive" });
+          } finally {
+            setDownloadingIds((prev) => { const s = new Set(prev); s.delete(photoId); return s; });
+          }
+          return;
+        }
+      }
+
+      const cta = photo.cta || (photo.is_purchased ? "DOWNLOAD" : "BUY");
 
       if (cta === "BUY") {
         toast({ title: "Foto belum dibeli", description: "Silakan beli foto terlebih dahulu.", variant: "destructive" });
@@ -412,6 +494,10 @@ const PhotoGallery = () => {
         toast({ title: "Download berhasil! ", description: `${filename} telah diunduh` });
       } catch (downloadErr: any) {
         if (downloadErr.response?.status === 403) {
+          if (isFreePhoto(photo)) {
+            toast({ title: "Versi HD belum dikirim", description: "Fotografer belum mengirim versi HD foto ini. Minta download gratis / coba lagi nanti." });
+            return;
+          }
           toast({ title: "Foto belum dibeli", description: "Silakan beli foto terlebih dahulu.", variant: "destructive" });
           handleBuyPhoto(photo);
           return;
@@ -542,120 +628,80 @@ const PhotoGallery = () => {
   // ── Loading awal ──────────────────────────────────────────────
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col bg-white">
-        <Header />
-        <main className="flex-1 py-8">
-          <div className="container max-w-7xl">
-            <AutoMatchBanner state="searching" count={0} source={matchSource} />
-            <Skeleton className="h-8 w-64 mb-4" />
-            <Skeleton className="h-12 w-full mb-6" />
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <Card key={i} className="overflow-hidden">
-                  <Skeleton className="aspect-square w-full" />
-                  <div className="p-3"><Skeleton className="h-8 w-full" /></div>
-                </Card>
-              ))}
+      <MobilePage title="Ambil Foto" subtitle="Mencari fotomu..." backTo="/user/dashboard">
+        <AutoMatchBanner state="searching" count={0} source={matchSource} />
+        <Skeleton className="mt-3 h-10 w-full rounded-full" />
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div key={i} className="overflow-hidden rounded-2xl bg-white">
+              <Skeleton className="aspect-[3/4] w-full" />
             </div>
-          </div>
-        </main>
-        <Footer />
-      </div>
+          ))}
+        </div>
+      </MobilePage>
     );
   }
 
   // ── Empty state ───────────────────────────────────────────────
   if (!loading && photos.length === 0 && favoritePhotos.length === 0 && purchasedPhotos.length === 0) {
     return (
-      <div className="flex min-h-screen flex-col bg-white">
-        <Header />
-        <main className="flex-1 py-8">
-          <div className="container max-w-7xl">
-            <Link to="/user/dashboard" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6 transition-all">
-              <ArrowLeft className="h-4 w-4" />
-              Kembali ke Dashboard
-            </Link>
-            <AutoMatchBanner state={matchState} count={0} source={matchSource} />
-            <Card className="bg-white">
-              <div className="p-10 text-center md:p-14">
-                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-xl bg-blue-50">
-                  <Camera className="h-8 w-8 text-blue-600" />
-                </div>
-                <h2 className="mb-2 text-xl font-semibold tracking-tight text-slate-900">
-                  {matchState === "empty" ? "Belum ada foto ditemukan" : "Sedang mencarikan foto Anda"}
-                </h2>
-                <p className="mx-auto mb-7 max-w-md text-sm leading-relaxed text-slate-500">
-                  {matchState === "empty"
-                    ? "Foto Anda akan otomatis muncul di sini ketika fotografer mengunggah dari event yang Anda hadiri."
-                    : "AI kami sedang memindai semua foto dari event. Halaman ini akan otomatis memperbarui."}
-                </p>
-                <Button onClick={() => navigate("/user/scan-face")} size="lg">
-                  <Camera className="mr-2 h-5 w-5" />
-                  Pindai Wajah Sekarang
-                </Button>
-              </div>
-            </Card>
+      <MobilePage title="Ambil Foto" subtitle="Foto untukmu" backTo="/user/dashboard">
+        <AutoMatchBanner state={matchState} count={0} source={matchSource} />
+        <div className="mt-3 rounded-2xl bg-white px-5 py-12 text-center">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50">
+            <Camera className="h-8 w-8 text-blue-600" />
           </div>
-        </main>
-        <Footer />
-      </div>
+          <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+            {matchState === "empty" ? "Belum ada foto ditemukan" : "Sedang mencarikan fotomu"}
+          </h2>
+          <p className="mx-auto mb-6 mt-2 max-w-sm text-[13px] leading-relaxed text-slate-500">
+            {matchState === "empty"
+              ? "Foto kamu akan muncul di sini ketika fotografer mengunggah dari event yang kamu hadiri."
+              : "AI kami sedang memindai semua foto dari event. Halaman ini akan otomatis memperbarui."}
+          </p>
+          <Button onClick={() => navigate("/user/scan-face")} className="rounded-full bg-blue-600 px-5 text-white hover:bg-blue-700">
+            <Camera className="mr-1.5 h-4 w-4" />
+            Pindai Wajah
+          </Button>
+        </div>
+      </MobilePage>
     );
   }
 
   // ── Main render ───────────────────────────────────────────────
   return (
-    <div className="flex min-h-screen flex-col bg-white">
-      <Header />
-
-      <main className="flex-1 py-6">
-        <div className="container max-w-7xl">
-
-          {/* Header */}
-          <div className="mb-6">
-            <Link to="/user/dashboard" className="mb-3 inline-flex items-center gap-2 text-[13px] text-slate-500 transition-colors hover:text-slate-900">
-              <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
-              Kembali ke Dashboard
-            </Link>
-            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-              <div>
-                <h1 className="mb-1 text-2xl font-semibold tracking-tight text-slate-900">
-                  Ambil Foto{" "}
-                  {activeTab === "temuan" ? "Temuan" : activeTab === "favorite" ? "Favorit" : "Koleksi"}
-                </h1>
-                <p className="text-sm text-slate-500">
-                  {reloading
-                    ? "Memperbarui daftar foto..."
-                    : filteredPhotos.length === 0
-                    ? "Tidak ada foto di tab ini"
-                    : `${filteredPhotos.length} foto ditemukan`}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2 shrink-0">
-                <Link to="/user/scan-face">
-                  <Button variant="outline" size="sm">
-                    <Camera className="mr-2 h-4 w-4" />
-                    Pindai Lagi
-                  </Button>
-                </Link>
-                {/* Tombol manual refresh */}
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={reloadPhotos}
-                  disabled={reloading}
-                >
-                  <RefreshCw className={`mr-2 h-4 w-4 ${reloading ? "animate-spin" : ""}`} />
-                  Refresh
-                </Button>
-                {filteredPhotos.length > 0 && activeTab === "koleksi" && (
-                  <Button onClick={handleDownloadAll} size="sm" variant="accent">
-                    <Download className="mr-2 h-4 w-4" />
-                    Download ({filteredPhotos.length})
-                  </Button>
-                )}
-              </div>
-            </div>
-          </div>
+    <MobilePage
+      title={`Ambil Foto ${activeTab === "temuan" ? "Temuan" : activeTab === "favorite" ? "Favorit" : "Koleksi"}`}
+      subtitle={reloading ? "Memperbarui daftar foto..." : `${filteredPhotos.length} foto`}
+      backTo="/user/dashboard"
+      right={
+        <>
+          <button
+            type="button"
+            aria-label="Pindai wajah"
+            onClick={() => navigate("/user/scan-face")}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition-colors hover:bg-slate-100 active:scale-95"
+          >
+            <Camera className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            aria-label="Muat ulang"
+            onClick={reloadPhotos}
+            disabled={reloading}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition-colors hover:bg-slate-100 active:scale-95"
+          >
+            <RefreshCw className={`h-5 w-5 ${reloading ? "animate-spin" : ""}`} />
+          </button>
+        </>
+      }
+    >
+      {filteredPhotos.length > 0 && activeTab === "koleksi" && (
+        <Button onClick={handleDownloadAll} size="sm" className="mb-3 w-full rounded-full">
+          <Download className="mr-1.5 h-4 w-4" />
+          Download semua ({filteredPhotos.length})
+        </Button>
+      )}
 
           {/* ── Banner foto baru dari polling ── */}
           {showNewBanner && (
@@ -676,14 +722,14 @@ const PhotoGallery = () => {
           )}
 
           {/* Tabs */}
-          <div className="mb-5 overflow-x-auto">
-            <div className="inline-flex gap-1 rounded-lg border border-slate-200 bg-white p-1">
+          <div className="mb-3">
+            <div className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1">
               {tabs.map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
                 return (
                   <button key={tab.id} onClick={() => handleTabChange(tab.id)} className="relative">
-                    <div className={`relative rounded-md px-3 py-2 transition-colors ${isActive ? "bg-blue-50" : "hover:bg-slate-50"}`}>
+                    <div className={`relative rounded-xl px-2 py-2 transition-colors ${isActive ? "bg-white shadow-sm" : ""}`}>
                       <div className="flex items-center gap-2">
                         <div className={`rounded p-1 ${isActive ? "bg-blue-100 text-blue-700" : "bg-slate-100 text-slate-500"}`}>
                           <Icon className={`h-3.5 w-3.5 ${isActive ? "text-blue-700" : "text-slate-500"}`} />
@@ -754,7 +800,7 @@ const PhotoGallery = () => {
 
           {/* Photo Grid/List */}
           {currentTabLoading ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 gap-2">
               {Array.from({ length: 8 }).map((_, i) => (
                 <Card key={i} className="overflow-hidden border rounded-xl">
                   <Skeleton className="aspect-square w-full" />
@@ -799,7 +845,7 @@ const PhotoGallery = () => {
               </Button>
             </Card>
           ) : viewMode === "grid" ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 gap-2">
               {filteredPhotos.map((photo) => (
                 <PhotoCard
                   key={photo.photo_id}
@@ -828,11 +874,6 @@ const PhotoGallery = () => {
               ))}
             </div>
           )}
-        </div>
-      </main>
-
-      <Footer />
-
       <PhotoDetailModal
         photo={selectedPhoto as any}
         isOpen={isModalOpen}
@@ -876,7 +917,7 @@ const PhotoGallery = () => {
           onPurchaseSuccess={handlePurchaseSuccess}
         />
       )}
-    </div>
+    </MobilePage>
   );
 };
 

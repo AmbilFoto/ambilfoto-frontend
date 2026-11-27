@@ -257,7 +257,7 @@ export const PhotoListItem = ({
               ) : (
                 <>
                   <Download className="mr-1.5 h-4 w-4" />
-                  <span className="hidden sm:inline">Free</span>
+                  <span className="hidden sm:inline">Download Gratis</span>
                 </>
               )}
             </Button>

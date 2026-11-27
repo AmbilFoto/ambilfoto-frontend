@@ -52,6 +52,7 @@ export const PhotoDetailModal = ({
   const isPurchased = photo.is_purchased;
   const isForSale = photo.is_for_sale !== false;
   const priceCash = photo.price_cash || photo.price || photo.purchase_price || 0;
+  const isFreePhoto = !isForSale || priceCash === 0;
   // HIDDEN: FotoPoin price
   // const pricePoints = photo.price_points || photo.price_in_points || Math.ceil(priceCash / 5000);
 
@@ -336,7 +337,7 @@ export const PhotoDetailModal = ({
                 <div>
                   <p className="font-semibold text-blue-600">Foto Gratis!</p>
                   <p className="text-xs text-muted-foreground">
-                    Anda bisa langsung download foto ini
+                    Minta versi HD ke fotografer. Foto HD bisa diunduh setelah fotografer mengirimnya.
                   </p>
                 </div>
               </div>
@@ -396,7 +397,7 @@ export const PhotoDetailModal = ({
                 ) : (
                   <>
                     <Download className="mr-2 h-4 w-4" />
-                    Download HD
+                    {isFreePhoto ? "Download Gratis" : "Download HD"}
                   </>
                 )}
               </Button>

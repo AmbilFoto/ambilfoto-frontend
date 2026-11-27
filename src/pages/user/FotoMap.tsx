@@ -218,7 +218,7 @@ export default function FotoMap() {
   return (
     <div className="h-screen flex flex-col bg-white">
       {/* Floating Header */}
-      <div className="absolute top-4 left-4 right-4 z-[1001] flex gap-3">
+      <div className="absolute top-4 left-4 right-4 z-[1001] flex gap-2">
         {/* Back Button */}
         <button
           onClick={() => navigate(-1)}
@@ -408,7 +408,7 @@ export default function FotoMap() {
                       ) : (
                         <Button size="sm" variant="secondary" className="flex-1 gap-1.5 h-9">
                           <Download className="h-3.5 w-3.5" />
-                          Gratis
+                          Download Gratis
                         </Button>
                       )}
                     </div>
@@ -422,7 +422,7 @@ export default function FotoMap() {
         {/* Floating Bottom Buttons */}
         <div className="absolute bottom-6 left-6 z-[1000] flex gap-3">
           {/* Legend Card */}
-          <div className="bg-white rounded-xl shadow-sm p-4 border border-slate-200">
+          <div className="hidden sm:block bg-white rounded-xl shadow-sm p-4 border border-slate-200">
             <p className="font-semibold text-xs text-slate-500 mb-3 uppercase tracking-wide">Legenda</p>
             <div className="space-y-2.5">
               {hasEventLocation && (

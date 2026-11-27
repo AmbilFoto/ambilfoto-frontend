@@ -211,7 +211,7 @@ export const PhotoCard = ({
               {(cta === "DOWNLOAD" || cta === "FREE_DOWNLOAD") && (
                 <>
                   <Download className="h-4 w-4" />
-                  {cta === "FREE_DOWNLOAD" ? "Unduh Gratis" : "Unduh"}
+                  {cta === "FREE_DOWNLOAD" ? "Download Gratis" : "Unduh"}
                 </>
               )}
               {cta === "VIEW" && (

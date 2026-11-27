@@ -64,11 +64,13 @@ const HiResUploadModal = ({ open, onClose, order, onSuccess }: HiResUploadModalP
         setUploadProgress(prev => Math.min(prev + 10, 90));
       }, 500);
       
-      const response = await photographerEscrowService.uploadHiResPhoto(
-        order.transaction_id,
-        file,
-        notes
-      );
+      const response = await photographerEscrowService.uploadHiRes(order.transaction_id, (() => {
+        const formData = new FormData();
+        formData.append('photo', file);
+        formData.append('photo_id', order.photo.id);
+        if (notes) formData.append('photographer_notes', notes);
+        return formData;
+      })());
       
       clearInterval(progressInterval);
       setUploadProgress(100);

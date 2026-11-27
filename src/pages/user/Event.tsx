@@ -5,8 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { AuthenticatedImage } from "@/components/AuthenticatedImage";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import HeaderDash from "@/components/layout/HeaderDash";
-import { Footer } from "@/components/layout/Footer";
+import MobilePage from "@/components/layout/MobilePage";
 import { userService, UserPhoto } from "@/services/api/user.service";
 import { aiService } from "@/services/api/ai.service";
 import {
@@ -85,7 +84,7 @@ const UserEventsListPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("date");
-  const [viewMode, setViewMode] = useState<ViewMode>("grid");
+  const [viewMode] = useState<ViewMode>("list");
 
   useEffect(() => {
     const load = async () => {
@@ -169,45 +168,18 @@ const UserEventsListPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <HeaderDash />
-
-      <main className="container mx-auto px-4 py-8 max-w-6xl">
-        {/* ── Header ── */}
-        <div className="mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div>
-              <h1 className="text-2xl font-bold">Event Saya</h1>
-              <p className="text-muted-foreground mt-1">
-                {isLoading ? "Memuat..." : `${events.length} event • ${totalPhotos} foto ditemukan`}
-              </p>
-            </div>
-            <Link to="/user/scan-face">
-              <Button className="gap-2">
-                <Camera className="h-4 w-4" />Pindai Wajah
-              </Button>
-            </Link>
-          </div>
-
-          {/* Summary stats */}
-          {!isLoading && totalPhotos > 0 && (
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl border border-slate-200 bg-white p-5 text-center">
-                <p className="text-2xl font-bold text-blue-700">{events.length}</p>
-                <p className="text-xs text-blue-600 mt-0.5">Event</p>
-              </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-5 text-center">
-                <p className="text-2xl font-bold text-emerald-700">{totalPurchased}</p>
-                <p className="text-xs text-emerald-600 mt-0.5">Dibeli</p>
-              </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-5 text-center">
-                <p className="text-2xl font-bold text-amber-700">{totalUnpurchased}</p>
-                <p className="text-xs text-amber-600 mt-0.5">Belum Dibeli</p>
-              </div>
-            </div>
-          )}
-        </div>
-
+    <MobilePage
+      title="Event"
+      subtitle={isLoading ? "Memuat..." : `${events.length} event dengan fotomu`}
+      backTo="/user/dashboard"
+      right={
+        <Link to="/user/scan-face">
+          <Button variant="ghost" size="icon" className="rounded-full" aria-label="Pindai wajah">
+            <Camera className="h-5 w-5" />
+          </Button>
+        </Link>
+      }
+    >
         {/* CTA scan jika belum ada foto */}
         {!isLoading && photos.length === 0 && (
           <div className="text-center py-20">
@@ -259,21 +231,6 @@ const UserEventsListPage = () => {
               ))}
             </div>
 
-            {/* View toggle */}
-            <div className="flex gap-1 p-1 rounded-xl bg-muted">
-              <button
-                onClick={() => setViewMode("grid")}
-                className={`p-1.5 rounded-lg transition-colors ${viewMode === "grid" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground"}`}
-              >
-                <Grid2x2 className="h-4 w-4" />
-              </button>
-              <button
-                onClick={() => setViewMode("list")}
-                className={`p-1.5 rounded-lg transition-colors ${viewMode === "list" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground"}`}
-              >
-                <List className="h-4 w-4" />
-              </button>
-            </div>
           </div>
         )}
 
@@ -514,10 +471,7 @@ const UserEventsListPage = () => {
             })}
           </div>
         )}
-      </main>
-
-      <Footer />
-    </div>
+    </MobilePage>
   );
 };
 

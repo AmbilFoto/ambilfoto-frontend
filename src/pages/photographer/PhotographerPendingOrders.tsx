@@ -116,7 +116,8 @@ const PhotographerPendingOrders = () => {
       setUploadProgress(10);
 
       const formData = new FormData();
-      formData.append('file', uploadFile);
+      formData.append('photo', uploadFile);
+      formData.append('photo_id', selectedOrder.photo.id);
       if (photographerNotes) {
         formData.append('photographer_notes', photographerNotes);
       }

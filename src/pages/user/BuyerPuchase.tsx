@@ -5,17 +5,15 @@ import { AuthenticatedImage } from '@/components/AuthenticatedImage';
 import { Link, useNavigate } from 'react-router-dom'; // tambah useNavigate
 import { buyerEscrowService, BuyerPurchase, buyerEscrowHelpers } from '@/services/api/buyer.escrow.service';
 import { chatService } from '@/services/api/chat.service'; // tambah import
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
+import MobilePage from '@/components/layout/MobilePage';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { 
   Download, Clock, CheckCircle, AlertTriangle, RefreshCw,
-  ArrowLeft, Package, Eye, RotateCcw, MessageCircle // tambah MessageCircle
+  Package, Eye, RotateCcw, MessageCircle // tambah MessageCircle
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
@@ -133,8 +131,9 @@ const BuyerPurchases = () => {
  'WAITING_CONFIRMATION': 'Siap Dikonfirmasi',
  'REVISION_REQUESTED': 'Revisi Diminta',
  'RELEASED': 'Selesai',
- 'REFUNDED': 'Dikembalikan',
- 'NOT_APPLICABLE': 'Diproses',
+       'REFUNDED': 'Dikembalikan',
+      'NOT_APPLICABLE': 'Diproses',
+      'FREE_HIRES': 'Menunggu Upload',
     };
     
     return (
@@ -195,116 +194,42 @@ const BuyerPurchases = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      
-      <main className="container mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-          <div className="flex items-center gap-4">
-            <Link to="/user/dashboard">
-              <Button variant="ghost" size="icon">
-                <ArrowLeft className="h-5 w-5" />
-              </Button>
-            </Link>
-            <div>
-              <h1 className="text-2xl font-semibold tracking-tight flex items-center gap-2">
-                <Download className="h-8 w-8 text-primary" />
-                Download Hi-Res
-              </h1>
-              <p className="text-muted-foreground mt-1">
-                Kelola pembelian foto dan download hi-res Anda
-              </p>
-            </div>
-          </div>
-          
-          <Button onClick={fetchPurchases} variant="outline" className="gap-2">
-            <RefreshCw className="h-4 w-4" />
-            Muat Ulang
-          </Button>
-        </div>
+    <MobilePage
+      title="Pembelian"
+      subtitle="Status escrow & download Hi-Res"
+      backTo="/user/dashboard"
+      right={
+        <button
+          type="button"
+          aria-label="Muat ulang"
+          onClick={fetchPurchases}
+          className="flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition-colors hover:bg-slate-100 active:scale-95"
+        >
+          <RefreshCw className="h-5 w-5" />
+        </button>
+      }
+    >
+      <div className="flex gap-1 overflow-x-auto rounded-full bg-slate-100 p-1">
+        {[
+          { id: 'all', label: 'Semua' },
+          { id: 'HELD', label: 'Menunggu' },
+          { id: 'WAITING_CONFIRMATION', label: 'Konfirmasi' },
+          { id: 'RELEASED', label: 'Selesai' },
+        ].map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveTab(tab.id)}
+            className={`flex-1 whitespace-nowrap rounded-full px-3 py-2 text-[12px] font-semibold transition-colors ${
+              activeTab === tab.id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <Card>
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-primary/20">
-                  <Package className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">{countByStatus.total}</p>
-                  <p className="text-sm text-muted-foreground">Total</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className={countByStatus.held > 0 ? 'border-blue-500/50' : ''}>
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-blue-500/20">
-                  <Clock className="h-5 w-5 text-blue-600" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">{countByStatus.held}</p>
-                  <p className="text-sm text-muted-foreground">Menunggu Upload</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className={countByStatus.waiting > 0 ? 'border-amber-500/50' : ''}>
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-amber-500/20">
-                  <AlertTriangle className="h-5 w-5 text-amber-600" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">{countByStatus.waiting}</p>
-                  <p className="text-sm text-muted-foreground">Siap Konfirmasi</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className={countByStatus.released > 0 ? 'border-emerald-500/50' : ''}>
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-blue-50">
-                  <CheckCircle className="h-5 w-5 text-emerald-600" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">{countByStatus.released}</p>
-                  <p className="text-sm text-muted-foreground">Selesai</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Tabs */}
-        <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="mb-6">
-            <TabsTrigger value="all" className="gap-2">
-              <Package className="h-4 w-4" />
-              Semua ({countByStatus.total})
-            </TabsTrigger>
-            <TabsTrigger value="HELD" className="gap-2">
-              <Clock className="h-4 w-4" />
-              Menunggu Upload ({countByStatus.held})
-            </TabsTrigger>
-            <TabsTrigger value="WAITING_CONFIRMATION" className="gap-2">
-              <AlertTriangle className="h-4 w-4" />
-              Siap Konfirmasi ({countByStatus.waiting})
-            </TabsTrigger>
-            <TabsTrigger value="RELEASED" className="gap-2">
-              <CheckCircle className="h-4 w-4" />
-              Selesai ({countByStatus.released})
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value={activeTab} className="mt-0">
+      <div className="mt-3">
             {isLoading ? (
               <div className="space-y-4">
                 {[1, 2, 3].map((i) => (
@@ -333,10 +258,10 @@ const BuyerPurchases = () => {
               <div className="space-y-4">
                 {filteredPurchases.map((purchase) => (
                   <Card key={purchase.transaction_id} className="overflow-hidden">
-                    <CardContent className="p-6">
-                      <div className="flex flex-col md:flex-row gap-4">
+                    <CardContent className="p-3">
+                      <div className="flex gap-3">
                         {/* Preview */}
-                        <div className="w-full md:w-32 h-24 bg-muted rounded-lg overflow-hidden flex-shrink-0">
+                        <div className="h-24 w-24 bg-muted rounded-xl overflow-hidden flex-shrink-0">
                           {purchase.photo.preview_url ? (
                             <AuthenticatedImage
                               src={purchase.photo.preview_url}
@@ -352,7 +277,7 @@ const BuyerPurchases = () => {
 
                         {/* Info */}
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-start justify-between gap-2 mb-2">
+                          <div className="flex items-start justify-between gap-2">
                             <div>
                               <h3 className="font-semibold truncate">{purchase.photo.filename}</h3>
                               <p className="text-sm text-muted-foreground">{purchase.photo.event_name}</p>
@@ -476,11 +401,7 @@ const BuyerPurchases = () => {
                 ))}
               </div>
             )}
-          </TabsContent>
-        </Tabs>
-      </main>
-
-      <Footer />
+      </div>
 
       {/* Modals */}
       {selectedPurchase && (
@@ -499,7 +420,7 @@ const BuyerPurchases = () => {
           />
         </>
       )}
-    </div>
+    </MobilePage>
   );
 };
 

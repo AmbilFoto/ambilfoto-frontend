@@ -415,6 +415,20 @@ export const userService = {
       : userService.purchasePhoto(photoId, paymentMethod);
   },
 
+  // ── Free photo hi-res request (Rp0) ───────────────────────────────────────────
+  // A free photo is not downloaded instantly: the photographer must send the
+  // HD version first. This creates that delivery request without payment.
+  async requestFreeHires(
+    photoId: string,
+    photoType: 'event' | 'standalone' = 'event',
+  ): Promise<{ success: boolean; data?: { transaction_id: string; status: string }; error?: string }> {
+    const path = photoType === 'standalone'
+      ? `/user/standalone-photos/${photoId}/hires-request`
+      : `/user/photos/${photoId}/hires-request`;
+    const response = await userApi.post(path);
+    return response.data;
+  },
+
   // ── Download (event photo) ─────────────────────────────────────────────────────
   async downloadPhoto(photoId: string): Promise<void> {
     const downloadUrl = `${userApi.defaults.baseURL}/user/photos/${photoId}/download`;

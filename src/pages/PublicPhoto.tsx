@@ -167,7 +167,7 @@ const PhotoCard = ({
                 className="flex-1 bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-colors"
               >
                 {isFree ? (
-                  <><Download className="h-3.5 w-3.5" />Ambil Gratis</>
+                  <><Download className="h-3.5 w-3.5" />Download Gratis</>
                 ) : (
                   <><ShoppingCart className="h-3.5 w-3.5" />Beli Foto</>
                 )}
@@ -288,7 +288,7 @@ const PreviewModal = ({
                 className="w-full bg-white hover:bg-slate-100 text-slate-900 font-bold py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 transition-colors"
               >
                 {isFree ? (
-                  <><Download className="h-5 w-5" />Ambil Gratis</>
+                  <><Download className="h-5 w-5" />Download Gratis</>
                 ) : (
                   <><ShoppingCart className="h-5 w-5" />Beli Foto ini</>
                 )}
@@ -407,10 +407,25 @@ export default function PublicPhotosPage() {
     }
   }, [user]);
 
-  const handleBuy = (photo: PublicPhoto) => {
+  const handleBuy = async (photo: PublicPhoto) => {
     if (!user) {
       toast.error("Silakan login terlebih dahulu");
       navigate("/login");
+      return;
+    }
+    // Foto gratis (Rp0) tidak diarahkan ke pembayaran: minta versi HD ke
+    // fotografer dulu, lalu download setelah fotografer mengirimnya.
+    if (photo.price_cash === 0) {
+      try {
+        const response = await userService.requestFreeHires(photo.id, "standalone");
+        if (response.success) {
+          toast.success("Permintaan download gratis dikirim. Foto HD bisa diunduh setelah fotografer mengirimnya.");
+        } else {
+          toast.error(response.error || "Gagal mengirim permintaan download gratis");
+        }
+      } catch (err: any) {
+        toast.error(err.response?.data?.error || "Gagal mengirim permintaan download gratis");
+      }
       return;
     }
     setPurchasePhoto(photo);
